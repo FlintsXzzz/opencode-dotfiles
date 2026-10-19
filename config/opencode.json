@@ -309,6 +309,22 @@
       "supabase": {
         "type": "remote",
         "url": "https://mcp.supabase.com/mcp?read_only=true",
+        "enabled": true,
+        "oauth": false,
+        "headers": {
+          "Authorization": "Bearer {file:~/.secrets/supabase-pat}"
+        }
+      },
+      "railway": {
+        "type": "local",
+        "command": [
+          "/home/hype/.local/bin/rly-mcp"
+        ],
+        "enabled": true
+      },
+      "atlassian": {
+        "type": "remote",
+        "url": "https://mcp.atlassian.com/v2/mcp",
         "enabled": true
       }
     }
