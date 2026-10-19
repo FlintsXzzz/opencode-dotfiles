@@ -305,6 +305,11 @@
         "headers": {
           "Authorization": "Bearer {file:~/.secrets/gh-mcp-token}"
         }
+      },
+      "cloudflare": {
+        "type": "remote",
+        "url": "https://mcp.cloudflare.com/mcp",
+        "enabled": true
       }
     }
   },
