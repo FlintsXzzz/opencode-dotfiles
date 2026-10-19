@@ -306,10 +306,10 @@
           "Authorization": "Bearer {file:~/.secrets/gh-mcp-token}"
         }
       },
-      "cloudflare": {
+      "supabase": {
         "type": "remote",
-        "url": "https://mcp.cloudflare.com/mcp",
-        "enabled": false
+        "url": "https://mcp.supabase.com/mcp?read_only=true",
+        "enabled": true
       }
     }
   },
