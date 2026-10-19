@@ -269,6 +269,33 @@
           "/home/hype/.local/bin/pw-mcp"
         ],
         "enabled": true
+      },
+      "deepwiki": {
+        "type": "remote",
+        "url": "https://mcp.deepwiki.com/mcp",
+        "enabled": true
+      },
+      "git": {
+        "type": "local",
+        "command": [
+          "uvx",
+          "mcp-server-git"
+        ],
+        "enabled": true
+      },
+      "chrome-devtools": {
+        "type": "local",
+        "command": [
+          "/home/hype/.local/bin/cdp-mcp"
+        ],
+        "enabled": true
+      },
+      "next-devtools": {
+        "type": "local",
+        "command": [
+          "/home/hype/.local/bin/ndx-mcp"
+        ],
+        "enabled": true
       }
     }
   },
