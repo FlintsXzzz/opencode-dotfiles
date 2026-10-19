@@ -313,6 +313,9 @@
       }
     }
   },
+  "tools": {
+    "cloudflare_*": false
+  },
   "agent": {
     "explore": {
       "disable": true
