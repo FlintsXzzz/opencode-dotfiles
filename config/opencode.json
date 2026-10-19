@@ -1,0 +1,353 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "xkiro/qwen3-coder-plus",
+  "formatter": true,
+  "websearch": {
+    "provider": "random"
+  },
+  "providers": {
+    "xkiro": {
+      "name": "xKiro",
+      "env": [
+        "XKIRO_API_KEY"
+      ],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://api.xkiro.com/v1",
+        "apiKey": "{file:~/.secrets/xkiro-key}"
+      },
+      "models": {
+        "aya-expanse-32b": {
+          "modelID": "cohere/aya-expanse-32b",
+          "name": "Aya Expanse 32B (Free, 125K)"
+        },
+        "aya-vision-32b": {
+          "modelID": "cohere/aya-vision-32b",
+          "name": "Aya Vision 32B (Free, 16K)"
+        },
+        "big-pickle": {
+          "modelID": "stealth/big-pickle",
+          "name": "Big Pickle (Free) (Free, 195K)"
+        },
+        "codestral-2508": {
+          "modelID": "mistralai/codestral-2508",
+          "name": "Codestral (Free, 250K)"
+        },
+        "command-a": {
+          "modelID": "cohere/command-a",
+          "name": "Command A (Free, 281K)"
+        },
+        "command-a-plus": {
+          "modelID": "cohere/command-a-plus",
+          "name": "Command A+ (Free, 426K)"
+        },
+        "command-a-reasoning": {
+          "modelID": "cohere/command-a-reasoning",
+          "name": "Command A Reasoning (Free, 282K)"
+        },
+        "command-a-translate": {
+          "modelID": "cohere/command-a-translate",
+          "name": "Command A Translate (Free, 9K)"
+        },
+        "command-a-vision": {
+          "modelID": "cohere/command-a-vision",
+          "name": "Command A Vision (Free, 125K)"
+        },
+        "command-r-08-2024": {
+          "modelID": "cohere/command-r-08-2024",
+          "name": "Command R (08-2024) (Free, 125K)"
+        },
+        "command-r-plus-08-2024": {
+          "modelID": "cohere/command-r-plus-08-2024",
+          "name": "Command R+ (08-2024) (Free, 125K)"
+        },
+        "command-r7b-12-2024": {
+          "modelID": "cohere/command-r7b-12-2024",
+          "name": "Command R7B (12-2024) (Free, 129K)"
+        },
+        "devstral-medium": {
+          "modelID": "mistralai/devstral-medium",
+          "name": "Devstral 2 (Free, 250K)"
+        },
+        "longcat-2.0": {
+          "modelID": "meituan/longcat-2.0",
+          "name": "LongCat 2.0 (Free, 1M)"
+        },
+        "longcat-2.5-preview": {
+          "modelID": "meituan/longcat-2.5-preview:free",
+          "name": "LongCat 2.5 Preview (Free) (Free, 977K)"
+        },
+        "ministral-14b": {
+          "modelID": "mistralai/ministral-14b",
+          "name": "Ministral 3 14B (Free, 250K)"
+        },
+        "ministral-3b": {
+          "modelID": "mistralai/ministral-3b",
+          "name": "Ministral 3 3B (Free, 125K)"
+        },
+        "ministral-8b": {
+          "modelID": "mistralai/ministral-8b",
+          "name": "Ministral 3 8B (Free, 250K)"
+        },
+        "mistral-large-3": {
+          "modelID": "mistralai/mistral-large-2512",
+          "name": "Mistral Large 3 (Free, 250K)"
+        },
+        "mistral-large-4-0": {
+          "modelID": "mistralai/mistral-large-4-0",
+          "name": "Mistral Large 4 (Free, 512K)"
+        },
+        "mistral-medium-3.5": {
+          "modelID": "mistralai/mistral-medium-3.5",
+          "name": "Mistral Medium 3.5 (Free, 250K)"
+        },
+        "mistral-small-4": {
+          "modelID": "mistralai/mistral-small-2603",
+          "name": "Mistral Small 4 (Free, 250K)"
+        },
+        "north-mini-code": {
+          "modelID": "cohere/north-mini-code",
+          "name": "North Mini Code (Free, 250K)"
+        },
+        "north-small-translate": {
+          "modelID": "cohere/north-small-translate",
+          "name": "North Small Translate (Free, 32K)"
+        },
+        "qwen3-coder-plus": {
+          "modelID": "qwen/qwen3-coder-plus:free",
+          "name": "Qwen3 Coder Plus (Free) (Free, 1M)"
+        },
+        "qwen3.8-max": {
+          "modelID": "qwen/qwen3.8-max:free",
+          "name": "Qwen3.8 Max (Free) (Free, 1M)"
+        },
+        "sensenova-6.8-flash-lite": {
+          "modelID": "sensenova/sensenova-6.8-flash-lite",
+          "name": "SenseNova 6.8 Flash-Lite (Free, 256K)"
+        },
+        "space-bunny-alpha": {
+          "modelID": "stealth/space-bunny-alpha:free",
+          "name": "Space Bunny Alpha (Free) (Free, 977K)"
+        },
+        "tiny-aya-earth": {
+          "modelID": "cohere/tiny-aya-earth",
+          "name": "Tiny Aya Earth (Free, 8K)"
+        },
+        "tiny-aya-fire": {
+          "modelID": "cohere/tiny-aya-fire",
+          "name": "Tiny Aya Fire (Free, 8K)"
+        },
+        "tiny-aya-global": {
+          "modelID": "cohere/tiny-aya-global",
+          "name": "Tiny Aya Global (Free, 8K)"
+        },
+        "tiny-aya-water": {
+          "modelID": "cohere/tiny-aya-water",
+          "name": "Tiny Aya Water (Free, 8K)"
+        }
+      }
+    },
+    "ftai": {
+      "name": "FreeTheAI",
+      "env": [
+        "FTAI_KEY"
+      ],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://api.freetheai.org/v1",
+        "apiKey": "{file:~/.secrets/ftai-key}"
+      },
+      "models": {
+        "cohere/north-mini-code": {
+          "modelID": "fta/kai/cohere/north-mini-code:free",
+          "name": "North Mini Code",
+          "limit": {
+            "output": 32000
+          }
+        },
+        "dots-studio/dots-3-note-preview": {
+          "modelID": "fta/kai/dots-studio/dots-3-note-preview:free",
+          "name": "Dots 3 Note Preview",
+          "limit": {
+            "output": 32000
+          }
+        },
+        "kilo-auto": {
+          "modelID": "fta/kai/kilo-auto/free",
+          "name": "Kilo Auto",
+          "limit": {
+            "output": 32000
+          }
+        },
+        "liquid/lfm-2.5-2.6b": {
+          "modelID": "fta/kai/liquid/lfm-2.5-2.6b:free",
+          "name": "LFM 2.5 2.6B",
+          "limit": {
+            "output": 32000
+          }
+        },
+        "nvidia/nemotron-3-nano-omni": {
+          "modelID": "fta/kai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+          "name": "Nemotron 3 Nano Omni 30B A3B",
+          "limit": {
+            "output": 32000
+          }
+        },
+        "nvidia/nemotron-3-super-120b-a12b": {
+          "modelID": "fta/kai/nvidia/nemotron-3-super-120b-a12b:free",
+          "name": "Nemotron 3 Super 120B A12B",
+          "limit": {
+            "output": 32000
+          }
+        },
+        "nvidia/nemotron-3.5-lightning": {
+          "modelID": "fta/kai/nvidia/nemotron-3.5-lightning:free",
+          "name": "Nemotron 3.5 Lightning",
+          "limit": {
+            "output": 32000
+          }
+        },
+        "openrouter": {
+          "modelID": "fta/kai/openrouter/free",
+          "name": "OpenRouter Free Router",
+          "limit": {
+            "output": 32000
+          }
+        },
+        "poolside/laguna-xs-2.1": {
+          "modelID": "fta/kai/poolside/laguna-xs-2.1:free",
+          "name": "Laguna XS 2.1",
+          "limit": {
+            "output": 32000
+          }
+        }
+      }
+    }
+  },
+  "mcp": {
+    "servers": {
+      "exa": {
+        "type": "remote",
+        "url": "https://mcp.exa.ai/mcp",
+        "oauth": false,
+        "headers": {
+          "x-api-key": "{env:EXA_API_KEY}"
+        }
+      },
+      "firecrawl": {
+        "type": "remote",
+        "url": "https://mcp.firecrawl.dev/v2/mcp-oauth"
+      },
+      "tinyfish": {
+        "type": "remote",
+        "url": "https://agent.tinyfish.ai/mcp?connect_attempt_id=68d5b6f5-1533-43c9-acc4-af3f93cb248c",
+        "oauth": false,
+        "headers": {
+          "X-API-Key": "{file:~/.secrets/tinyfish-key}"
+        }
+      },
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp"
+      },
+      "sentry": {
+        "type": "remote",
+        "url": "https://mcp.sentry.dev/mcp/sman-cmbbs"
+      },
+      "openwork": {
+        "type": "remote",
+        "url": "https://api.openworklabs.com/mcp/agent"
+      },
+      "skillsmp": {
+        "type": "remote",
+        "url": "https://skillsmp.com/mcp",
+        "oauth": false
+      },
+      "playwright": {
+        "type": "local",
+        "command": [
+          "/home/hype/.local/bin/pw-mcp"
+        ],
+        "enabled": true
+      }
+    }
+  },
+  "agent": {
+    "explore": {
+      "disable": true
+    },
+    "general": {
+      "disable": true
+    }
+  },
+  "lsp": true,
+  "permissions": [
+    {
+      "action": "*",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "bash",
+      "resource": "rm *",
+      "effect": "deny"
+    },
+    {
+      "action": "bash",
+      "resource": "sudo rm *",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "~/.secrets/*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "~/.secrets/*.example",
+      "effect": "allow"
+    },
+    {
+      "action": "read",
+      "resource": "*.pem",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*id_rsa*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "~/.aws/*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "~/.ssh/id_*",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "~/.secrets/*",
+      "effect": "deny"
+    }
+  ],
+  "compaction": {
+    "auto": true
+  },
+  "plugins": [
+    "opencode-synced",
+    "oh-my-opencode-slim@3.0.4",
+    "@plannotator/opencode@latest",
+    "@slkiser/opencode-quota@latest",
+    "@tarquinen/opencode-dcp@3.2.0",
+    "opencode-mem@2.31.3",
+    "superpowers@git+https://github.com/obra/superpowers.git#v7.0.0",
+    "opencode-wakatime@1.4.0",
+    "/home/hype/.config/opencode/plugins/smart-voice-notify"
+  ],
+  "instructions": [
+    "https://raw.githubusercontent.com/JRedeker/opencode-shell-strategy/trunk/shell_strategy.md"
+  ]
+}
