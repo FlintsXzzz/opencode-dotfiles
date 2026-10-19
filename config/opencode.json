@@ -300,7 +300,11 @@
       "github": {
         "type": "remote",
         "url": "https://api.githubcopilot.com/mcp/",
-        "enabled": true
+        "enabled": true,
+        "oauth": false,
+        "headers": {
+          "Authorization": "Bearer {file:~/.secrets/gh-mcp-token}"
+        }
       }
     }
   },
