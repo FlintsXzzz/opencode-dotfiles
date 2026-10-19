@@ -296,6 +296,11 @@
           "/home/hype/.local/bin/ndx-mcp"
         ],
         "enabled": true
+      },
+      "github": {
+        "type": "remote",
+        "url": "https://api.githubcopilot.com/mcp/",
+        "enabled": true
       }
     }
   },
