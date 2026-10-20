@@ -81,3 +81,19 @@ Login, form fill, clicking, dynamic pages. Use `firecrawl_interact` or
   set, so do not expect `websearch` to reach it.
 - The built-in `websearch` tool and the MCP servers are separate surfaces that
   can hit the same provider. One lookup goes through one of them, never both.
+
+## Plan execution on this machine (native inline default)
+
+Background child sessions are unstable on this box: 25 of 26 background sessions
+launched on 2026-10-19 were cancelled/failed (the ping waves; MCP servers alone eat
+~1.9G of the 3.7G RAM). Standing rule: for multi-task plans, default to native
+inline execution (task-by-task with one end-of-branch review) instead of
+subagent-driven development; spawn background subagents only for short, independent,
+low-loss lanes. Verify fleet/background health with `~/projects/opsd/refresh`.
+
+## WSL UNC node-shim pointer (machine-wide)
+
+Any `node` spawn on this box (child_process, bash wrappers, test runners) must first
+PATH-scrub to `/home/hype/.local/node/bin:/usr/local/bin:/usr/bin:/bin` — the Windows
+shim at `~/.local/bin/node` resolves UNC-mangled paths (36/50 recent sessions;
+recipe + full rationale: `mcp-onboard` skill, not MCP-only).
