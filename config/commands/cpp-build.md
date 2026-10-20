@@ -1,5 +1,7 @@
 ---
 description: Fix C++ build errors, CMake issues, and linker problems incrementally. Invokes the cpp-build-resolver agent for minimal, surgical fixes.
+agent: cpp-build-resolver
+subtask: true
 ---
 
 # C++ Build and Fix
