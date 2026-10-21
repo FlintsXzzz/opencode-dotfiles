@@ -685,5 +685,8 @@
   ],
   "instructions": [
     "https://raw.githubusercontent.com/JRedeker/opencode-shell-strategy/trunk/shell_strategy.md"
-  ]
+  ],
+  "provider": {
+    "openrouter": {}
+  }
 }
