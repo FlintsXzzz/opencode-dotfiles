@@ -1,3 +1,12 @@
+# Tool names in this harness
+
+The shell tool is named `shell`. There is **no** tool named `bash` — a call to
+`bash` is rejected by opencode with *"No tool named "bash" is currently
+available. Please use a tool from the available tool list."* and the command
+never runs. Always call `shell` for commands, subprocesses and filesystem
+work, even when a skill, agent prompt or task description says "use bash"
+(that wording means the bash *interpreter*, not a tool name).
+
 # Web research routing
 
 `websearch.provider` is set to `random`, so the built-in web search tool already
