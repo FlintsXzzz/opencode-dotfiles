@@ -1,0 +1,47 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    groups:
+      npm-dependencies:
+        patterns:
+          - "*"
+  - package-ecosystem: npm
+    directory: "/skill-libraries/ai-ml/loki-mode/examples/todo-app-generated/backend"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    groups:
+      npm-dependencies:
+        patterns:
+          - "*"
+  - package-ecosystem: npm
+    directory: "/skill-libraries/ai-ml/loki-mode/examples/todo-app-generated/frontend"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    groups:
+      npm-dependencies:
+        patterns:
+          - "*"
+  - package-ecosystem: npm
+    directory: "/skill-libraries/backend/telegram/assets/boilerplate/nodejs"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    groups:
+      npm-dependencies:
+        patterns:
+          - "*"
+  - package-ecosystem: npm
+    directory: "/skill-libraries/backend/whatsapp-cloud-api/assets/boilerplate/nodejs"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    groups:
+      npm-dependencies:
+        patterns:
+          - "*"
