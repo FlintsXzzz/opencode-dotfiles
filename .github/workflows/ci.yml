@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax check and shellcheck (warning severity)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck
+          bash -n install.sh uninstall.sh
+          # --severity=warning matches the repo's existing gate; the info-level
+          # SC2016 findings are intentional ($HOME must stay literal in the
+          # generated .bashrc hook lines).
+          shellcheck --severity=warning install.sh uninstall.sh
+      - name: Smoke test install/uninstall in a temp HOME
+        run: |
+          set -euo pipefail
+          export SMOKE_HOME="$(mktemp -d)"
+          BASHRC="$SMOKE_HOME/.bashrc"
+          CONFIG="$SMOKE_HOME/.config/opencode"
+
+          HOME="$SMOKE_HOME" ./install.sh --yes --no-deps --no-skills
+          test -f "$CONFIG/env.sh"
+          grep -q 'opencode portable env' "$BASHRC"
+
+          # Re-running install must not duplicate the .bashrc hook.
+          HOME="$SMOKE_HOME" ./install.sh --yes --no-deps --no-skills
+          test "$(grep -c 'opencode portable env' "$BASHRC" || true)" -eq 1
+
+          # Unknown flags must fail before anything is touched
+          # (regression: uninstall used to move the config first).
+          if HOME="$SMOKE_HOME" ./uninstall.sh --bogus; then
+            echo "uninstall.sh --bogus should have failed" >&2
+            exit 1
+          fi
+          test -f "$CONFIG/env.sh"
+
+          # A final .bashrc line without a trailing newline must survive
+          # hook removal (regression: read loop used to drop it).
+          printf 'export LAST_LINE_MARKER=still-here' >> "$BASHRC"
+          HOME="$SMOKE_HOME" ./uninstall.sh --yes
+          if grep -q 'opencode portable env' "$BASHRC"; then
+            echo "hook was not removed from .bashrc" >&2
+            exit 1
+          fi
+          grep -q 'LAST_LINE_MARKER=still-here' "$BASHRC"
+          ls -d "$SMOKE_HOME"/.config/opencode.bak.* > /dev/null
+          test ! -e "$CONFIG"
