@@ -22,6 +22,10 @@ jobs:
         run: |
           set -euo pipefail
           export SMOKE_HOME="$(mktemp -d)"
+          # GitHub runners preset XDG_CONFIG_HOME, which install.sh prefers
+          # over $HOME/.config — pin it into the temp home as well, or the
+          # install lands in the runner's real config dir.
+          export XDG_CONFIG_HOME="$SMOKE_HOME/.config"
           BASHRC="$SMOKE_HOME/.bashrc"
           CONFIG="$SMOKE_HOME/.config/opencode"
 
