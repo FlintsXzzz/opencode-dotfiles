@@ -7,19 +7,11 @@ set -euo pipefail
 # Usage: uninstall.sh [--yes] [--keep-env]
 
 ### Location detection
-BUNDLE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-
 CONFIG_DEST="${XDG_CONFIG_HOME:-$HOME/.config}/opencode"
 AGENTS_SKILLS="$HOME/.agents/skills"
 SKILL_LOCK="$HOME/.agents/.skill-lock.json"
 
-### Backup current config BEFORE removal
-if [ -d "$CONFIG_DEST" ] && [ "$(ls -A "$CONFIG_DEST" 2>/dev/null | wc -l)" -gt 0 ]; then
-  TIMESTAMP=$(date +%Y%m%d-%H%M%S)
-  mv "$CONFIG_DEST" "$CONFIG_DEST.bak.$TIMESTAMP"
-fi
-
-### Parse arguments
+### Parse arguments (before touching anything: a bad flag must be a no-op)
 YES=no
 KEEP_ENV=no
 PURGE_SKILLS=no
@@ -29,10 +21,16 @@ while [[ $# -gt 0 ]]; do
     --yes)     YES=yes ;;
     --keep-env) KEEP_ENV=yes ;;
     --purge-skills) PURGE_SKILLS=yes ;;
-    *) echo "Unknown option: $1" >&2 ;;
+    *) echo "Unknown option: $1" >&2; exit 2 ;;
   esac
   shift
 done
+
+### Backup current config BEFORE removal
+if [ -d "$CONFIG_DEST" ] && [ "$(ls -A "$CONFIG_DEST" 2>/dev/null | wc -l)" -gt 0 ]; then
+  TIMESTAMP=$(date +%Y%m%d-%H%M%S)
+  mv "$CONFIG_DEST" "$CONFIG_DEST.bak.$TIMESTAMP"
+fi
 
 ### Remove .bashrc hook block — idempotent
 BASHRC="$HOME/.bashrc"
@@ -42,7 +40,7 @@ if [ -f "$BASHRC" ]; then
   # Remove the marker line and the following env.sh sourcing line
   TMPFILE=$(mktemp)
   skip_next=0
-  while IFS= read -r line 2>/dev/null; do
+  while IFS= read -r line 2>/dev/null || [ -n "$line" ]; do
     if [ "$skip_next" -eq 1 ]; then
       skip_next=0
       continue
