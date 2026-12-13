@@ -4,7 +4,25 @@ set -euo pipefail
 # opencode-dotfiles uninstaller
 # Removes the portable dotfiles bundle from the system
 
-# Usage: uninstall.sh [--yes] [--keep-env]
+# Usage: uninstall.sh [--yes] [--keep-env] [--purge-skills]
+
+usage() {
+  cat <<'EOF'
+Usage: uninstall.sh [--yes] [--keep-env] [--purge-skills]
+
+Options:
+  --yes           Required together with --purge-skills to delete user skills
+  --keep-env      Keep the config directory (a backup is still created)
+  --purge-skills  Also remove user skills from ~/.agents/skills (requires --yes)
+  -h, --help      Show this help and exit
+EOF
+}
+
+for arg in "$@"; do
+  case "$arg" in
+    -h|--help) usage; exit 0 ;;
+  esac
+done
 
 ### Location detection
 CONFIG_DEST="${XDG_CONFIG_HOME:-$HOME/.config}/opencode"

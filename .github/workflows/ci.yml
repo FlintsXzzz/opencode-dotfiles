@@ -26,6 +26,9 @@ jobs:
           # over $HOME/.config — pin it into the temp home as well, or the
           # install lands in the runner's real config dir.
           export XDG_CONFIG_HOME="$SMOKE_HOME/.config"
+          ./install.sh --help | grep -q 'Usage: install.sh'
+          ./uninstall.sh --help | grep -q 'Usage: uninstall.sh'
+          ./install.sh -h > /dev/null
           BASHRC="$SMOKE_HOME/.bashrc"
           CONFIG="$SMOKE_HOME/.config/opencode"
 
