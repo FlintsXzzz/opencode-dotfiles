@@ -34,8 +34,13 @@ jobs:
           grep -q 'opencode portable env' "$BASHRC"
 
           # Re-running install must not duplicate the .bashrc hook.
+          # Pre-seed same-second backup dirs first: the backup must be
+          # disambiguated with a suffix, not nested into an existing dir.
+          mkdir -p "$CONFIG.bak.$(date +%Y%m%d-%H%M%S)" "$CONFIG.bak.$(date -d '+1 second' +%Y%m%d-%H%M%S)"
           HOME="$SMOKE_HOME" ./install.sh --yes --no-deps --no-skills
           test "$(grep -c 'opencode portable env' "$BASHRC" || true)" -eq 1
+          ls -d "$CONFIG".bak.*-2 > /dev/null
+          ls "$CONFIG".bak.*-2/env.sh > /dev/null
 
           # Unknown flags must fail before anything is touched
           # (regression: uninstall used to move the config first).

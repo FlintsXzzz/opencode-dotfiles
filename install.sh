@@ -57,9 +57,18 @@ mkdir -p "$CONFIG_DEST"
 
 ### Backup existing config
 if [ -d "$CONFIG_DEST" ] && [ "$(ls -A "$CONFIG_DEST" 2>/dev/null | wc -l)" -gt 0 ]; then
-  # Always timestamp the backup (fresh and --force runs alike)
+  # Always timestamp the backup (fresh and --force runs alike).
+  # Disambiguate with a numeric suffix if a backup from the same
+  # second already exists — otherwise mv would nest the config
+  # inside that directory instead of creating a sibling backup.
   TIMESTAMP=$(date +%Y%m%d-%H%M%S)
-  mv "$CONFIG_DEST" "$CONFIG_DEST.bak.$TIMESTAMP"
+  BACKUP_DEST="$CONFIG_DEST.bak.$TIMESTAMP"
+  suffix=2
+  while [ -e "$BACKUP_DEST" ]; do
+    BACKUP_DEST="$CONFIG_DEST.bak.$TIMESTAMP-$suffix"
+    suffix=$((suffix + 1))
+  done
+  mv "$CONFIG_DEST" "$BACKUP_DEST"
   mkdir -p "$CONFIG_DEST"
 fi
 
