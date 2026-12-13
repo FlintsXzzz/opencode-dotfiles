@@ -27,9 +27,16 @@ while [[ $# -gt 0 ]]; do
 done
 
 ### Backup current config BEFORE removal
+BACKUP_DEST=""
 if [ -d "$CONFIG_DEST" ] && [ "$(ls -A "$CONFIG_DEST" 2>/dev/null | wc -l)" -gt 0 ]; then
   TIMESTAMP=$(date +%Y%m%d-%H%M%S)
-  mv "$CONFIG_DEST" "$CONFIG_DEST.bak.$TIMESTAMP"
+  BACKUP_DEST="$CONFIG_DEST.bak.$TIMESTAMP"
+  suffix=2
+  while [ -e "$BACKUP_DEST" ]; do
+    BACKUP_DEST="$CONFIG_DEST.bak.$TIMESTAMP-$suffix"
+    suffix=$((suffix + 1))
+  done
+  mv "$CONFIG_DEST" "$BACKUP_DEST"
 fi
 
 ### Remove .bashrc hook block — idempotent
@@ -81,8 +88,12 @@ echo ""
 echo "========================================="
 echo "  Uninstall complete"
 echo "========================================="
-echo "  Config backed up to .bak.<timestamp>"
-echo "  To restore: mv $CONFIG_DEST.bak.<timestamp> $CONFIG_DEST"
+if [ -n "$BACKUP_DEST" ]; then
+  echo "  Config backed up to $BACKUP_DEST"
+  echo "  To restore: mv $BACKUP_DEST $CONFIG_DEST"
+else
+  echo "  No existing config was found, so nothing was backed up"
+fi
 echo "  User skills at $AGENTS_SKILLS are intact unless --yes --purge-skills was used"
 echo "  If --keep-env was used, env.sh is preserved in the backup"
 echo ""
