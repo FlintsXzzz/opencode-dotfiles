@@ -6,6 +6,25 @@ set -euo pipefail
 
 # Usage: install.sh [--yes] [--no-deps] [--no-skills] [--force]
 
+usage() {
+  cat <<'EOF'
+Usage: install.sh [--yes] [--no-deps] [--no-skills] [--force]
+
+Options:
+  --yes        Accepted for compatibility (installer is non-interactive)
+  --no-deps    Skip the npm install step
+  --no-skills  Skip copying skills-user/ into ~/.agents/skills
+  --force      Copy skills even when the destination already exists
+  -h, --help   Show this help and exit
+EOF
+}
+
+for arg in "$@"; do
+  case "$arg" in
+    -h|--help) usage; exit 0 ;;
+  esac
+done
+
 ### Location detection
 BUNDLE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
