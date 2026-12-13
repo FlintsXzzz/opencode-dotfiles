@@ -35,6 +35,7 @@ jobs:
           HOME="$SMOKE_HOME" ./install.sh --yes --no-deps --no-skills
           test -f "$CONFIG/env.sh"
           grep -q 'opencode portable env' "$BASHRC"
+          grep -q 'XDG_CONFIG_HOME' "$BASHRC"
 
           # Re-running install must not duplicate the .bashrc hook.
           # Pre-seed same-second backup dirs first: the backup must be
