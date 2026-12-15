@@ -154,6 +154,25 @@ jobs:
           test -f "$SKILLS_DIR/user-only-skill/SKILL.md"
           mv "$SMOKE_HOME/.agents/.skill-lock.json.hidden" "$SMOKE_HOME/.agents/.skill-lock.json"
 
+          # Purge is scoped by NAME, not content: a tracked skill the user
+          # edited after install is still removed. Pin the contract.
+          mkdir -p "$SKILLS_DIR/$LOCKED_SKILL"
+          echo "user-modified-after-install" > "$SKILLS_DIR/$LOCKED_SKILL/SKILL.md"
+          HOME="$SMOKE_HOME" ./uninstall.sh --purge-skills --yes
+          test ! -e "$SKILLS_DIR/$LOCKED_SKILL"
+          test -f "$SKILLS_DIR/user-only-skill/SKILL.md"
+
+          # Purge fails closed when the lock is present but unparseable:
+          # non-zero exit and nothing deleted.
+          cp "$SMOKE_HOME/.agents/.skill-lock.json" "$SMOKE_HOME/.agents/.skill-lock.json.valid"
+          printf 'not json {' > "$SMOKE_HOME/.agents/.skill-lock.json"
+          if HOME="$SMOKE_HOME" ./uninstall.sh --purge-skills --yes; then
+            echo "purge with an unparseable lock should have failed" >&2
+            exit 1
+          fi
+          test -f "$SKILLS_DIR/user-only-skill/SKILL.md"
+          mv "$SMOKE_HOME/.agents/.skill-lock.json.valid" "$SMOKE_HOME/.agents/.skill-lock.json"
+
           # --- rsync-less PATH exercises the tar fallback branch ---
           SHIM="$SMOKE_HOME/shim-bin"
           mkdir -p "$SHIM"
@@ -185,3 +204,21 @@ jobs:
           HOME="$SMOKE_HOME" ./uninstall.sh --yes
           test ! -e "$CONFIG"
           ls "$CONFIG".bak.*/env.sh > /dev/null
+
+          # --- bundle symlinks are copied AS symlinks, never dereferenced ---
+          # A symlink inside the bundle pointing outside it must not pull the
+          # target's content into the config dir. rsync -a and tar both
+          # preserve symlinks; pin that for both copy paths.
+          BUNDLE_COPY="$SMOKE_HOME/bundle-symlink"
+          mkdir -p "$BUNDLE_COPY"
+          cp install.sh env.sh.template "$BUNDLE_COPY"/
+          ln -s /etc/hostname "$BUNDLE_COPY/symlinked-file"
+          rm -rf "$CONFIG"
+          HOME="$SMOKE_HOME" "$BUNDLE_COPY/install.sh" --yes --no-deps --no-skills
+          test -L "$CONFIG/symlinked-file"
+          test "$(readlink "$CONFIG/symlinked-file")" = /etc/hostname
+          # ... and the tar fallback preserves them too
+          rm -rf "$CONFIG"
+          env -i HOME="$SMOKE_HOME" PATH="$SHIM" SHELL=/bin/bash bash "$BUNDLE_COPY/install.sh" --yes --no-deps --no-skills
+          test -L "$CONFIG/symlinked-file"
+          test "$(readlink "$CONFIG/symlinked-file")" = /etc/hostname
