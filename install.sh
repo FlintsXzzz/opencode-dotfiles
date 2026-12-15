@@ -111,12 +111,14 @@ EXCLUDES=(
 if command -v rsync &>/dev/null; then
   rsync -a "${EXCLUDES[@]}" "$BUNDLE_DIR"/. "$CONFIG_DEST"/
 else
-  # Fallback: tar pipe with excludes
+  # Fallback: tar pipe with excludes. Archive from inside the bundle
+  # (-C) so member names are relative (".") and land at the config root
+  # instead of being nested under "$CONFIG_DEST/home/...".
   tar --exclude=node_modules --exclude=.git --exclude=env.sh --exclude=.env --exclude=.secrets \
       --exclude='*.bak' --exclude=install.sh --exclude=uninstall.sh \
       --exclude=README.md --exclude=GLOBAL-MANIFEST.md --exclude=LICENSE \
       --exclude=skills-user \
-      -cf - "$BUNDLE_DIR"/. | tar -xf - -C "$CONFIG_DEST"
+      -cf - -C "$BUNDLE_DIR" . | tar -xf - -C "$CONFIG_DEST"
 fi
 
 ### env.sh generation
