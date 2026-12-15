@@ -109,3 +109,18 @@ jobs:
           # Regression: the tar fallback used to nest the bundle under
           # "$CONFIG/home/..." because it archived absolute member names.
           test ! -e "$CONFIG/home"
+
+          # --- --keep-env restores env.sh in place; without it env.sh stays in backup ---
+          rm -rf "$CONFIG".bak.*
+          cp "$CONFIG/env.sh" "$SMOKE_HOME/env.sh.before"
+          HOME="$SMOKE_HOME" ./uninstall.sh --keep-env
+          test -f "$CONFIG/env.sh"
+          cmp -s "$CONFIG/env.sh" "$SMOKE_HOME/env.sh.before"
+          ls "$CONFIG".bak.*/env.sh > /dev/null
+
+          # Without --keep-env the config dir is gone: env.sh only in the backup.
+          HOME="$SMOKE_HOME" ./install.sh --yes --no-deps --no-skills
+          rm -rf "$CONFIG".bak.*
+          HOME="$SMOKE_HOME" ./uninstall.sh --yes
+          test ! -e "$CONFIG"
+          ls "$CONFIG".bak.*/env.sh > /dev/null
