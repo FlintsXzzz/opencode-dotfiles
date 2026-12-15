@@ -14,7 +14,9 @@ Options:
   --yes           Required together with --purge-skills to delete user skills
   --keep-env      After backing up the config directory, restore env.sh into
                   the config directory (everything else stays in the backup)
-  --purge-skills  Also remove user skills from ~/.agents/skills (requires --yes)
+  --purge-skills  Also remove skills tracked in ~/.agents/.skill-lock.json
+                  from ~/.agents/skills (requires --yes; refuses when the
+                  lock file is missing or unparseable)
   -h, --help      Show this help and exit
 EOF
 }
@@ -44,6 +46,50 @@ while [[ $# -gt 0 ]]; do
   esac
   shift
 done
+
+### Parse skill names out of the skill lock (no jq dependency)
+parse_skill_lock() {
+  if command -v python3 >/dev/null 2>&1; then
+    python3 - "$SKILL_LOCK" <<'PY'
+import json
+import sys
+
+try:
+    with open(sys.argv[1], encoding="utf-8") as handle:
+        data = json.load(handle)
+except (OSError, ValueError):
+    sys.exit(1)
+skills = data.get("skills")
+if not isinstance(skills, dict):
+    sys.exit(1)
+for name in skills:
+    print(name)
+PY
+  else
+    # Known format: entries are lines like `    "name": {` (4-space indent).
+    sed -n 's/^    "\([^"]*\)": {$/\1/p' "$SKILL_LOCK"
+  fi
+}
+
+### --purge-skills validation: fail closed BEFORE touching anything
+PURGE_NAMES=()
+if [ "$PURGE_SKILLS" = "yes" ] && [ "$YES" = "yes" ]; then
+  if [ ! -f "$SKILL_LOCK" ]; then
+    echo "Error: --purge-skills: $SKILL_LOCK not found; refusing to purge (fail closed)" >&2
+    exit 2
+  fi
+  while IFS= read -r skill_name; do
+    [ -n "$skill_name" ] || continue
+    case "$skill_name" in
+      .|..|*/*) echo "Warning: skipping unsafe skill name '$skill_name' from $SKILL_LOCK" >&2 ;;
+      *) PURGE_NAMES+=("$skill_name") ;;
+    esac
+  done < <(parse_skill_lock)
+  if [ "${#PURGE_NAMES[@]}" -eq 0 ]; then
+    echo "Error: no skills parsed from $SKILL_LOCK; refusing to purge (fail closed)" >&2
+    exit 2
+  fi
+fi
 
 ### Backup current config BEFORE removal
 BACKUP_DEST=""
@@ -94,9 +140,17 @@ fi
 
 ### Skills handling — do NOT delete user skills by default
 if [ "$PURGE_SKILLS" = "yes" ] && [ "$YES" = "yes" ]; then
-  # Both --yes and --purge-skills: remove user skills entirely
-  rm -rf "$AGENTS_SKILLS"
-  echo "Note: User skills at $AGENTS_SKILLS removed (--purge-skills used)."
+  # Remove only skills tracked in the lock; everything else is user data.
+  removed=0
+  for skill_name in "${PURGE_NAMES[@]}"; do
+    target_dir="$AGENTS_SKILLS/$skill_name"
+    if [ -e "$target_dir" ]; then
+      rm -rf "$target_dir"
+      removed=$((removed + 1))
+    fi
+  done
+  echo "Note: removed $removed tracked skill(s) from $AGENTS_SKILLS (--purge-skills used)."
+  echo "Note: $SKILL_LOCK kept (tracks user skills)."
 else
   # Default: keep user skills intact
   if [ -d "$AGENTS_SKILLS" ]; then
