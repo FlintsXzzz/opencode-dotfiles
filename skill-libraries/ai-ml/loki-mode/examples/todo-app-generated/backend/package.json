@@ -9,7 +9,7 @@
     "dev": "ts-node src/index.ts"
   },
   "dependencies": {
-    "better-sqlite3": "^12.11.1",
+    "better-sqlite3": "^13.2.0",
     "cors": "^2.8.6",
     "express": "^4.22.3",
     "express-rate-limit": "^8.6.2"
