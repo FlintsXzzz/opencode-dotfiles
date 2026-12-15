@@ -42,13 +42,19 @@ jobs:
           # disambiguated with a suffix, not nested into an existing dir.
           # Seed same-second backups across a small window so suffix
           # disambiguation is exercised deterministically even on slow runners.
-          for offset in 0 1 2 3 4 5; do
+          for offset in $(seq 0 14); do
             mkdir -p "$CONFIG.bak.$(date -d "+$offset seconds" +%Y%m%d-%H%M%S)"
           done
           HOME="$SMOKE_HOME" ./install.sh --yes --no-deps --no-skills
           test "$(grep -c 'opencode portable env' "$BASHRC" || true)" -eq 1
-          ls -d "$CONFIG".bak.*-2 > /dev/null
-          ls "$CONFIG".bak.*-2/env.sh > /dev/null
+          # WHICH suffix collides depends on how many seconds the install
+          # took, so assert the contract: a suffixed sibling backup holds
+          # env.sh and the config was never nested inside a backup dir.
+          test "$(ls -d "$CONFIG".bak.*-[0-9]* | wc -l)" -ge 1
+          ls "$CONFIG".bak.*-[0-9]*/env.sh > /dev/null
+          for d in "$CONFIG".bak.*; do
+            test ! -e "$d/opencode"
+          done
 
           # Unknown flags must fail before anything is touched
           # (regression: uninstall used to move the config first).
