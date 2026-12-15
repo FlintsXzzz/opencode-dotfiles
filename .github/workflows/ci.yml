@@ -65,3 +65,47 @@ jobs:
           grep -q 'LAST_LINE_MARKER=still-here' "$BASHRC"
           ls -d "$SMOKE_HOME"/.config/opencode.bak.* > /dev/null
           test ! -e "$CONFIG"
+
+          # --- skills copy semantics: default preserves, --force overwrites ---
+          SKILL_NAME="$(ls "$PWD/skills-user" | head -1)"
+          SKILLS_DIR="$SMOKE_HOME/.agents/skills"
+          mkdir -p "$SKILLS_DIR/$SKILL_NAME"
+          echo "custom-marker" > "$SKILLS_DIR/$SKILL_NAME/SKILL.md"
+
+          HOME="$SMOKE_HOME" ./install.sh --yes --no-deps
+          grep -q 'custom-marker' "$SKILLS_DIR/$SKILL_NAME/SKILL.md"
+          test -f "$SMOKE_HOME/.agents/.skill-lock.json"
+
+          HOME="$SMOKE_HOME" ./install.sh --yes --no-deps --force
+          if grep -q 'custom-marker' "$SKILLS_DIR/$SKILL_NAME/SKILL.md"; then
+            echo "--force did not overwrite the existing skill file" >&2
+            exit 1
+          fi
+          cmp -s "$SKILLS_DIR/$SKILL_NAME/SKILL.md" "skills-user/$SKILL_NAME/SKILL.md"
+
+          # --- uninstall keeps skills unless --purge-skills AND --yes ---
+          HOME="$SMOKE_HOME" ./uninstall.sh --yes
+          test -d "$SKILLS_DIR/$SKILL_NAME"
+          HOME="$SMOKE_HOME" ./uninstall.sh --purge-skills
+          test -d "$SKILLS_DIR/$SKILL_NAME"
+          test -f "$SMOKE_HOME/.agents/.skill-lock.json"
+          HOME="$SMOKE_HOME" ./uninstall.sh --purge-skills --yes
+          test ! -e "$SKILLS_DIR"
+          test -f "$SMOKE_HOME/.agents/.skill-lock.json"
+
+          # --- rsync-less PATH exercises the tar fallback branch ---
+          SHIM="$SMOKE_HOME/shim-bin"
+          mkdir -p "$SHIM"
+          for cmd in bash head sed wc ls mkdir mv date grep cp dirname basename tar; do
+            ln -s "$(command -v "$cmd")" "$SHIM/$cmd"
+          done
+          if PATH="$SHIM" command -v rsync > /dev/null; then
+            echo "rsync leaked into the shim PATH" >&2
+            exit 1
+          fi
+          env -i HOME="$SMOKE_HOME" PATH="$SHIM" SHELL=/bin/bash bash ./install.sh --yes --no-deps --no-skills
+          test -f "$CONFIG/env.sh"
+          test -f "$CONFIG/opencode.json"
+          # Regression: the tar fallback used to nest the bundle under
+          # "$CONFIG/home/..." because it archived absolute member names.
+          test ! -e "$CONFIG/home"
