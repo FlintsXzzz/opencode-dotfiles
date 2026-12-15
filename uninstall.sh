@@ -12,7 +12,8 @@ Usage: uninstall.sh [--yes] [--keep-env] [--purge-skills]
 
 Options:
   --yes           Required together with --purge-skills to delete user skills
-  --keep-env      Keep the config directory (a backup is still created)
+  --keep-env      After backing up the config directory, restore env.sh into
+                  the config directory (everything else stays in the backup)
   --purge-skills  Also remove user skills from ~/.agents/skills (requires --yes)
   -h, --help      Show this help and exit
 EOF
@@ -85,6 +86,12 @@ if [ "$KEEP_ENV" != "yes" ]; then
   rm -rf "$CONFIG_DEST"
 fi
 
+### --keep-env: restore env.sh into a fresh config dir from the backup
+if [ "$KEEP_ENV" = "yes" ] && [ -n "$BACKUP_DEST" ] && [ -f "$BACKUP_DEST/env.sh" ]; then
+  mkdir -p "$CONFIG_DEST"
+  cp "$BACKUP_DEST/env.sh" "$CONFIG_DEST/env.sh"
+fi
+
 ### Skills handling — do NOT delete user skills by default
 if [ "$PURGE_SKILLS" = "yes" ] && [ "$YES" = "yes" ]; then
   # Both --yes and --purge-skills: remove user skills entirely
@@ -113,7 +120,7 @@ else
   echo "  No existing config was found, so nothing was backed up"
 fi
 echo "  User skills at $AGENTS_SKILLS are intact unless --yes --purge-skills was used"
-echo "  If --keep-env was used, env.sh is preserved in the backup"
+echo "  If --keep-env was used, env.sh was restored to $CONFIG_DEST"
 echo ""
 
 exit 0
