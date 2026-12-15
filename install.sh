@@ -160,11 +160,15 @@ if [[ "$SHELL" != */bash ]]; then
   fi
 fi
 
-### Deps: npm install
+### Deps: npm ci (locked) or npm install (unpinned fallback)
 if [ "$NO_DEPS" = "no" ]; then
   if command -v npm &>/dev/null; then
-    cd "$CONFIG_DEST" 2>/dev/null || true
-    npm install --ignore-scripts 2>&1 || echo "Warning: npm install had issues"
+    if [ -f "$CONFIG_DEST/package-lock.json" ]; then
+      ( cd "$CONFIG_DEST" && npm ci --ignore-scripts 2>&1 ) || echo "Warning: npm ci had issues"
+    else
+      echo "Warning: no package-lock.json in bundle — resolving latest dependency versions (supply-chain risk)"
+      ( cd "$CONFIG_DEST" && npm install --ignore-scripts 2>&1 ) || echo "Warning: npm install had issues"
+    fi
   else
     echo "Warning: npm not found — skip deps step (non-fatal)"
   fi
@@ -190,9 +194,24 @@ if [ "$NO_SKILLS" != "skip" ]; then
       fi
     done
   fi
-  # Copy .skill-lock.json to $HOME/.agents/.skill-lock.json
+  # Copy .skill-lock.json to $HOME/.agents/.skill-lock.json.
+  # Without --force, never clobber an existing lock silently: back it up first
+  # so locally tracked skills are not lost.
   mkdir -p "$HOME/.agents"
-  cp -f "$BUNDLE_DIR"/skills-user/.skill-lock.json "$HOME/.agents/.skill-lock.json"
+  SRC_LOCK="$BUNDLE_DIR/skills-user/.skill-lock.json"
+  DEST_LOCK="$HOME/.agents/.skill-lock.json"
+  if [ -f "$DEST_LOCK" ] && [ "$FORCE" != "yes" ] && ! cmp -s "$SRC_LOCK" "$DEST_LOCK"; then
+    LOCK_TIMESTAMP=$(date +%Y%m%d-%H%M%S)
+    LOCK_BACKUP="$DEST_LOCK.bak.$LOCK_TIMESTAMP"
+    suffix=2
+    while [ -e "$LOCK_BACKUP" ]; do
+      LOCK_BACKUP="$DEST_LOCK.bak.$LOCK_TIMESTAMP-$suffix"
+      suffix=$((suffix + 1))
+    done
+    cp -p "$DEST_LOCK" "$LOCK_BACKUP"
+    echo "Note: existing $DEST_LOCK backed up to $LOCK_BACKUP (use --force to overwrite silently)"
+  fi
+  cp -f "$SRC_LOCK" "$DEST_LOCK"
 fi
 
 ### Post-install summary
