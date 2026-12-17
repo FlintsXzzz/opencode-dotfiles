@@ -54,6 +54,10 @@
 | memory | local | ✅ | ⚠️ Requires `OPENCODE_BIN_DIRS` on PATH |
 | gh_grep | remote | ✅ | No — **provided by `opencode-skills-collection@latest` plugin**, not core config |
 
+> The `my-opencode-config` snapshot's MCP set (15 servers, nested `mcp.servers`
+> shape) ships as an optional profile: `profiles/mcp-snapshot.jsonc`
+> (see `profiles/README.md`).
+
 ---
 
 ## 3. Environment Variables Required
