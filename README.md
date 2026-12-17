@@ -1,4 +1,4 @@
-# Personal OpenCode setup, packaged for one-command setup on any machine.
+# Personal OpenCode setup, packaged for one-command setup on any machine
 
 Fully templated config (no hardcoded paths), autonomous orchestrator (default agent auto-decomposes and dispatches), 34 registered subagents, 394 skills (115 bundled + 279 user), 14 MCP servers (+ an optional 15-server profile).
 
@@ -16,7 +16,7 @@ bash 4+, optional npm (for plugins), optional git
 
 ## Quickstart
 
-```
+```bash
 git clone <repo-url> opencode-dotfiles && cd opencode-dotfiles
 ./install.sh
 # then: nano ~/.config/opencode/env.sh   (fill OPENCODE_BIN_DIRS)
@@ -27,7 +27,7 @@ opencode doctor
 ## What you get
 
 | Component | Count |
-|-----------|-------|
+| ----------- | ------- |
 | Primary agents | 2 |
 | Subagents | 34 |
 | Commands | 157 (+ openagents/ subdir) |
@@ -44,7 +44,7 @@ opencode doctor
 ## Environment variables
 
 | Variable | Required? | Description |
-|----------|-----------|-------------|
+| ---------- | ----------- | ------------- |
 | OPENCODE_BIN_DIRS | ✅ Always | Colon-separated extra bin dirs (e.g. nodejs bin + `~/.local/bin`) prepended to local MCP servers' PATH |
 | VOLTRA_ROOT | Optional | Filesystem MCP root |
 | ARDUINO_SKETCH_ROOT | Optional | Arduino MCP sketch root (typically `$VOLTRA_ROOT/firmware`) |
@@ -55,7 +55,7 @@ opencode doctor
 
 ## Layout
 
-```
+```text
 opencode-dotfiles/
 ├── install.sh                 # main installer (bash, POSIX-ish, no deps beyond bash+coreutils)
 ├── uninstall.sh               # safe uninstaller
@@ -105,6 +105,18 @@ opencode-dotfiles/
 - GitHub MCP 401 → missing PAT; place at `~/.config/opencode/.secrets/github-pat`
 - claude-mem silent → start worker: `npx claude-mem start &`
 - skills missing → re-run `./install.sh --force`
+
+## Related projects
+
+Surveyed 2026-12-17 for ideas worth adapting:
+
+| Project | What it brings |
+| --- | --- |
+| [joelhooks/opencode-config](https://github.com/joelhooks/opencode-config) | Swarm-style multi-agent orchestration on swarm-tools |
+| [nexxeln/opencode-config](https://github.com/nexxeln/opencode-config) | Minimal, well-documented layout |
+| [flpbalada/my-opencode-config](https://github.com/flpbalada/my-opencode-config) | Skills-as-executable-knowledge framing |
+| [jjmartres/opencode](https://github.com/jjmartres/opencode) | Stow-based deployment, markdownlint + pre-commit hygiene |
+| [archibate/dotfiles-opencode](https://github.com/archibate/dotfiles-opencode) | Safety-first prompting, brainstorm → task-list workflow |
 
 ## Footer
 

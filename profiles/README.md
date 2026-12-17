@@ -13,7 +13,7 @@ machine that synced on 2026-10-21), extracted in the current nested
 **Composition** (15 servers):
 
 | Relation to base `opencode.jsonc` | Servers |
-|---|---|
+| --- | --- |
 | Overlap — merging overrides the base entry | `context7`, `supabase`, `github`, `sentry`, `playwright`, `firecrawl`, `exa` |
 | Unique to this profile | `tinyfish`, `openwork`, `skillsmp`, `deepwiki`, `git`, `chrome-devtools`, `next-devtools`, `railway` |
 | Only in base config | `sequential-thinking`, `vercel`, `filesystem`, `codegraph`, `semgrep` (disabled), `memory`, `arduino` |
@@ -24,13 +24,13 @@ Notable differences on the overlapping entries: `github` reads
 `playwright` launches a local `pw-mcp` binary instead of `npx @playwright/mcp`;
 `firecrawl` uses the OAuth endpoint; `exa` sends `x-api-key` from `EXA_API_KEY`.
 
-**Activation**
+### Activation
 
 - Global: merge the `mcp.servers` block into `~/.config/opencode/opencode.json(c)`.
 - Per project: copy the file to the project as `opencode.json` (project config
   merges over global).
 
-**Dependencies**
+### Dependencies
 
 - Secret files: `~/.secrets/tinyfish-key`, `~/.secrets/gh-mcp-token`,
   `~/.secrets/supabase-pat`; env: `EXA_API_KEY`.

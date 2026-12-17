@@ -9,7 +9,7 @@
 ## 1. Config Categories
 
 | # | Category | Global Location | Count | Portable? |
-|---|----------|----------------|-------|-----------|
+| --- | ---------- | ---------------- | ------- | ----------- |
 | 1 | **Primary agents** | `~/.config/opencode/agent/core/` | 2 (`openagent.md`, `opencoder.md`) | ✅ Content-only `.md` |
 | 2 | **Subagent agents** | `~/.config/opencode/agent/subagents/` | 5 subdirs (code, core, development, system-builder) | ✅ Content-only `.md` |
 | 3 | **Tool-call agents** | `~/.config/opencode/agents/*.md` | 23 files (ai-security-auditor → ux-architect) | ✅ Content-only `.md` |
@@ -37,7 +37,7 @@
 ## 2. MCP Servers (14 total)
 
 | Server | Type | Enabled | Machine-Specific? |
-|--------|------|---------|-------------------|
+| -------- | ------ | --------- | ------------------- |
 | context7 | remote | ✅ | No |
 | supabase | remote | ✅ | No |
 | github | remote | ✅ | ⚠️ Uses `{file:~/.config/opencode/.secrets/github-pat}` |
@@ -65,7 +65,7 @@
 The global config resolves `{env:VAR}` **from the process environment only** — opencode does NOT auto-load config-dir `.env` files. The portable pattern is a machine-local `env.sh` (sourced from `.bashrc` via a guarded `[ -f ... ] && . ...` line) that the installer generates from a template, so the shared repo never contains machine paths.
 
 | Variable | Purpose | Required? |
-|----------|---------|-----------|
+| ---------- | --------- | ----------- |
 | `OPENCODE_BIN_DIRS` | Colon-separated extra bin dirs (e.g. nodejs bin + `~/.local/bin`) prepended to local MCP servers' PATH | ✅ Always (local MCPs fail without it) |
 | `VOLTRA_ROOT` | Filesystem MCP root | Only if filesystem MCP used |
 | `ARDUINO_SKETCH_ROOT` | Arduino MCP sketch root (typically `$VOLTRA_ROOT/firmware`) | Only if arduino MCP used |
@@ -80,7 +80,7 @@ The global config resolves `{env:VAR}` **from the process environment only** —
 ## 4. What Stays Project-Local (NOT in global config)
 
 | Item | Location | Why Local |
-|------|----------|-----------|
+| ------ | ---------- | ----------- |
 | VOLTRA opencode.json | `/mnt/c/Users/Arfi/Downloads/VOLTRA/opencode.json` | WSL project-specific formatters |
 | VOLTRA AGENTS.md | `/mnt/c/Users/Arfi/Downloads/VOLTRA/AGENTS.md` | Project-specific rules |
 | VOLTRA .agents/ | `/mnt/c/Users/Arfi/Downloads/VOLTRA/.agents/` | Project-specific rules |
@@ -92,7 +92,7 @@ The global config resolves `{env:VAR}` **from the process environment only** —
 ## 5. What Breaks on a Fresh Machine
 
 | Issue | Impact | Fix |
-|-------|--------|-----|
+| ------- | -------- | ----- |
 | `opencode.jsonc` hardcoded `/home/arfi` paths | MCP servers fail to launch | Templated via `{env:OPENCODE_BIN_DIRS}`, `{env:VOLTRA_ROOT}`, `{env:ARDUINO_SKETCH_ROOT}` |
 | `opencode.jsonc` hardcoded `/mnt/c/...` paths | Filesystem/Arduino MCP fail | `{env:VOLTRA_ROOT}` / `{env:ARDUINO_SKETCH_ROOT}` |
 | `auth.json` (600 perms) | Cannot share across users/machines | Re-generate via `opencode auth` |
@@ -121,7 +121,7 @@ Skills in `~/.agents/skills/` are tracked in `.skill-lock.json` with source URLs
 Key upstream repos (skill count):
 
 | Repo | Skills | URL |
-|------|--------|-----|
+| ------ | -------- | ----- |
 | jeffallan/claude-skills | 67 | https://github.com/jeffallan/claude-skills |
 | obra/superpowers | 14 | https://github.com/obra/superpowers |
 | subsy/ralph-tui | 5 | https://github.com/subsy/ralph-tui |
