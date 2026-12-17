@@ -1,6 +1,0 @@
-{
-  "name": "ocd-shim-host",
-  "private": true,
-  "type": "module",
-  "dependencies": { "opencode-chrome-devtools": "1.0.4" }
-}

@@ -1,0 +1,109 @@
+// MCP profile extracted from the my-opencode-config snapshot (synced 2026-10-21).
+// 15 servers, nested `mcp.servers` shape (current schema; the base opencode.jsonc
+// still uses the flat legacy shape). `/home/hype` paths are templated as {env:HOME}.
+// Overlaps with base config (merging overrides): context7, supabase, github, sentry,
+// playwright, firecrawl, exa. Unique here: tinyfish, openwork, skillsmp, deepwiki,
+// git, chrome-devtools, next-devtools, railway. See profiles/README.md.
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "exa": {
+        "type": "remote",
+        "url": "https://mcp.exa.ai/mcp",
+        "oauth": false,
+        "headers": {
+          "x-api-key": "{env:EXA_API_KEY}"
+        }
+      },
+      "firecrawl": {
+        "type": "remote",
+        "url": "https://mcp.firecrawl.dev/v2/mcp-oauth"
+      },
+      "tinyfish": {
+        "type": "remote",
+        "url": "https://agent.tinyfish.ai/mcp?connect_attempt_id=68d5b6f5-1533-43c9-acc4-af3f93cb248c",
+        "oauth": false,
+        "headers": {
+          "X-API-Key": "{file:~/.secrets/tinyfish-key}"
+        }
+      },
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp"
+      },
+      "sentry": {
+        "type": "remote",
+        "url": "https://mcp.sentry.dev/mcp/sman-cmbbs"
+      },
+      "openwork": {
+        "type": "remote",
+        "url": "https://api.openworklabs.com/mcp/agent"
+      },
+      "skillsmp": {
+        "type": "remote",
+        "url": "https://skillsmp.com/mcp",
+        "oauth": false
+      },
+      "playwright": {
+        "type": "local",
+        "command": [
+          "{env:HOME}/.local/bin/pw-mcp"
+        ],
+        "enabled": true
+      },
+      "deepwiki": {
+        "type": "remote",
+        "url": "https://mcp.deepwiki.com/mcp",
+        "enabled": true
+      },
+      "git": {
+        "type": "local",
+        "command": [
+          "uvx",
+          "mcp-server-git"
+        ],
+        "enabled": true
+      },
+      "chrome-devtools": {
+        "type": "local",
+        "command": [
+          "{env:HOME}/.local/bin/cdp-mcp"
+        ],
+        "enabled": true
+      },
+      "next-devtools": {
+        "type": "local",
+        "command": [
+          "{env:HOME}/.local/bin/ndx-mcp"
+        ],
+        "enabled": true
+      },
+      "github": {
+        "type": "remote",
+        "url": "https://api.githubcopilot.com/mcp/",
+        "enabled": true,
+        "oauth": false,
+        "headers": {
+          "Authorization": "Bearer {file:~/.secrets/gh-mcp-token}"
+        }
+      },
+      "supabase": {
+        "type": "remote",
+        "url": "https://mcp.supabase.com/mcp?read_only=true",
+        "enabled": true,
+        "oauth": false,
+        "headers": {
+          "Authorization": "Bearer {file:~/.secrets/supabase-pat}"
+        }
+      },
+      "railway": {
+        "type": "local",
+        "command": [
+          "{env:HOME}/.local/bin/rly-mcp"
+        ],
+        "enabled": true
+      }
+    }
+  }
+}
