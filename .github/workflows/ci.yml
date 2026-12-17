@@ -13,11 +13,28 @@ jobs:
       - name: Syntax check and shellcheck (warning severity)
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck
-          bash -n install.sh uninstall.sh
+          bash -n install.sh uninstall.sh link.sh
           # --severity=warning matches the repo's existing gate; the info-level
           # SC2016 findings are intentional ($HOME must stay literal in the
           # generated .bashrc hook lines).
-          shellcheck --severity=warning install.sh uninstall.sh
+          shellcheck --severity=warning install.sh uninstall.sh link.sh
+      - name: Markdown lint (root docs)
+        run: npx --yes markdownlint-cli2 README.md GLOBAL-MANIFEST.md SECURITY.md AGENTS.md profiles/README.md snapshot/README.md
+      - name: Smoke test link.sh in a temp HOME
+        run: |
+          set -euo pipefail
+          export SMOKE_HOME="$(mktemp -d)"
+          export XDG_CONFIG_HOME="$SMOKE_HOME/.config"
+          ./link.sh --help | grep -q 'Usage: link.sh'
+          if ./link.sh --bogus; then
+            echo "link.sh --bogus should have failed" >&2
+            exit 1
+          fi
+          HOME="$SMOKE_HOME" ./link.sh --yes
+          test -L "$XDG_CONFIG_HOME/opencode/opencode.jsonc"
+          # Re-running is idempotent: no new backups, links unchanged.
+          HOME="$SMOKE_HOME" ./link.sh --yes
+          test -z "$(ls -d "$XDG_CONFIG_HOME"/opencode.bak.* 2>/dev/null || true)"
       - name: Smoke test install/uninstall in a temp HOME
         run: |
           set -euo pipefail
