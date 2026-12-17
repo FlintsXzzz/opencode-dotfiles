@@ -96,6 +96,7 @@ opencode-dotfiles/
 ## Portability notes
 
 - `{env:}` templating only from process env (no .env auto-load → env.sh + bashrc hook)
+- `permissions` in `opencode.jsonc` deny reads of env files (`.env*`, `env.sh`) and secret stores (`~/.secrets`, `~/.aws`, SSH keys, `*.pem`) so their contents never reach the model; `*.env.example` stays readable
 - auth.json machine-specific; must re-generate via `opencode auth` per machine
 - GitHub PAT required per-machine; place at `~/.config/opencode/.secrets/github-pat` or export `GITHUB_PERSONAL_ACCESS_TOKEN`
 - claude-mem worker: start with `npx claude-mem start &`
