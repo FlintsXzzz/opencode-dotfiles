@@ -1,0 +1,11 @@
+{
+  "name": "opencode-smart-voice-notify-v2shim",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.js",
+  "description": "v2 compatibility shim: opencode-smart-voice-notify@1.4.0 ships v1-only and is rejected by OpenCode 2.0.32",
+  "dependencies": {
+    "opencode-smart-voice-notify": "1.4.0"
+  }
+}
