@@ -1,6 +1,6 @@
 # Personal OpenCode setup, packaged for one-command setup on any machine.
 
-Fully templated config (no hardcoded paths), autonomous orchestrator (default agent auto-decomposes and dispatches), 34 registered subagents, 126 skills (116 user + 10 config), 14 MCP servers.
+Fully templated config (no hardcoded paths), autonomous orchestrator (default agent auto-decomposes and dispatches), 34 registered subagents, 394 skills (115 bundled + 279 user), 14 MCP servers (+ an optional 15-server profile).
 
 ## Features (best of)
 
@@ -30,11 +30,11 @@ opencode doctor
 |-----------|-------|
 | Primary agents | 2 |
 | Subagents | 34 |
-| Commands | 9 + openagents/ subdir |
+| Commands | 157 (+ openagents/ subdir) |
 | Context | 7 subdirs + navigation.md |
-| Skills | 126 (116 user + 10 config) |
+| Skills | 394 (115 bundled + 279 user) |
 | Plugins | 3 entries (opencode-skills-collection@latest, oh-my-opencode-slim, ./plugins/claude-mem.js) |
-| MCP servers | 14 |
+| MCP servers | 14 (+ optional profile: profiles/mcp-snapshot.jsonc) |
 | Model mappings | 1 preset (opencode-go) |
 | Agent metadata | 1 file (agent-metadata.json) |
 | TUI config | 1 file (tui.json) |
@@ -73,15 +73,17 @@ opencode-dotfiles/
 ├── package-lock.json          # pinned deps for `npm install` (plugin support)
 ├── agent/                     # COPIED (core/, subagents/)
 ├── agents/                    # COPIED (23 files)
-├── command/                   # COPIED (+ openagents/ subdir)
+├── command/                   # 157 commands (+ openagents/ subdir)
 ├── config/                    # COPIED (agent-metadata.json etc.)
 ├── context/                   # COPIED (7 subdirs + navigation.md)
 ├── plugins/                   # COPIED (claude-mem.js etc.)
-├── skills/                    # COPIED (10 real + 105 category pointers)
+├── profiles/                  # optional config profiles (mcp-snapshot.jsonc)
+├── skills/                    # 115 bundled skills
 ├── skill-libraries/           # COPIED
+├── snapshot/                  # raw my-opencode-config snapshot (provenance)
 ├── tool/                      # COPIED (env/index.ts etc.)
 ├── .oh-my-opencode-slim/      # COPIED (skills-manifest.json)
-└── skills-user/               # COPY of ~/.agents/skills (all 116 skill dirs)
+└── skills-user/               # COPY of ~/.agents/skills (279 skill dirs)
     └── .skill-lock.json       # COPY of ~/.agents/.skill-lock.json
 ```
 
