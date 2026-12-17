@@ -19,6 +19,7 @@ bash 4+, optional npm (for plugins), optional git
 ```bash
 git clone <repo-url> opencode-dotfiles && cd opencode-dotfiles
 ./install.sh
+# alternative: ./link.sh   (symlink the bundle instead of copying - repo edits go live)
 # then: nano ~/.config/opencode/env.sh   (fill OPENCODE_BIN_DIRS)
 opencode auth login
 opencode doctor
@@ -58,6 +59,7 @@ opencode doctor
 ```text
 opencode-dotfiles/
 ├── install.sh                 # main installer (bash, POSIX-ish, no deps beyond bash+coreutils)
+├── link.sh                    # stow-style alternative: symlink the bundle instead of copying
 ├── uninstall.sh               # safe uninstaller
 ├── README.md                  # curated "best of" + quickstart
 ├── GLOBAL-MANIFEST.md         # portability manifest (source machine inventory)
