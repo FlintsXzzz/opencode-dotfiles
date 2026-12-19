@@ -7,8 +7,8 @@
     "subagent_depth": 2
   },
   "plugins": [
-    "opencode-skills-collection@latest",
-    "oh-my-opencode-slim",
+    "opencode-skills-collection@5.0.0",
+    "oh-my-opencode-slim@3.0.9",
     // Local plugin paths must be DIRECTORIES in V2 (index.js inside).
     "./plugins/claude-mem"
   ],
@@ -88,7 +88,7 @@
         "command": [
           "npx",
           "-y",
-          "@modelcontextprotocol/server-sequential-thinking"
+          "@modelcontextprotocol/server-sequential-thinking@2.2.2"
         ],
         "environment": {
           "PATH": "{env:OPENCODE_BIN_DIRS}:{env:PATH}"
@@ -104,7 +104,7 @@
         "command": [
           "npx",
           "-y",
-          "@playwright/mcp@latest"
+          "@playwright/mcp@0.0.88"
         ],
         "environment": {
           "PATH": "{env:OPENCODE_BIN_DIRS}:{env:PATH}"
@@ -117,7 +117,7 @@
         "command": [
           "npx",
           "-y",
-          "@modelcontextprotocol/server-filesystem",
+          "@modelcontextprotocol/server-filesystem@2.5.0",
           "{env:VOLTRA_ROOT}"
         ],
         "environment": {
@@ -169,7 +169,7 @@
         "command": [
           "npx",
           "-y",
-          "arduino-mcp-server"
+          "arduino-mcp-server@0.2.8"
         ],
         "environment": {
           "PATH": "{env:OPENCODE_BIN_DIRS}:{env:PATH}",
@@ -183,7 +183,7 @@
         "command": [
           "npx",
           "-y",
-          "@modelcontextprotocol/server-memory"
+          "@modelcontextprotocol/server-memory@2.2.4"
         ],
         "environment": {
           "PATH": "{env:OPENCODE_BIN_DIRS}:{env:PATH}"
