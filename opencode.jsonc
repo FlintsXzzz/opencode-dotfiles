@@ -8,9 +8,7 @@
   },
   "plugins": [
     "opencode-skills-collection@5.0.0",
-    "oh-my-opencode-slim@3.0.9",
-    // Local plugin paths must be DIRECTORIES in V2 (index.js inside).
-    "./plugins/claude-mem"
+    "oh-my-opencode-slim@3.0.9"
   ],
   // Ordered rules; the LAST match wins. Denies env files and secret stores so
   // their contents never reach the model (see joelhooks/opencode-config#5).

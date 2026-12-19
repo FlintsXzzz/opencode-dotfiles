@@ -1,9 +1,9 @@
 ---
-name: BuildAgent
+
 description: Type check and build validation agent
 mode: subagent
 temperature: 0.1
-dependencies: []
+
 permission:
   bash:
     "tsc": "allow"
@@ -18,8 +18,7 @@ permission:
     "*": "deny"
   edit:
     "**/*": "deny"
-  write:
-    "**/*": "deny"
+  
   task:
     contextscout: "allow"
     "*": "deny"

@@ -1,9 +1,9 @@
 ---
-name: TestEngineer
+
 description: Test authoring and TDD agent
 mode: subagent
 temperature: 0.1
-dependencies: []
+
 permission:
   bash:
     "npx vitest *": "allow"
