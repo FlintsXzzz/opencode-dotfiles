@@ -97,37 +97,19 @@ updates:
         update-types:
           - "minor"
           - "patch"
-version: 2
-updates:
-  - package-ecosystem: npm
-    directory: "/config/plugins/opencode-chrome-devtools"
+  - package-ecosystem: "npm"
+    directory: "/plugins/opencode-chrome-devtools"
     schedule:
-      interval: weekly
+      interval: "weekly"
+      day: "monday"
     open-pull-requests-limit: 10
-    groups:
-      npm-dependencies:
-        patterns:
-          - "*"
-  - package-ecosystem: npm
-    directory: "/config/plugins/smart-voice-notify"
+    labels:
+      - "dependencies"
+  - package-ecosystem: "npm"
+    directory: "/plugins/smart-voice-notify"
     schedule:
-      interval: weekly
+      interval: "weekly"
+      day: "monday"
     open-pull-requests-limit: 10
-    groups:
-      npm-dependencies:
-        patterns:
-          - "*"
-  - package-ecosystem: npm
-    directory: "/config/skills/archify"
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 10
-    groups:
-      npm-dependencies:
-        patterns:
-          - "*"
-  - package-ecosystem: pip
-    directory: "/config/skills/skill-comply"
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"

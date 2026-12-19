@@ -1,0 +1,10 @@
+# Keep shell scripts LF so they run on every platform (CRLF breaks bash shebangs).
+*.sh text eol=lf
+
+# Templates are sourced by bash too: CRLF would poison every exported value.
+*.template text eol=lf
+
+# Windows launchers stay CRLF.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf

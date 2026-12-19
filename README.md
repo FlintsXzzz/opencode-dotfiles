@@ -14,12 +14,26 @@ Fully templated config (no hardcoded paths), autonomous orchestrator (default ag
 
 bash 4+, optional npm (for plugins), optional git
 
+### Platforms
+
+| OS | Shell | Notes |
+| --- | --- | --- |
+| Linux | bash / zsh | env hook appended to `~/.bashrc` (and `~/.zshrc` when zsh is present) |
+| macOS | zsh (default) | env hook appended to `~/.bashrc` and `~/.zshrc` |
+| Windows | Git Bash / MSYS2 | PATH separator is `;`; `OPENCODE_BIN_DIRS` is also persisted as a user env var (via PowerShell) so the desktop app sees it without bash |
+
+The installer detects the platform, preserves machine-specific files on re-runs (`env.sh`, `service.json`, `auth.json`, `.secrets`, `node_modules`), and tolerates files skipped by antivirus instead of aborting.
+
+The shipped config targets **OpenCode V2 (2.x)** (canonical `plugins`, `mcp.servers`, `agents` keys). V2 normalizes legacy V1 keys, but V1 does not understand V2 shapes - pin your OpenCode major before installing.
+
 ## Quickstart
 
 ```bash
 git clone <repo-url> opencode-dotfiles && cd opencode-dotfiles
+./install.sh --dry-run   # preview first
 ./install.sh
-# alternative: ./link.sh   (symlink the bundle instead of copying - repo edits go live)
+# alternative: ./link.sh   (symlink the bundle instead of copying - repo edits go live,
+#                           but it skips npm deps and user-skill installation)
 # then: nano ~/.config/opencode/env.sh   (fill OPENCODE_BIN_DIRS)
 opencode auth login
 opencode doctor
@@ -32,9 +46,9 @@ opencode doctor
 | Primary agents | 2 |
 | Subagents | 34 |
 | Commands | 157 (+ openagents/ subdir) |
-| Context | 7 subdirs + navigation.md |
+| Context | 5 subdirs + navigation.md |
 | Skills | 394 (115 bundled + 279 user) |
-| Plugins | 3 entries (opencode-skills-collection@latest, oh-my-opencode-slim, ./plugins/claude-mem.js) |
+| Plugins | 3 entries (opencode-skills-collection@latest, oh-my-opencode-slim, ./plugins/claude-mem) |
 | MCP servers | 14 (+ optional profile: profiles/mcp-snapshot.jsonc) |
 | Model mappings | 1 preset (opencode-go) |
 | Agent metadata | 1 file (agent-metadata.json) |
@@ -46,7 +60,7 @@ opencode doctor
 
 | Variable | Required? | Description |
 | ---------- | ----------- | ------------- |
-| OPENCODE_BIN_DIRS | ✅ Always | Colon-separated extra bin dirs (e.g. nodejs bin + `~/.local/bin`) prepended to local MCP servers' PATH |
+| OPENCODE_BIN_DIRS | ✅ Always | Extra bin dirs prepended to local MCP servers' PATH (`:`-separated on macOS/Linux, `;` on Windows). The installer fills this automatically in `env.sh` |
 | VOLTRA_ROOT | Optional | Filesystem MCP root |
 | ARDUINO_SKETCH_ROOT | Optional | Arduino MCP sketch root (typically `$VOLTRA_ROOT/firmware`) |
 | GITHUB_PERSONAL_ACCESS_TOKEN | Optional | GitHub MCP auth (env alternative to `{file:}` header) |
@@ -77,8 +91,8 @@ opencode-dotfiles/
 ├── agents/                    # COPIED (23 files)
 ├── command/                   # 157 commands (+ openagents/ subdir)
 ├── config/                    # COPIED (agent-metadata.json etc.)
-├── context/                   # COPIED (7 subdirs + navigation.md)
-├── plugins/                   # COPIED (claude-mem.js etc.)
+├── context/                   # COPIED (5 subdirs + navigation.md)
+├── plugins/                   # COPIED (claude-mem/ etc.)
 ├── profiles/                  # optional config profiles (mcp-snapshot.jsonc)
 ├── skills/                    # 115 bundled skills
 ├── skill-libraries/           # COPIED
@@ -91,21 +105,23 @@ opencode-dotfiles/
 
 ## Uninstall
 
-`./uninstall.sh`
+`./uninstall.sh` (backs up the config dir first)
+
+Useful flags: `--dry-run` (preview), `--restore` (roll back to the most recent backup), `--keep-env` (keep `env.sh`), `--purge-skills` (also remove skills tracked in the skill lock; requires `--yes`).
 
 ## Portability notes
 
 - `{env:}` templating only from process env (no .env auto-load → env.sh + bashrc hook)
 - `permissions` in `opencode.jsonc` deny reads of env files (`.env*`, `env.sh`) and secret stores (`~/.secrets`, `~/.aws`, SSH keys, `*.pem`) so their contents never reach the model; `*.env.example` stays readable
 - auth.json machine-specific; must re-generate via `opencode auth` per machine
-- GitHub PAT required per-machine; place at `~/.config/opencode/.secrets/github-pat` or export `GITHUB_PERSONAL_ACCESS_TOKEN`
+- GitHub PAT required per-machine; place at `~/.secrets/gh-mcp-token` (the installer creates `~/.secrets`) or export `GITHUB_PERSONAL_ACCESS_TOKEN`
 - claude-mem worker: start with `npx claude-mem start &`
 - model role mappings via oh-my-opencode-slim preset (opencode-go); reinstall with `bunx oh-my-opencode-slim@latest install --no-tui --skills=yes --background-subagents=yes`
 
 ## Troubleshooting
 
 - MCP servers not launching → `OPENCODE_BIN_DIRS` not set
-- GitHub MCP 401 → missing PAT; place at `~/.config/opencode/.secrets/github-pat`
+- GitHub MCP 401 → missing PAT; place at `~/.secrets/gh-mcp-token`
 - claude-mem silent → start worker: `npx claude-mem start &`
 - skills missing → re-run `./install.sh --force`
 
