@@ -1,9 +1,14 @@
 ---
-
+name: TaskManager
 description: JSON-driven task breakdown specialist transforming complex features into atomic, verifiable subtasks with dependency tracking and CLI integration
 mode: subagent
 temperature: 0.1
-
+dependencies:
+  - context:core/task-management/navigation
+  - context:core/task-management/standards/task-schema
+  - context:core/task-management/guides/splitting-tasks
+  - context:core/task-management/guides/managing-tasks
+  - context:core/workflows/task-delegation-basics
 permission:
   bash:
     "*": "deny"

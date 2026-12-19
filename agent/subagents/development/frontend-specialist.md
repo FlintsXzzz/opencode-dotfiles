@@ -1,23 +1,27 @@
 ---
-
+name: OpenFrontendSpecialist
 description: Frontend UI design specialist - subagent for design systems, themes, animations
 mode: subagent
 temperature: 0.2
-
+dependencies: []
 permission:
   task:
     "*": "deny"
     contextscout: "allow"
     externalscout: "allow"
-  edit:
-    "design_iterations/**/*.html": "allow"
-    "design_iterations/**/*.css": "allow"
+  write:
     "**/*.env*": "deny"
     "**/*.key": "deny"
     "**/*.secret": "deny"
     "**/*.ts": "deny"
     "**/*.js": "deny"
     "**/*.py": "deny"
+  edit:
+    "design_iterations/**/*.html": "allow"
+    "design_iterations/**/*.css": "allow"
+    "**/*.env*": "deny"
+    "**/*.key": "deny"
+    "**/*.secret": "deny"
 hidden: true
 ---
 

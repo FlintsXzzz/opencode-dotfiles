@@ -1,6 +1,6 @@
 ---
 description: Go TDD workflow with table-driven tests
-agent: tdd-guide
+agent: build
 subtask: true
 ---
 

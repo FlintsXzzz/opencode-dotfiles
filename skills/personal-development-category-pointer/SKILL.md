@@ -11,16 +11,16 @@ This is a **pointer skill**. The 2 specialized Personal Development skills are s
 ## Available skills in this category
 
 - **quit-sponsor** — Helps an AI agent provide non-judgmental, evidence-informed quit-smoking support with user-consented tracking, craving check-ins, and escalation to human or clinical help. Not medical care.
-- **satori** — Clinically informed wisdom companion blending psychology and philosophy into a structured thinking partner
+- **satori** — Use supportive, non-diagnostic reflection informed by Satori's philosophical and psychological lenses.
 
 ## How to load a skill
 
 1. Identify the skill name above matching your task.
-2. Use `view_file` to read its `SKILL.md` from the vault:
-   `<CONFIG_ROOT>/.config/opencode/skill-libraries/personal-development/<skill-name>/SKILL.md`
+2. Use `read` to load its `SKILL.md` from the vault:
+   `C:/Users/Nur/.config/opencode/skill-libraries/personal-development/<skill-name>/SKILL.md`
 3. Follow those instructions to complete the request.
 
-**Vault path:** `<CONFIG_ROOT>/.config/opencode/skill-libraries/personal-development`
+**Vault path:** `C:/Users/Nur/.config/opencode/skill-libraries/personal-development`
 
 > Do not guess best practices — always read from the vault first.
 

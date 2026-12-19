@@ -1,9 +1,14 @@
 ---
-
+name: OpenAgent
 description: "Autonomous orchestrator — decomposes prompts and dispatches specialized subagents automatically. No @ mentions needed."
 mode: primary
 temperature: 0.2
-
+dependencies:
+  - context:core/standards/code-quality
+  - context:core/standards/documentation
+  - context:core/standards/test-coverage
+  - context:core/workflows/code-review
+  - context:core/workflows/task-delegation-basics
   - context:navigation
 permission:
   question: "allow"

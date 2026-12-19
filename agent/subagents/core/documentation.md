@@ -1,9 +1,9 @@
 ---
-
+name: DocWriter
 description: Documentation authoring agent
 mode: subagent
 temperature: 0.2
-
+dependencies: []
 permission:
   bash:
     "*": "deny"

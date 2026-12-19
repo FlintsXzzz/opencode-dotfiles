@@ -19,11 +19,11 @@ This is a **pointer skill**. The 5 specialized Agent Behavior skills are stored 
 ## How to load a skill
 
 1. Identify the skill name above matching your task.
-2. Use `view_file` to read its `SKILL.md` from the vault:
-   `<CONFIG_ROOT>/.config/opencode/skill-libraries/agent-behavior/<skill-name>/SKILL.md`
+2. Use `read` to load its `SKILL.md` from the vault:
+   `C:/Users/Nur/.config/opencode/skill-libraries/agent-behavior/<skill-name>/SKILL.md`
 3. Follow those instructions to complete the request.
 
-**Vault path:** `<CONFIG_ROOT>/.config/opencode/skill-libraries/agent-behavior`
+**Vault path:** `C:/Users/Nur/.config/opencode/skill-libraries/agent-behavior`
 
 > Do not guess best practices — always read from the vault first.
 

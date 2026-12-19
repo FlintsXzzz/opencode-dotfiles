@@ -1,17 +1,17 @@
 ---
 name: health-category-pointer
-description: "Pointer to a library of 17 specialized Health skills. Use when working on health-related tasks."
+description: "Pointer to a library of 18 specialized Health skills. Use when working on health-related tasks."
 risk: none
 ---
 
 # Health Capability Library 🎯
 
-This is a **pointer skill**. The 17 specialized Health skills are stored in a hidden vault to keep your startup context minimal.
+This is a **pointer skill**. The 18 specialized Health skills are stored in a hidden vault to keep your startup context minimal.
 
 ## Available skills in this category
 
 - **emergency-card** — 生成紧急情况下快速访问的医疗信息摘要卡片。当用户需要旅行、就诊准备、紧急情况或询问"紧急信息"、"医疗卡片"、"急救信息"时使用此技能。提取关键信息（过敏、用药、急症、植入物），支持多格式输出（JSON、文本、二维码），用于急救或快速就医。
-- **family-health-analyzer** — 分析家族病史、评估遗传风险、识别家庭健康模式、提供个性化预防建议
+- **family-health-analyzer** — 整理家族病史和已知健康记录，识别需要医生或遗传咨询师评估的线索，不计算未经验证的个体发病概率
 - **fitness-analyzer** — 分析运动数据、识别运动模式、评估健身进展，并提供个性化训练建议。支持与慢性病数据的关联分析。
 - **food-database-query** — Food Database Query
 - **goal-analyzer** — 分析健康目标数据、识别目标模式、评估目标进度,并提供个性化目标管理建议。支持与营养、运动、睡眠等健康数据的关联分析。
@@ -27,15 +27,16 @@ This is a **pointer skill**. The 17 specialized Health skills are stored in a hi
 - **tcm-constitution-analyzer** — 分析中医体质数据、识别体质类型、评估体质特征,并提供个性化养生建议。支持与营养、运动、睡眠等健康数据的关联分析。
 - **travel-health-analyzer** — 分析旅行健康数据、评估目的地健康风险、提供疫苗接种建议、生成多语言紧急医疗信息卡片。支持WHO/CDC数据集成的专业级旅行健康风险评估。
 - **weightloss-analyzer** — 分析减肥数据、计算代谢率、追踪能量缺口、管理减肥阶段
+- **wellally-tech** — Integrate multiple digital health data sources, connect to [WellAlly.tech](https://www.wellally.tech/) knowledge base, providing data import and knowledge reference for personal health management systems.
 
 ## How to load a skill
 
 1. Identify the skill name above matching your task.
-2. Use `view_file` to read its `SKILL.md` from the vault:
-   `<CONFIG_ROOT>/.config/opencode/skill-libraries/health/<skill-name>/SKILL.md`
+2. Use `read` to load its `SKILL.md` from the vault:
+   `C:/Users/Nur/.config/opencode/skill-libraries/health/<skill-name>/SKILL.md`
 3. Follow those instructions to complete the request.
 
-**Vault path:** `<CONFIG_ROOT>/.config/opencode/skill-libraries/health`
+**Vault path:** `C:/Users/Nur/.config/opencode/skill-libraries/health`
 
 > Do not guess best practices — always read from the vault first.
 
