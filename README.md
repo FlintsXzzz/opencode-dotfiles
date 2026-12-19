@@ -50,7 +50,7 @@ opencode doctor
 | Commands | 157 (+ openagents/ subdir) |
 | Context | 5 subdirs + navigation.md |
 | Skills | 394 (115 bundled + 279 user) |
-| Plugins | 3 entries (opencode-skills-collection@latest, oh-my-opencode-slim, ./plugins/claude-mem) |
+| Plugins | 2 entries (opencode-skills-collection@5.0.0, oh-my-opencode-slim@3.0.9) |
 | MCP servers | 14 (+ optional profile: profiles/mcp-snapshot.jsonc) |
 | Model mappings | 1 preset (opencode-go) |
 | Agent metadata | 1 file (agent-metadata.json) |
@@ -117,14 +117,14 @@ Useful flags: `--dry-run` (preview), `--restore` (roll back to the most recent b
 - `permissions` in `opencode.jsonc` deny reads of env files (`.env*`, `env.sh`) and secret stores (`~/.secrets`, `~/.aws`, SSH keys, `*.pem`) so their contents never reach the model; `*.env.example` stays readable
 - auth.json machine-specific; must re-generate via `opencode auth` per machine
 - GitHub PAT required per-machine; place at `~/.secrets/gh-mcp-token` (the installer creates `~/.secrets`) or export `GITHUB_PERSONAL_ACCESS_TOKEN`
-- claude-mem worker: start with `npx claude-mem start &`
+- claude-mem: not registered by default (V1-style plugin); see `plugins/claude-mem/README.md` to port it
 - model role mappings via oh-my-opencode-slim preset (opencode-go); reinstall with `bunx oh-my-opencode-slim@latest install --no-tui --skills=yes --background-subagents=yes`
 
 ## Troubleshooting
 
 - MCP servers not launching → `OPENCODE_BIN_DIRS` not set
 - GitHub MCP 401 → missing PAT; place at `~/.secrets/gh-mcp-token`
-- claude-mem silent → start worker: `npx claude-mem start &`
+- claude-mem silent → it is not registered on V2; see `plugins/claude-mem/README.md`
 - skills missing → re-run `./install.sh --force`
 
 ## Related projects

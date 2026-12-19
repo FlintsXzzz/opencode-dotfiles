@@ -1,9 +1,9 @@
 ---
-name: ContextScout
+
 description: Discovers and recommends context files from <CONFIG_ROOT>/.config/opencode/context/ ranked by priority. Suggests ExternalScout when a framework/library is mentioned but not found internally.
 mode: subagent
 temperature: 0.1
-dependencies: []
+
 permission:
   read:
     "*": "allow"
@@ -15,8 +15,7 @@ permission:
     "*": "deny"
   edit:
     "*": "deny"
-  write:
-    "*": "deny"
+  
   task:
     "*": "deny"
 hidden: true

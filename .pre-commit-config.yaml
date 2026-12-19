@@ -12,7 +12,7 @@ repos:
     rev: v0.13.0
     hooks:
       - id: markdownlint-cli2
-        args: [README.md, GLOBAL-MANIFEST.md, SECURITY.md, AGENTS.md]
+        args: [README.md, GLOBAL-MANIFEST.md, SECURITY.md, AGENTS.md, profiles/README.md, snapshot/README.md]
 
   - repo: https://github.com/shellcheck-py/shellcheck-py
     rev: v0.10.0.1
