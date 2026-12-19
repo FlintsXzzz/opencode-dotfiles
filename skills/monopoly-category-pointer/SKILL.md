@@ -12,17 +12,17 @@ This is a **pointer skill**. The 4 specialized Monopoly skills are stored in a h
 
 - **patterns** — Reference document for monopoly patterns.
 - **scale-benchmarks** — Reference document for monopoly scale-benchmarks.
-- **security-checklist** — Reference document for monopoly security-checklist.
+- **security-checklist** — Review a scoped architecture against evidence-based network, identity, data, secrets, dependency and incident-response controls.
 - **tech-matrix** — Reference document for monopoly tech-matrix.
 
 ## How to load a skill
 
 1. Identify the skill name above matching your task.
-2. Use `view_file` to read its `SKILL.md` from the vault:
-   `<CONFIG_ROOT>/.config/opencode/skill-libraries/monopoly/<skill-name>/SKILL.md`
+2. Use `read` to load its `SKILL.md` from the vault:
+   `C:/Users/Nur/.config/opencode/skill-libraries/architecture/monopoly/<skill-name>/SKILL.md`
 3. Follow those instructions to complete the request.
 
-**Vault path:** `<CONFIG_ROOT>/.config/opencode/skill-libraries/monopoly`
+**Vault path:** `C:/Users/Nur/.config/opencode/skill-libraries/architecture/monopoly`
 
 > Do not guess best practices — always read from the vault first.
 

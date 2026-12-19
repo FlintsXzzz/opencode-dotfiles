@@ -1,12 +1,12 @@
 ---
 name: backend-category-pointer
-description: "Pointer to a library of 40 specialized Backend skills. Use when working on backend-related tasks."
+description: "Pointer to a library of 46 specialized Backend skills. Use when working on backend-related tasks."
 risk: none
 ---
 
 # Backend Capability Library 🎯
 
-This is a **pointer skill**. The 40 specialized Backend skills are stored in a hidden vault to keep your startup context minimal.
+This is a **pointer skill**. The 46 specialized Backend skills are stored in a hidden vault to keep your startup context minimal.
 
 ## Available skills in this category
 
@@ -18,6 +18,7 @@ This is a **pointer skill**. The 40 specialized Backend skills are stored in a h
 - **api-documenter** — Master API documentation with OpenAPI 3.1, AI-powered tools, and modern developer experience practices. Create interactive docs, generate SDKs, and build comprehensive developer portals.
 - **api-fuzzing-bug-bounty** — Provide comprehensive techniques for testing REST, SOAP, and GraphQL APIs during bug bounty hunting and penetration testing engagements. Covers vulnerability discovery, authentication bypass, IDOR exploitation, and API-specific attack vectors.
 - **api-integration** — Designs event-driven architectures, webhook systems, API chaining flows, ETL pipelines, and integration patterns between services.
+- **api-integration-architect** — Design, implement, debug, and optimize API integrations with expert-level patterns for REST, GraphQL, webhooks, and authentication flows.
 - **api-onboarding** — Reduce time-to-first-API-call (TTFAC) by optimizing every step of the developer onboarding journey. This skill covers authentication simplification, sandbox environments, interactive documentation, and identifying and eliminating common failure points.
 - **api-patterns** — API design principles and decision-making. REST vs GraphQL vs tRPC selection, response formats, versioning, pagination.
 - **api-sdk-generator** — Generates client SDK code, API wrapper libraries, request/response models, and language-specific usage patterns for any REST API.
@@ -33,17 +34,22 @@ This is a **pointer skill**. The 40 specialized Backend skills are stored in a h
 - **cohesivity** — Provision headless backend services for AI agents through Cohesivity: hosting, databases, storage, LLMs, and third-party APIs over one HTTP API. Use when a trusted .cohesivity file exists or the user approves a new backend.
 - **comfyui-gateway** — REST API gateway for ComfyUI servers. Workflow management, job queuing, webhooks, caching, auth, rate limiting, and image delivery (URL + base64).
 - **copilot-sdk** — Build applications that programmatically interact with GitHub Copilot. The SDK wraps the Copilot CLI via JSON-RPC, providing session management, custom tools, hooks, MCP server integration, and streaming across Node.js, Python, Go, and .NET.
-- **django-access-review** — django-access-review
+- **django-access-review** — Use when reviewing Django or DRF access control: trace authorization flows, IDOR risks, object permissions, query scoping and tenant isolation before proposing a verified fix.
 - **django-perf-review** — Django performance code review. Use when asked to "review Django performance", "find N+1 queries", "optimize Django", "check queryset performance", "database performance", "Django ORM issues", or audit Django code for performance problems.
 - **dotnet-backend** — Build ASP.NET Core 8+ backend services with EF Core, auth, background jobs, and production API patterns.
 - **dotnet-backend-patterns** — Master C#/.NET patterns for building production-grade APIs, MCP servers, and enterprise backends with modern best practices (2024/2025).
 - **fastapi-router-py** — Create FastAPI routers following established patterns with proper authentication, response models, and HTTP status codes.
 - **graphql** — GraphQL gives clients exactly the data they need - no more, no less. One endpoint, typed schema, introspection. But the flexibility that makes it powerful also makes it dangerous. Without proper controls, clients can craft queries that bring down your server.
+- **graphql-schema** — GraphQL queries, mutations, and code generation patterns. Use when creating GraphQL operations, working with Apollo Client, or generating types.
 - **hono** — Build ultra-fast web APIs and full-stack apps with Hono — runs on Cloudflare Workers, Deno, Bun, Node.js, and any WinterCG-compatible runtime.
-- **junta-leiloeiros** — Coleta e consulta dados de leiloeiros oficiais de todas as 27 Juntas Comerciais do Brasil. Scraper multi-UF, banco SQLite, API FastAPI e exportacao CSV/JSON.
+- **junta-leiloeiros** — Consulta e coleta assistida de registros públicos de leiloeiros nas 27 rotas estaduais; cobertura e atualidade exigem validação. Scraper multi-UF, banco SQLite, API FastAPI e exportacao CSV/JSON.
+- **neon-functions** — Long-running, serverless Node.js HTTP functions deployed onto your Neon branch, with DATABASE_URL injected automatically and compute that runs next to your data.
 - **neon-postgres** — Guides and best practices for working with Neon Serverless Postgres. Covers setup, connection methods, branching, autoscaling, scale-to-zero, read replicas, connection pooling, Neon Auth, and the Neon CLI, MCP server, REST API, TypeScript SDK, and Python SDK.
+- **new-rails-project** — Create a new Rails project
 - **nodejs-backend-patterns** — Comprehensive guidance for building scalable, maintainable, and production-ready Node.js backend applications with modern frameworks, architectural patterns, and best practices.
+- **openapi-spec-generator** — Generate complete, production-ready OpenAPI 3.x and Swagger 2.0 specifications from natural language descriptions, code, or partial specs.
 - **pubmed-database** — Direct REST API access to PubMed. Advanced Boolean/MeSH queries, E-utilities API, batch processing, citation management. For Python workflows, prefer biopython (Bio.Entrez). Use this for direct HTTP/REST work or custom API implementations.
+- **supabase** — Use when doing ANY task involving Supabase.
 - **telegram** — Integracao completa com Telegram Bot API. Setup com BotFather, mensagens, webhooks, inline keyboards, grupos, canais. Boilerplates Node.js e Python.
 - **uniprot-database** — Direct REST API access to UniProt. Protein searches, FASTA retrieval, ID mapping, Swiss-Prot/TrEMBL. For Python workflows with multiple databases, prefer bioservices (unified interface to 40+ services). Use this for direct HTTP/REST work or UniProt-specific control.
 - **upstash-ratelimit** — Add rate limiting to API routes, middleware, and edge functions with @upstash/ratelimit: sliding window, fixed window, and token bucket backed by Upstash Redis.
@@ -54,11 +60,11 @@ This is a **pointer skill**. The 40 specialized Backend skills are stored in a h
 ## How to load a skill
 
 1. Identify the skill name above matching your task.
-2. Use `view_file` to read its `SKILL.md` from the vault:
-   `<CONFIG_ROOT>/.config/opencode/skill-libraries/backend/<skill-name>/SKILL.md`
+2. Use `read` to load its `SKILL.md` from the vault:
+   `C:/Users/Nur/.config/opencode/skill-libraries/backend/<skill-name>/SKILL.md`
 3. Follow those instructions to complete the request.
 
-**Vault path:** `<CONFIG_ROOT>/.config/opencode/skill-libraries/backend`
+**Vault path:** `C:/Users/Nur/.config/opencode/skill-libraries/backend`
 
 > Do not guess best practices — always read from the vault first.
 

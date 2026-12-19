@@ -4,6 +4,4 @@ node_modules/
 env.sh
 .secrets/
 .DS_Store
-
-# deepwork session state (git-local)
-.slim/deepwork/
+service.json

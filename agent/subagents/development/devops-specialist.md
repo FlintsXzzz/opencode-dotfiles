@@ -1,9 +1,9 @@
 ---
-
+name: OpenDevopsSpecialist
 description: DevOps specialist subagent - CI/CD, infrastructure as code, deployment automation
 mode: subagent
 temperature: 0.1
-
+dependencies: []
 permission:
   task:
     "*": "deny"

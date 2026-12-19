@@ -23,10 +23,6 @@
 | [ui-styling-standards.md](ui-styling-standards.md) | CSS frameworks, Tailwind patterns, styling best practices | high |
 | [react-patterns.md](react-patterns.md) | Modern React patterns, hooks, component design | high |
 | [design-systems.md](design-systems.md) | Design system principles and component libraries | medium |
-| [images-guide.md](images-guide.md) | Placeholder and responsive images | medium |
-| [icons-guide.md](icons-guide.md) | Icon systems (Lucide, Heroicons, FA) | medium |
-| [fonts-guide.md](fonts-guide.md) | Font loading and optimization | medium |
-| [cdn-resources.md](cdn-resources.md) | CDN libraries and resources | medium |
 
 ### Subcategories
 
@@ -91,7 +87,6 @@ Design system principles, component libraries, and maintaining consistency acros
 
 **Key topics**: Design tokens, component APIs, documentation, versioning
 
-### images-guide.md, icons-guide.md, fonts-guide.md, cdn-resources.md
 Managing design assets in web applications - split into focused guides.
 
 **Key topics**: Placeholder images, icon libraries (Lucide, Heroicons), web fonts, CDN resources

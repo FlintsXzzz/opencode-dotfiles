@@ -1,12 +1,12 @@
 ---
 name: cloud-category-pointer
-description: "Pointer to a library of 144 specialized Cloud skills. Use when working on cloud-related tasks."
+description: "Pointer to a library of 145 specialized Cloud skills. Use when working on cloud-related tasks."
 risk: none
 ---
 
 # Cloud Capability Library 🎯
 
-This is a **pointer skill**. The 144 specialized Cloud skills are stored in a hidden vault to keep your startup context minimal.
+This is a **pointer skill**. The 145 specialized Cloud skills are stored in a hidden vault to keep your startup context minimal.
 
 ## Available skills in this category
 
@@ -19,9 +19,9 @@ This is a **pointer skill**. The 144 specialized Cloud skills are stored in a hi
 - **aws-mcp-setup** — Configure AWS MCP servers for documentation search and API access. Use when setting up AWS MCP, configuring AWS documentation tools, troubleshooting MCP connectivity, or when user mentions aws-mcp, awsdocs, uvx setup, or MCP server configuration.
 - **aws-serverless** — Specialized skill for building production-ready serverless applications on AWS. Covers Lambda functions, API Gateway, DynamoDB, SQS/SNS event-driven patterns, SAM/CDK deployment, and cold start optimization.
 - **aws-serverless-eda** — AWS serverless and event-driven architecture expert based on Well-Architected Framework. Use when building serverless APIs, Lambda functions, REST APIs, microservices, or async workflows.
-- **aws-skills** — AWS development with infrastructure automation and cloud architecture patterns
+- **aws-skills** — Plan and review AWS architecture and infrastructure changes using the upstream AWS skill collection.
 - **aws-sst-development** — SST v4 (Ion) expert for managing AWS resources as code with the Pulumi-backed framework.
-- **azd-deployment** — Deploy containerized frontend + backend applications to Azure Container Apps with remote builds, managed identity, and idempotent infrastructure.
+- **azd-deployment** — Prepare and verify authorized Azure Container Apps deployments with azd. Use for azure.yaml, Bicep, remote builds, managed identity and post-deploy checks.
 - **azure-ai-agents-persistent-dotnet** — Azure AI Agents Persistent SDK for .NET. Low-level SDK for creating and managing AI agents with threads, messages, runs, and tools.
 - **azure-ai-agents-persistent-java** — Azure AI Agents Persistent SDK for Java. Low-level SDK for creating and managing AI agents with threads, messages, runs, and tools.
 - **azure-ai-anomalydetector-java** — Build anomaly detection applications with Azure AI Anomaly Detector SDK for Java. Use when implementing univariate/multivariate anomaly detection, time-series analysis, or AI-powered monitoring.
@@ -40,7 +40,7 @@ This is a **pointer skill**. The 144 specialized Cloud skills are stored in a hi
 - **azure-ai-projects-py** — Build AI applications on Microsoft Foundry using the azure-ai-projects SDK.
 - **azure-ai-projects-ts** — High-level SDK for Azure AI Foundry projects with agents, connections, deployments, and evaluations.
 - **azure-ai-textanalytics-py** — Azure AI Text Analytics SDK for sentiment analysis, entity recognition, key phrases, language detection, PII, and healthcare NLP. Use for natural language processing on text.
-- **azure-ai-transcription-py** — Azure AI Transcription SDK for Python. Use for real-time and batch speech-to-text transcription with timestamps and diarization.
+- **azure-ai-transcription-py** — Azure AI Transcription SDK for Python. Use for audio-file transcription with timestamps; distinguish this client from streaming and asynchronous batch Speech APIs.
 - **azure-ai-translation-document-py** — Azure AI Document Translation SDK for batch translation of documents with format preservation. Use for translating Word, PDF, Excel, PowerPoint, and other document formats at scale.
 - **azure-ai-translation-text-py** — Azure AI Text Translation SDK for real-time text translation, transliteration, language detection, and dictionary lookup. Use for translating text content in applications.
 - **azure-ai-translation-ts** — Text and document translation with REST-style clients.
@@ -153,16 +153,17 @@ This is a **pointer skill**. The 144 specialized Cloud skills are stored in a hi
 - **istio-traffic-management** — Comprehensive guide to Istio traffic management for production service mesh deployments.
 - **microsoft-azure-webjobs-extensions-authentication-events-dotnet** — Microsoft Entra Authentication Events SDK for .NET. Azure Functions triggers for custom authentication extensions.
 - **multi-cloud-architecture** — Decision framework and patterns for architecting applications across AWS, Azure, and GCP.
+- **neon-object-storage** — S3-compatible object storage that branches with your Neon project, so files and the database stay in sync across every branch.
 - **rclone-cli** — Rclone command-line cloud storage manager reference and usage guide. Use this skill whenever the user mentions rclone, or any task involving terminal-based cloud file operations such as upload, download, sync, copy, move, mount, or remote management.
 
 ## How to load a skill
 
 1. Identify the skill name above matching your task.
-2. Use `view_file` to read its `SKILL.md` from the vault:
-   `<CONFIG_ROOT>/.config/opencode/skill-libraries/cloud/<skill-name>/SKILL.md`
+2. Use `read` to load its `SKILL.md` from the vault:
+   `C:/Users/Nur/.config/opencode/skill-libraries/cloud/<skill-name>/SKILL.md`
 3. Follow those instructions to complete the request.
 
-**Vault path:** `<CONFIG_ROOT>/.config/opencode/skill-libraries/cloud`
+**Vault path:** `C:/Users/Nur/.config/opencode/skill-libraries/cloud`
 
 > Do not guess best practices — always read from the vault first.
 

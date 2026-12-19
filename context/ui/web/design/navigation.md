@@ -17,26 +17,21 @@ description: "Advanced web UI patterns - scroll animations, visual effects, and 
 ### Concepts
 | File | Description | Priority |
 |------|-------------|----------|
-| [navigation.md](concepts/navigation.md) | Concepts navigation | high |
 | [scroll-linked-animations.md](concepts/scroll-linked-animations.md) | Scroll-synced image sequences (scrollytelling) | high |
 
 ### Examples
 | File | Description | Priority |
 |------|-------------|----------|
-| [navigation.md](examples/navigation.md) | Examples navigation | high |
 | [scrollytelling-headphone.md](examples/scrollytelling-headphone.md) | Full Next.js scroll animation example | high |
 
 ### Guides
 | File | Description | Priority |
 |------|-------------|----------|
-| [navigation.md](guides/navigation.md) | Guides navigation | high |
 | [building-scrollytelling-pages.md](guides/building-scrollytelling-pages.md) | Complete implementation guide | high |
-| [premium-dark-ui-visual-reference.md](guides/premium-dark-ui-visual-reference.md) | Visual reference for premium dark UI | medium |
 
 ### Lookup
 | File | Description | Priority |
 |------|-------------|----------|
-| [navigation.md](lookup/navigation.md) | Lookup navigation | high |
 | [scroll-animation-prompts.md](lookup/scroll-animation-prompts.md) | AI prompts for generating animation sequences | medium |
 
 ### Errors
@@ -55,7 +50,6 @@ description: "Advanced web UI patterns - scroll animations, visual effects, and 
 4. Reference `guides/building-scrollytelling-pages.md` (step-by-step)
 
 **For premium dark UI design**:
-1. Load `guides/premium-dark-ui-visual-reference.md` (visual patterns and implementation)
 
 ---
 

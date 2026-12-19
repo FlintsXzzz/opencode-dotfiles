@@ -11,9 +11,7 @@ This is a **pointer skill**. The 6 specialized Development And Testing skills ar
 ## Available skills in this category
 
 - **bug-hunter** — Systematically finds and fixes bugs using proven debugging techniques. Traces from symptoms to root cause, implements fixes, and prevents regression.
-- **debugger** — Debugging specialist for errors, test failures, and unexpected
-behavior. Use proactively when encountering any issues.
-
+- **debugger** — Investigate a reproducible error or failing test, test root-cause hypotheses, implement a scoped fix when authorized, and report actual verification evidence.
 - **debugging-strategies** — Transform debugging from frustrating guesswork into systematic problem-solving with proven strategies, powerful tools, and methodical approaches.
 - **openclaw-github-repo-commander** — 7-stage super workflow for GitHub repo audit, cleanup, PR review, and competitor analysis
 - **systematic-debugging** — Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes
@@ -22,11 +20,11 @@ behavior. Use proactively when encountering any issues.
 ## How to load a skill
 
 1. Identify the skill name above matching your task.
-2. Use `view_file` to read its `SKILL.md` from the vault:
-   `<CONFIG_ROOT>/.config/opencode/skill-libraries/development-and-testing/<skill-name>/SKILL.md`
+2. Use `read` to load its `SKILL.md` from the vault:
+   `C:/Users/Nur/.config/opencode/skill-libraries/development-and-testing/<skill-name>/SKILL.md`
 3. Follow those instructions to complete the request.
 
-**Vault path:** `<CONFIG_ROOT>/.config/opencode/skill-libraries/development-and-testing`
+**Vault path:** `C:/Users/Nur/.config/opencode/skill-libraries/development-and-testing`
 
 > Do not guess best practices — always read from the vault first.
 

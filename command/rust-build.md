@@ -1,6 +1,6 @@
 ---
 description: Fix Rust build errors and borrow checker issues
-agent: rust-build-resolver
+agent: build
 subtask: true
 ---
 

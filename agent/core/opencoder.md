@@ -1,9 +1,9 @@
 ---
-
+name: OpenCoder
 description: "Orchestration agent for complex coding, architecture, and multi-file refactoring"
 mode: primary
 temperature: 0.1
-
+dependencies: []
 permission:
   question: "allow"
   bash:

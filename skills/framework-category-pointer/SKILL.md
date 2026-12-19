@@ -21,17 +21,17 @@ This is a **pointer skill**. The 13 specialized Framework skills are stored in a
 - **shadcn** — Manages shadcn/ui components and projects, providing context, documentation, and usage patterns for building modern design systems.
 - **tanstack-query-expert** — Expert in TanStack Query (React Query) — asynchronous state management. Covers data fetching, stale time configuration, mutations, optimistic updates, and Next.js App Router (SSR) integration.
 - **trpc-fullstack** — Build end-to-end type-safe APIs with tRPC — routers, procedures, middleware, subscriptions, and Next.js/React integration patterns.
-- **typescript-expert** — TypeScript and JavaScript expert with deep knowledge of type-level programming, performance optimization, monorepo management, migration strategies, and modern tooling.
+- **typescript-expert** — TypeScript and JavaScript expert. Use when diagnosing TypeScript compiler errors or slow type checks, migrating JavaScript to TypeScript, enabling strict mode, setting up monorepo project references, or configuring TypeScript tooling.
 - **zod-validation-expert** — Expert in Zod — TypeScript-first schema validation. Covers parsing, custom errors, refinements, type inference, and integration with React Hook Form, Next.js, and tRPC.
 
 ## How to load a skill
 
 1. Identify the skill name above matching your task.
-2. Use `view_file` to read its `SKILL.md` from the vault:
-   `<CONFIG_ROOT>/.config/opencode/skill-libraries/framework/<skill-name>/SKILL.md`
+2. Use `read` to load its `SKILL.md` from the vault:
+   `C:/Users/Nur/.config/opencode/skill-libraries/framework/<skill-name>/SKILL.md`
 3. Follow those instructions to complete the request.
 
-**Vault path:** `<CONFIG_ROOT>/.config/opencode/skill-libraries/framework`
+**Vault path:** `C:/Users/Nur/.config/opencode/skill-libraries/framework`
 
 > Do not guess best practices — always read from the vault first.
 

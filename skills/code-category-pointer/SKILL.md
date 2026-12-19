@@ -10,12 +10,12 @@ This is a **pointer skill**. The 18 specialized Code skills are stored in a hidd
 
 ## Available skills in this category
 
-- **c-pro** — Write efficient C code with proper memory management, pointer
+- **c-pro** — Review and implement C systems code with explicit memory ownership, pointer bounds, error handling, and measured performance.
 - **cpp-pro** — Write idiomatic C++ code with modern features, RAII, smart pointers, and STL algorithms. Handles templates, move semantics, and performance optimization.
-- **csharp-pro** — Write modern C# code with advanced features like records, pattern matching, and async/await. Optimizes .NET applications, implements enterprise patterns, and ensures comprehensive testing.
+- **csharp-pro** — Write modern C# code with advanced features like records, pattern matching, and async/await. Use for version-compatible .NET implementation and evidence-based testing/performance review.
 - **elixir-pro** — Write idiomatic Elixir code with OTP patterns, supervision trees, and Phoenix LiveView. Masters concurrency, fault tolerance, and distributed systems.
 - **golang-pro** — Master Go 1.21+ with modern patterns, advanced concurrency, performance optimization, and production-ready microservices.
-- **haskell-pro** — Expert Haskell engineer specializing in advanced type systems, pure
+- **haskell-pro** — Design and review Haskell types, pure domain logic, parsing, exception-safe concurrency, Cabal/Stack builds and measured performance.
 - **java-pro** — Master Java 21+ with modern features like virtual threads, pattern matching, and Spring Boot 3.x. Expert in the latest Java ecosystem including GraalVM, Project Loom, and cloud-native patterns.
 - **javascript-pro** — Master modern JavaScript with ES6+, async patterns, and Node.js APIs. Handles promises, event loops, and browser/Node compatibility.
 - **julia-pro** — Master Julia 1.10+ with modern features, performance optimization, multiple dispatch, and production-ready practices.
@@ -35,11 +35,11 @@ applications.
 ## How to load a skill
 
 1. Identify the skill name above matching your task.
-2. Use `view_file` to read its `SKILL.md` from the vault:
-   `<CONFIG_ROOT>/.config/opencode/skill-libraries/code/<skill-name>/SKILL.md`
+2. Use `read` to load its `SKILL.md` from the vault:
+   `C:/Users/Nur/.config/opencode/skill-libraries/code/<skill-name>/SKILL.md`
 3. Follow those instructions to complete the request.
 
-**Vault path:** `<CONFIG_ROOT>/.config/opencode/skill-libraries/code`
+**Vault path:** `C:/Users/Nur/.config/opencode/skill-libraries/code`
 
 > Do not guess best practices — always read from the vault first.
 

@@ -16,17 +16,17 @@ This is a **pointer skill**. The 8 specialized Agent Squad skills are stored in 
 - **luna** — Reviews code for objective correctness, security, and reliability.
 - **mason** — Produces clean, functional code that matches the architecture and checklists.
 - **max** — Cleans up and improves existing code without changing behavior.
-- **quinn** — Proves the system works by writing and executing comprehensive test suites.
+- **quinn** — Verifies specified behavior through appropriate tests and truthful coverage reports.
 - **rex** — Translates user intent into a precise, unambiguous specification and requirements.
 
 ## How to load a skill
 
 1. Identify the skill name above matching your task.
-2. Use `view_file` to read its `SKILL.md` from the vault:
-   `<CONFIG_ROOT>/.config/opencode/skill-libraries/agent-squad/<skill-name>/SKILL.md`
+2. Use `read` to load its `SKILL.md` from the vault:
+   `C:/Users/Nur/.config/opencode/skill-libraries/ai-ml/agent-squad/<skill-name>/SKILL.md`
 3. Follow those instructions to complete the request.
 
-**Vault path:** `<CONFIG_ROOT>/.config/opencode/skill-libraries/agent-squad`
+**Vault path:** `C:/Users/Nur/.config/opencode/skill-libraries/ai-ml/agent-squad`
 
 > Do not guess best practices — always read from the vault first.
 

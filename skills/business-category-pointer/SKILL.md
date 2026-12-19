@@ -1,12 +1,12 @@
 ---
 name: business-category-pointer
-description: "Pointer to a library of 67 specialized Business skills. Use when working on business-related tasks."
+description: "Pointer to a library of 72 specialized Business skills. Use when working on business-related tasks."
 risk: none
 ---
 
 # Business Capability Library 🎯
 
-This is a **pointer skill**. The 67 specialized Business skills are stored in a hidden vault to keep your startup context minimal.
+This is a **pointer skill**. The 72 specialized Business skills are stored in a hidden vault to keep your startup context minimal.
 
 ## Available skills in this category
 
@@ -19,9 +19,12 @@ This is a **pointer skill**. The 67 specialized Business skills are stored in a 
 - **crossframe-org** — Use when CrossFrame Suite routes explicit Chinese analysis of teams, projects, organizations, responsibility chains, feedback write-back, repair, or retrospectives.
 - **customer-support** — Elite AI-powered customer support specialist mastering conversational AI, automated ticketing, sentiment analysis, and omnichannel support experiences.
 - **energy-procurement** — Codified expertise for electricity and gas procurement, tariff optimisation, demand charge management, renewable PPA evaluation, and multi-facility energy cost management.
+- **event-staffing-ordering** — Order W-2 compliant temporary event staff for conventions, trade shows, festivals, concerts, sporting events, and brand activations across 300+ US and Canadian markets via TempGuru. Covers city coverage, role pricing, availability, state compliance lookups via MCP, and request submission.
 - **hr-pro** — Professional, ethical HR partner for hiring, onboarding/offboarding, PTO and leave, performance, compliant policies, and employee relations.
 - **inventory-demand-planning** — Codified expertise for demand forecasting, safety stock optimisation, replenishment planning, and promotional lift estimation at multi-location retailers.
+- **it-manager-pro** — Elite IT Management Advisor specializing in data-driven strategy, executive communication, and human-centric leadership for the 2026 digital era.
 - **kpi-dashboard-design** — Comprehensive patterns for designing effective Key Performance Indicator (KPI) dashboards that drive business decisions.
+- **logistics-exception-management** — Triage freight delays, damage, shortages, loss and carrier disputes; prepare evidence, recovery options and communications with jurisdiction-specific review.
 - **market-sizing-analysis** — Comprehensive market sizing methodologies for calculating Total Addressable Market (TAM), Serviceable Available Market (SAM), and Serviceable Obtainable Market (SOM) for startup opportunities.
 - **micro-saas-launcher** — Expert in launching small, focused SaaS products fast - the indie hacker approach to building profitable software. Covers idea validation, MVP development, pricing, launch strategies, and growing to sustainable revenue. Ship in weeks, not months.
 - **moatmri** — Analyze AI disruption pressure across a business, map competitive exposure, and produce a 90-day defensive action plan.
@@ -55,19 +58,21 @@ This is a **pointer skill**. The 67 specialized Business skills are stored in a 
 - **pricing-strategy** — Design pricing, packaging, and monetization strategies based on value, customer willingness to pay, and growth objectives.
 - **product-design** — Design de produto nivel Apple — sistemas visuais, UX flows, acessibilidade, linguagem visual proprietaria, design tokens, prototipagem e handoff. Cobre Figma, design systems, tipografia, cor, espacamento, motion design e principios de design cognitivo.
 - **product-inventor** — Product Inventor e Design Alchemist de nivel maximo — combina Product Thinking, Design Systems, UI Engineering, Psicologia Cognitiva, Storytelling e execucao impecavel nivel Jobs/Apple.
-- **product-manager** — Senior PM agent with 6 knowledge domains, 30+ frameworks, 12 templates, and 32 SaaS metrics with formulas. Pure Markdown, zero scripts.
+- **product-manager** — Review product decisions, discovery evidence and requirements, and turn them into measurable experiments or delivery plans.
 - **product-manager-toolkit** — Essential tools and frameworks for modern product management, from discovery to delivery.
 - **product-marketing** — When the user wants to create or update their product marketing context document.
 - **product-marketing-context** — Create or update a reusable product marketing context document with positioning, audience, ICP, use cases, and messaging. Use at the start of a project to avoid repeating core marketing context across tasks.
 - **production-scheduling** — Codified expertise for production scheduling, job sequencing, line balancing, changeover optimisation, and bottleneck resolution in discrete and batch manufacturing.
-- **quality-nonconformance** — Codified expertise for quality control, non-conformance investigation, root cause analysis, corrective action, and supplier quality management in regulated manufacturing.
+- **quality-nonconformance** — Operational guidance for quality control, non-conformance investigation, root cause analysis, corrective action, and supplier quality management in regulated manufacturing.
 - **quant-analyst** — Build financial models, backtest trading strategies, and analyze market data. Implements risk metrics, portfolio optimization, and statistical arbitrage.
 - **returns-reverse-logistics** — Codified expertise for returns authorisation, receipt and inspection, disposition decisions, refund processing, fraud detection, and warranty claims management.
 - **revops** — Design and improve revenue operations, lead lifecycle rules, scoring, routing, handoffs, and CRM process automation. Use when marketing, sales, and customer success workflows need clearer operational structure.
-- **risk-manager** — Monitor portfolio risk, R-multiples, and position limits. Creates hedging strategies, calculates expectancy, and implements stop-losses.
+- **risk-manager** — Monitor portfolio risk, R-multiples, and position limits. Creates hedging strategies, calculates expectancy, and analyzes proposed stop-loss levels.
 - **risk-metrics-calculation** — Calculate portfolio risk metrics including VaR, CVaR, Sharpe, Sortino, and drawdown analysis. Use when measuring portfolio risk, implementing risk limits, or building risk monitoring systems.
 - **saas-mvp-launcher** — Use when planning or building a SaaS MVP from scratch. Provides a structured roadmap covering tech stack, architecture, auth, payments, and launch checklist.
+- **saas-pricing-strategist** — Design, optimize, and test pricing strategies for SaaS products using data-driven frameworks, competitive analysis, and psychological pricing principles.
 - **sales-automator** — Draft cold emails, follow-ups, and proposal templates. Creates pricing pages, case studies, and sales scripts. Use PROACTIVELY for sales outreach or lead nurturing. 
+- **sales-enablement** — Create sales collateral such as decks, one-pagers, objection docs, demo scripts, playbooks, and proposal templates. Use when a sales team needs assets that help reps move deals forward and close.
 - **startup-analyst** — Expert startup business analyst specializing in market sizing, financial modeling, competitive analysis, and strategic planning for early-stage companies.
 - **startup-business-analyst-business-case** — Generate comprehensive investor-ready business case document with
 market, solution, financials, and strategy
@@ -87,11 +92,11 @@ calculations
 ## How to load a skill
 
 1. Identify the skill name above matching your task.
-2. Use `view_file` to read its `SKILL.md` from the vault:
-   `<CONFIG_ROOT>/.config/opencode/skill-libraries/business/<skill-name>/SKILL.md`
+2. Use `read` to load its `SKILL.md` from the vault:
+   `C:/Users/Nur/.config/opencode/skill-libraries/business/<skill-name>/SKILL.md`
 3. Follow those instructions to complete the request.
 
-**Vault path:** `<CONFIG_ROOT>/.config/opencode/skill-libraries/business`
+**Vault path:** `C:/Users/Nur/.config/opencode/skill-libraries/business`
 
 > Do not guess best practices — always read from the vault first.
 

@@ -1,6 +1,6 @@
 ---
 description: Run comprehensive security review
-agent: security-reviewer
+agent: review
 subtask: true
 ---
 

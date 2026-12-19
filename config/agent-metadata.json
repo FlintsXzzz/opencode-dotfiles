@@ -10,10 +10,13 @@
       "type": "agent",
       "version": "1.0.0",
       "author": "opencode",
-      "tags": ["universal", "coordination", "primary"],
+      "tags": [
+        "universal",
+        "coordination",
+        "primary"
+      ],
       "dependencies": [
         "subagent:task-manager",
-        "subagent:batch-executor",
         "subagent:documentation",
         "subagent:contextscout",
         "subagent:externalscout",
@@ -32,13 +35,15 @@
       "type": "agent",
       "version": "1.0.0",
       "author": "opencode",
-      "tags": ["development", "coding", "implementation"],
+      "tags": [
+        "development",
+        "coding",
+        "implementation"
+      ],
       "dependencies": [
         "subagent:documentation",
         "subagent:task-manager",
-        "subagent:batch-executor",
         "subagent:coder-agent",
-        "subagent:tester",
         "subagent:reviewer",
         "subagent:build-agent",
         "subagent:contextscout",
@@ -49,52 +54,6 @@
         "context:external-libraries-workflow"
       ]
     },
-    "repo-manager": {
-      "id": "repo-manager",
-      "name": "Repo Manager",
-      "category": "meta",
-      "type": "agent",
-      "version": "1.0.0",
-      "author": "opencode",
-      "tags": ["repository", "management", "orchestration"],
-      "dependencies": [
-        "subagent:task-manager",
-        "subagent:contextscout",
-        "subagent:documentation",
-        "subagent:coder-agent",
-        "subagent:tester",
-        "subagent:reviewer",
-        "subagent:build-agent"
-      ]
-    },
-    "system-builder": {
-      "id": "system-builder",
-      "name": "System Builder",
-      "category": "meta",
-      "type": "agent",
-      "version": "1.0.0",
-      "author": "opencode",
-      "tags": ["system-generation", "architecture", "scaffolding"],
-      "dependencies": [
-        "subagent:agent-generator",
-        "subagent:command-creator",
-        "subagent:domain-analyzer",
-        "subagent:context-organizer",
-        "subagent:workflow-designer"
-      ]
-    },
-    "copywriter": {
-      "id": "copywriter",
-      "name": "Copywriter",
-      "category": "content",
-      "type": "agent",
-      "version": "1.0.0",
-      "author": "opencode",
-      "tags": ["content", "marketing", "writing"],
-      "dependencies": [
-        "context:standards-docs"
-      ]
-    },
     "technical-writer": {
       "id": "technical-writer",
       "name": "Technical Writer",
@@ -102,31 +61,13 @@
       "type": "agent",
       "version": "1.0.0",
       "author": "opencode",
-      "tags": ["documentation", "technical", "writing"],
+      "tags": [
+        "documentation",
+        "technical",
+        "writing"
+      ],
       "dependencies": [
         "context:standards-docs"
-      ]
-    },
-    "data-analyst": {
-      "id": "data-analyst",
-      "name": "Data Analyst",
-      "category": "data",
-      "type": "agent",
-      "version": "1.0.0",
-      "author": "opencode",
-      "tags": ["data", "analysis", "visualization"],
-      "dependencies": []
-    },
-    "eval-runner": {
-      "id": "eval-runner",
-      "name": "Eval Runner",
-      "category": "testing",
-      "type": "agent",
-      "version": "1.0.0",
-      "author": "opencode",
-      "tags": ["testing", "evaluation", "quality"],
-      "dependencies": [
-        "context:standards-tests"
       ]
     },
     "task-manager": {
@@ -136,22 +77,13 @@
       "type": "subagent",
       "version": "2.0.0",
       "author": "opencode",
-      "tags": ["task-breakdown", "planning", "coordination"],
+      "tags": [
+        "task-breakdown",
+        "planning",
+        "coordination"
+      ],
       "dependencies": [
         "context:task-delegation-basics"
-      ]
-    },
-    "batch-executor": {
-      "id": "batch-executor",
-      "name": "BatchExecutor",
-      "category": "subagents/core",
-      "type": "subagent",
-      "version": "1.0.0",
-      "author": "opencode",
-      "tags": ["parallel-execution", "batch-management", "coordination"],
-      "dependencies": [
-        "subagent:coder-agent",
-        "subagent:task-manager"
       ]
     },
     "documentation": {
@@ -161,7 +93,10 @@
       "type": "subagent",
       "version": "1.0.0",
       "author": "opencode",
-      "tags": ["documentation", "writing"],
+      "tags": [
+        "documentation",
+        "writing"
+      ],
       "dependencies": [
         "context:standards-docs"
       ]
@@ -173,7 +108,11 @@
       "type": "subagent",
       "version": "1.0.0",
       "author": "opencode",
-      "tags": ["context", "discovery", "search"],
+      "tags": [
+        "context",
+        "discovery",
+        "search"
+      ],
       "dependencies": []
     },
     "externalscout": {
@@ -183,27 +122,11 @@
       "type": "subagent",
       "version": "1.0.0",
       "author": "opencode",
-      "tags": ["external", "documentation", "search"],
-      "dependencies": []
-    },
-    "context-manager": {
-      "id": "context-manager",
-      "name": "ContextManager",
-      "category": "subagents/core",
-      "type": "subagent",
-      "version": "1.0.0",
-      "author": "opencode",
-      "tags": ["context", "management", "organization"],
-      "dependencies": []
-    },
-    "context-retriever": {
-      "id": "context-retriever",
-      "name": "Context Retriever",
-      "category": "subagents/core",
-      "type": "subagent",
-      "version": "1.0.0",
-      "author": "opencode",
-      "tags": ["context", "retrieval", "search"],
+      "tags": [
+        "external",
+        "documentation",
+        "search"
+      ],
       "dependencies": []
     },
     "coder-agent": {
@@ -213,21 +136,12 @@
       "type": "subagent",
       "version": "1.0.0",
       "author": "opencode",
-      "tags": ["coding", "implementation"],
+      "tags": [
+        "coding",
+        "implementation"
+      ],
       "dependencies": [
         "context:standards-code"
-      ]
-    },
-    "tester": {
-      "id": "tester",
-      "name": "TestEngineer",
-      "category": "subagents/code",
-      "type": "subagent",
-      "version": "1.0.0",
-      "author": "opencode",
-      "tags": ["testing", "tdd", "quality"],
-      "dependencies": [
-        "context:standards-tests"
       ]
     },
     "reviewer": {
@@ -237,7 +151,11 @@
       "type": "subagent",
       "version": "1.0.0",
       "author": "opencode",
-      "tags": ["review", "security", "quality"],
+      "tags": [
+        "review",
+        "security",
+        "quality"
+      ],
       "dependencies": [
         "context:standards-code",
         "context:review-ref"
@@ -250,7 +168,11 @@
       "type": "subagent",
       "version": "1.0.0",
       "author": "opencode",
-      "tags": ["build", "validation", "type-checking"],
+      "tags": [
+        "build",
+        "validation",
+        "type-checking"
+      ],
       "dependencies": []
     },
     "frontend-specialist": {
@@ -260,7 +182,11 @@
       "type": "subagent",
       "version": "1.0.0",
       "author": "opencode",
-      "tags": ["frontend", "ui", "design"],
+      "tags": [
+        "frontend",
+        "ui",
+        "design"
+      ],
       "dependencies": [
         "context:standards-code"
       ]
@@ -272,37 +198,11 @@
       "type": "subagent",
       "version": "1.0.0",
       "author": "opencode",
-      "tags": ["devops", "ci-cd", "infrastructure"],
-      "dependencies": []
-    },
-    "agent-generator": {
-      "id": "agent-generator",
-      "name": "AgentGenerator",
-      "category": "subagents/system-builder",
-      "type": "subagent",
-      "version": "1.0.0",
-      "author": "opencode",
-      "tags": ["generation", "agents", "scaffolding"],
-      "dependencies": []
-    },
-    "command-creator": {
-      "id": "command-creator",
-      "name": "CommandCreator",
-      "category": "subagents/system-builder",
-      "type": "subagent",
-      "version": "1.0.0",
-      "author": "opencode",
-      "tags": ["commands", "generation", "scaffolding"],
-      "dependencies": []
-    },
-    "domain-analyzer": {
-      "id": "domain-analyzer",
-      "name": "DomainAnalyzer",
-      "category": "subagents/system-builder",
-      "type": "subagent",
-      "version": "1.0.0",
-      "author": "opencode",
-      "tags": ["analysis", "domain", "architecture"],
+      "tags": [
+        "devops",
+        "ci-cd",
+        "infrastructure"
+      ],
       "dependencies": []
     },
     "context-organizer": {
@@ -312,38 +212,254 @@
       "type": "subagent",
       "version": "1.0.0",
       "author": "opencode",
-      "tags": ["context", "organization", "structure"],
+      "tags": [
+        "context",
+        "organization",
+        "structure"
+      ],
       "dependencies": []
     },
-    "workflow-designer": {
-      "id": "workflow-designer",
-      "name": "WorkflowDesigner",
-      "category": "subagents/system-builder",
-      "type": "subagent",
+    "ai-generated-code-security-auditor": {
+      "id": "ai-generated-code-security-auditor",
+      "name": "AI-Generated Code Security Auditor",
+      "category": "specialists",
+      "type": "agent",
       "version": "1.0.0",
       "author": "opencode",
-      "tags": ["workflow", "design", "architecture"],
-      "dependencies": []
+      "tags": [
+        "specialist"
+      ]
     },
-    "image-specialist": {
-      "id": "image-specialist",
-      "name": "Image Specialist",
-      "category": "subagents/utils",
-      "type": "subagent",
+    "application-security-engineer": {
+      "id": "application-security-engineer",
+      "name": "Application Security Engineer",
+      "category": "specialists",
+      "type": "agent",
       "version": "1.0.0",
       "author": "opencode",
-      "tags": ["images", "editing", "generation"],
-      "dependencies": []
+      "tags": [
+        "specialist"
+      ]
     },
-    "simple-responder": {
-      "id": "simple-responder",
-      "name": "Simple Responder",
-      "category": "subagents/test",
-      "type": "subagent",
+    "backend-architect": {
+      "id": "backend-architect",
+      "name": "Backend Architect",
+      "category": "specialists",
+      "type": "agent",
       "version": "1.0.0",
       "author": "opencode",
-      "tags": ["testing", "evaluation"],
-      "dependencies": []
+      "tags": [
+        "specialist"
+      ]
+    },
+    "code-reviewer": {
+      "id": "code-reviewer",
+      "name": "Code Reviewer",
+      "category": "specialists",
+      "type": "agent",
+      "version": "1.0.0",
+      "author": "opencode",
+      "tags": [
+        "specialist"
+      ]
+    },
+    "codebase-onboarding-engineer": {
+      "id": "codebase-onboarding-engineer",
+      "name": "Codebase Onboarding Engineer",
+      "category": "specialists",
+      "type": "agent",
+      "version": "1.0.0",
+      "author": "opencode",
+      "tags": [
+        "specialist"
+      ]
+    },
+    "data-visualization-engineer": {
+      "id": "data-visualization-engineer",
+      "name": "Data Visualization Engineer",
+      "category": "specialists",
+      "type": "agent",
+      "version": "1.0.0",
+      "author": "opencode",
+      "tags": [
+        "specialist"
+      ]
+    },
+    "database-optimizer": {
+      "id": "database-optimizer",
+      "name": "Database Optimizer",
+      "category": "specialists",
+      "type": "agent",
+      "version": "1.0.0",
+      "author": "opencode",
+      "tags": [
+        "specialist"
+      ]
+    },
+    "database-reliability-engineer": {
+      "id": "database-reliability-engineer",
+      "name": "Database Reliability Engineer",
+      "category": "specialists",
+      "type": "agent",
+      "version": "1.0.0",
+      "author": "opencode",
+      "tags": [
+        "specialist"
+      ]
+    },
+    "devops-automator": {
+      "id": "devops-automator",
+      "name": "DevOps Automator",
+      "category": "specialists",
+      "type": "agent",
+      "version": "1.0.0",
+      "author": "opencode",
+      "tags": [
+        "specialist"
+      ]
+    },
+    "embedded-firmware-engineer": {
+      "id": "embedded-firmware-engineer",
+      "name": "Embedded Firmware Engineer",
+      "category": "specialists",
+      "type": "agent",
+      "version": "1.0.0",
+      "author": "opencode",
+      "tags": [
+        "specialist"
+      ]
+    },
+    "evidence-collector": {
+      "id": "evidence-collector",
+      "name": "Evidence Collector",
+      "category": "specialists",
+      "type": "agent",
+      "version": "1.0.0",
+      "author": "opencode",
+      "tags": [
+        "specialist"
+      ]
+    },
+    "frontend-developer": {
+      "id": "frontend-developer",
+      "name": "Frontend Developer",
+      "category": "specialists",
+      "type": "agent",
+      "version": "1.0.0",
+      "author": "opencode",
+      "tags": [
+        "specialist"
+      ]
+    },
+    "git-workflow-master": {
+      "id": "git-workflow-master",
+      "name": "Git Workflow Master",
+      "category": "specialists",
+      "type": "agent",
+      "version": "1.0.0",
+      "author": "opencode",
+      "tags": [
+        "specialist"
+      ]
+    },
+    "iot-fleet-engineer": {
+      "id": "iot-fleet-engineer",
+      "name": "IoT Fleet Engineer",
+      "category": "specialists",
+      "type": "agent",
+      "version": "1.0.0",
+      "author": "opencode",
+      "tags": [
+        "specialist"
+      ]
+    },
+    "mcp-builder": {
+      "id": "mcp-builder",
+      "name": "MCP Builder",
+      "category": "specialists",
+      "type": "agent",
+      "version": "1.0.0",
+      "author": "opencode",
+      "tags": [
+        "specialist"
+      ]
+    },
+    "minimal-change-engineer": {
+      "id": "minimal-change-engineer",
+      "name": "Minimal Change Engineer",
+      "category": "specialists",
+      "type": "agent",
+      "version": "1.0.0",
+      "author": "opencode",
+      "tags": [
+        "specialist"
+      ]
+    },
+    "rapid-prototyper": {
+      "id": "rapid-prototyper",
+      "name": "Rapid Prototyper",
+      "category": "specialists",
+      "type": "agent",
+      "version": "1.0.0",
+      "author": "opencode",
+      "tags": [
+        "specialist"
+      ]
+    },
+    "reality-checker": {
+      "id": "reality-checker",
+      "name": "Reality Checker",
+      "category": "specialists",
+      "type": "agent",
+      "version": "1.0.0",
+      "author": "opencode",
+      "tags": [
+        "specialist"
+      ]
+    },
+    "software-architect": {
+      "id": "software-architect",
+      "name": "Software Architect",
+      "category": "specialists",
+      "type": "agent",
+      "version": "1.0.0",
+      "author": "opencode",
+      "tags": [
+        "specialist"
+      ]
+    },
+    "test-automation-engineer": {
+      "id": "test-automation-engineer",
+      "name": "Test Automation Engineer",
+      "category": "specialists",
+      "type": "agent",
+      "version": "1.0.0",
+      "author": "opencode",
+      "tags": [
+        "specialist"
+      ]
+    },
+    "ui-designer": {
+      "id": "ui-designer",
+      "name": "UI Designer",
+      "category": "specialists",
+      "type": "agent",
+      "version": "1.0.0",
+      "author": "opencode",
+      "tags": [
+        "specialist"
+      ]
+    },
+    "ux-architect": {
+      "id": "ux-architect",
+      "name": "UX Architect",
+      "category": "specialists",
+      "type": "agent",
+      "version": "1.0.0",
+      "author": "opencode",
+      "tags": [
+        "specialist"
+      ]
     }
   },
   "defaults": {

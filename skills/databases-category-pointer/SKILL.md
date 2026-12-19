@@ -11,16 +11,16 @@ This is a **pointer skill**. The 2 specialized Databases skills are stored in a 
 ## Available skills in this category
 
 - **drizzle-migration-conflict** — Diagnose, repair, and prevent Drizzle Kit migration conflicts involving generated SQL, snapshots, journals, merge queues, and team workflows.
-- **weaviate** — Search, query, inspect, create, and import data into Weaviate vector database collections using official scripts and references.
+- **weaviate** — Search, query, inspect, create, and import data into Weaviate vector database collections using bundled adapted scripts and references.
 
 ## How to load a skill
 
 1. Identify the skill name above matching your task.
-2. Use `view_file` to read its `SKILL.md` from the vault:
-   `<CONFIG_ROOT>/.config/opencode/skill-libraries/databases/<skill-name>/SKILL.md`
+2. Use `read` to load its `SKILL.md` from the vault:
+   `C:/Users/Nur/.config/opencode/skill-libraries/databases/<skill-name>/SKILL.md`
 3. Follow those instructions to complete the request.
 
-**Vault path:** `<CONFIG_ROOT>/.config/opencode/skill-libraries/databases`
+**Vault path:** `C:/Users/Nur/.config/opencode/skill-libraries/databases`
 
 > Do not guess best practices — always read from the vault first.
 

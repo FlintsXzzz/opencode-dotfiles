@@ -1,22 +1,25 @@
 ---
 name: frontend-category-pointer
-description: "Pointer to a library of 32 specialized Frontend skills. Use when working on frontend-related tasks."
+description: "Pointer to a library of 35 specialized Frontend skills. Use when working on frontend-related tasks."
 risk: none
 ---
 
 # Frontend Capability Library 🎯
 
-This is a **pointer skill**. The 32 specialized Frontend skills are stored in a hidden vault to keep your startup context minimal.
+This is a **pointer skill**. The 35 specialized Frontend skills are stored in a hidden vault to keep your startup context minimal.
 
 ## Available skills in this category
 
+- **anti-slop-design** — Autonomous Principal Design Technologist. Cures vibe-coded software from AI frontend slop using curated token archetypes and 7-axis quality gating.
 - **anti-ui-slop** — Stop coding agents from shipping generic UI. Extend the product's design system, use UIZZE evidence only when useful, cover required states, and inspect the rendered result.
 - **astro** — Build content-focused websites with Astro — zero JS by default, islands architecture, multi-framework components, and Markdown/MDX support.
 - **design-it** — Routes frontend design tasks to 48 specific UI styles. Triggers for websites, app screens, or UI components requesting a specific aesthetic.
 - **design-taste-frontend** — Use when building high-agency frontend interfaces with strict design taste, calibrated color, responsive layout, and motion rules.
-- **emil-design-eng** — Use when designing or reviewing polished product UI with Emil Kowalski-inspired animation, interaction, and component craft guidance.
+- **emil-design-eng** — Design and review polished UI with Emil Kowalski’s guidance on animation, interaction feedback, component craft, and accessibility.
 - **frontend-api-integration-patterns** — Production-ready patterns for integrating frontend applications with backend APIs, including race condition handling, request cancellation, retry strategies, error normalization, and UI state management.
+- **frontend-data-contracts** — A portable, framework-agnostic discipline for type safety at the network edge of any React or React Native app.
 - **frontend-lighthouse** — Add a portable Lighthouse CI gate for production frontend builds with Core Web Vitals budgets, category floors, median runs, and CI artifacts.
+- **frontend-optimistic-mutations** — A portable, framework-agnostic discipline for the write path of any React or React Native app using a query/cache layer.
 - **full-output-enforcement** — Use when a task requires exhaustive unabridged output, complete files, or strict prevention of placeholders and skipped code.
 - **gpt-taste** — Use when generating elite GSAP-heavy frontend pages with strict AIDA structure, wide hero typography, and gapless bento grids.
 - **high-end-visual-design** — Use when designing expensive agency-grade interfaces with premium fonts, spatial rhythm, soft depth, and fluid microinteractions.
@@ -37,7 +40,7 @@ This is a **pointer skill**. The 32 specialized Frontend skills are stored in a 
 - **premium-3d-website** — Guidelines for building premium 3D websites, focusing on custom WebGL shaders, post-processing, physics-based interactions, smooth animations, preloaders, and device optimization.
 - **react-patterns** — Modern React patterns and principles. Hooks, composition, performance, TypeScript best practices.
 - **redesign-existing-projects** — Use when upgrading existing websites or apps by auditing generic UI patterns and applying premium design fixes without rewrites.
-- **review-animations** — Use when reviewing animation and motion code against a strict craft, performance, accessibility, and interaction-quality bar.
+- **review-animations** — Review motion code against a craft, performance, accessibility, and interaction-quality standard with evidence.
 - **stitch-design-taste** — Use when generating Google Stitch DESIGN.md systems for premium typography, color, layout, motion intent, and anti-generic UI rules.
 - **sveltekit** — Build full-stack web applications with SvelteKit — file-based routing, SSR, SSG, API routes, and form actions in one framework.
 - **tailwind-patterns** — Tailwind CSS v4 principles. CSS-first configuration, container queries, modern patterns, design token architecture.
@@ -46,11 +49,11 @@ This is a **pointer skill**. The 32 specialized Frontend skills are stored in a 
 ## How to load a skill
 
 1. Identify the skill name above matching your task.
-2. Use `view_file` to read its `SKILL.md` from the vault:
-   `<CONFIG_ROOT>/.config/opencode/skill-libraries/frontend/<skill-name>/SKILL.md`
+2. Use `read` to load its `SKILL.md` from the vault:
+   `C:/Users/Nur/.config/opencode/skill-libraries/frontend/<skill-name>/SKILL.md`
 3. Follow those instructions to complete the request.
 
-**Vault path:** `<CONFIG_ROOT>/.config/opencode/skill-libraries/frontend`
+**Vault path:** `C:/Users/Nur/.config/opencode/skill-libraries/frontend`
 
 > Do not guess best practices — always read from the vault first.
 

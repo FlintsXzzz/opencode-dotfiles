@@ -10,16 +10,16 @@ This is a **pointer skill**. The 1 specialized Collaboration skills are stored i
 
 ## Available skills in this category
 
-- **viboscope** — Psychological compatibility matching — find cofounders, collaborators, and friends through validated psychometrics
+- **viboscope** — Psychological compatibility matching — find cofounders, collaborators, and friends with explicit consent and unverified provider scoring
 
 ## How to load a skill
 
 1. Identify the skill name above matching your task.
-2. Use `view_file` to read its `SKILL.md` from the vault:
-   `<CONFIG_ROOT>/.config/opencode/skill-libraries/collaboration/<skill-name>/SKILL.md`
+2. Use `read` to load its `SKILL.md` from the vault:
+   `C:/Users/Nur/.config/opencode/skill-libraries/collaboration/<skill-name>/SKILL.md`
 3. Follow those instructions to complete the request.
 
-**Vault path:** `<CONFIG_ROOT>/.config/opencode/skill-libraries/collaboration`
+**Vault path:** `C:/Users/Nur/.config/opencode/skill-libraries/collaboration`
 
 > Do not guess best practices — always read from the vault first.
 

@@ -1,25 +1,26 @@
 ---
 name: ecommerce-category-pointer
-description: "Pointer to a library of 1 specialized Ecommerce skills. Use when working on ecommerce-related tasks."
+description: "Pointer to a library of 2 specialized Ecommerce skills. Use when working on ecommerce-related tasks."
 risk: none
 ---
 
 # Ecommerce Capability Library 🎯
 
-This is a **pointer skill**. The 1 specialized Ecommerce skills are stored in a hidden vault to keep your startup context minimal.
+This is a **pointer skill**. The 2 specialized Ecommerce skills are stored in a hidden vault to keep your startup context minimal.
 
 ## Available skills in this category
 
 - **buywhere-product-catalog** — Use BuyWhere's MCP and API surfaces to add product search, price comparison, and deal discovery to AI shopping agents.
+- **woo-guard** — Review generated or changed WooCommerce extensions, payment and shipping integrations, checkout customizations, and order or product logic.
 
 ## How to load a skill
 
 1. Identify the skill name above matching your task.
-2. Use `view_file` to read its `SKILL.md` from the vault:
-   `<CONFIG_ROOT>/.config/opencode/skill-libraries/ecommerce/<skill-name>/SKILL.md`
+2. Use `read` to load its `SKILL.md` from the vault:
+   `C:/Users/Nur/.config/opencode/skill-libraries/ecommerce/<skill-name>/SKILL.md`
 3. Follow those instructions to complete the request.
 
-**Vault path:** `<CONFIG_ROOT>/.config/opencode/skill-libraries/ecommerce`
+**Vault path:** `C:/Users/Nur/.config/opencode/skill-libraries/ecommerce`
 
 > Do not guess best practices — always read from the vault first.
 

@@ -1,9 +1,9 @@
 ---
-
+name: CoderAgent
 description: Executes coding subtasks in sequence, ensuring completion as specified
 mode: subagent
 temperature: 0
-
+dependencies: []
 permission:
   bash:
     "*": "deny"

@@ -1,6 +1,6 @@
 ---
 description: Rust TDD workflow with unit and property tests
-agent: tdd-guide
+agent: build
 subtask: true
 ---
 

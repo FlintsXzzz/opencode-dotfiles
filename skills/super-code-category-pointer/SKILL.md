@@ -30,11 +30,11 @@ This is a **pointer skill**. The 16 specialized Super Code skills are stored in 
 ## How to load a skill
 
 1. Identify the skill name above matching your task.
-2. Use `view_file` to read its `SKILL.md` from the vault:
-   `<CONFIG_ROOT>/.config/opencode/skill-libraries/super-code/<skill-name>/SKILL.md`
+2. Use `read` to load its `SKILL.md` from the vault:
+   `C:/Users/Nur/.config/opencode/skill-libraries/code-quality/super-code/<skill-name>/SKILL.md`
 3. Follow those instructions to complete the request.
 
-**Vault path:** `<CONFIG_ROOT>/.config/opencode/skill-libraries/super-code`
+**Vault path:** `C:/Users/Nur/.config/opencode/skill-libraries/code-quality/super-code`
 
 > Do not guess best practices — always read from the vault first.
 
