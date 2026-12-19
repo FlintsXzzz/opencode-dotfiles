@@ -26,6 +26,8 @@ The installer detects the platform, preserves machine-specific files on re-runs 
 
 The shipped config targets **OpenCode V2 (2.x)** (canonical `plugins`, `mcp.servers`, `agents` keys). V2 normalizes legacy V1 keys, but V1 does not understand V2 shapes - pin your OpenCode major before installing.
 
+Dependency manifests under `skill-libraries/` are not shipped, and `skills-user/` manifests are kept as `*.disabled`, so the GitHub dependency graph stays quiet. Rename them back (or `npm install` at use time) when you actually need those sample/skill dependencies.
+
 ## Quickstart
 
 ```bash
