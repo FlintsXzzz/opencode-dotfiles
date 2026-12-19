@@ -3,6 +3,10 @@
 > Auto-generated 2026-09-16. Documents every globally-installed category,
 > its source location, env dependencies, and portability status.
 > Source machine: WSL Ubuntu, opencode 1.18.31, `/home/arfi`.
+>
+> ⚠️ HISTORICAL SNAPSHOT: this manifest describes the source machine at
+> generation time and has drifted from the current tree (counts, plugin
+> layout, paths). Treat README.md as the current source of truth.
 
 ---
 
@@ -24,7 +28,7 @@
 | 12 | **Plugin entries** | `opencode.jsonc` → `"plugins"` | 3: `opencode-skills-collection@latest`, `oh-my-opencode-slim`, `./plugins/claude-mem.js` | ✅ Refs (npm + local) |
 | 13 | **MCP servers** | `opencode.jsonc` → `"mcp"` | 14 + gh_grep (plugin-provided) | ⚠️ Requires env vars (OPENCODE_BIN_DIRS, VOLTRA_ROOT) |
 | 14 | **Auth** | `~/.local/share/opencode/` | `auth.json` (600), `mcp-auth.json` (600) | 🔒 Machine-specific, must re-gen |
-| 15 | **Secrets** | `~/.config/opencode/.secrets/` | `github-pat` (600) | 🔒 PAT, must provide per-install |
+| 15 | **Secrets** | `~/.secrets/` (read by config; `.secrets/` inside config dir also denied) | `gh-mcp-token` (600) | 🔒 PAT, must provide per-install |
 | 16 | **Model role mappings** | `~/.config/opencode/oh-my-opencode-slim.json` | 1 file (openai + opencode-go presets) | ✅ JSON |
 | 17 | **Agent metadata** | `~/.config/opencode/config/agent-metadata.json` | 1 file (openagent, opencoder names) | ✅ JSON |
 | 18 | **TUI config** | `~/.config/opencode/tui.json` | 1 file | ✅ JSON |

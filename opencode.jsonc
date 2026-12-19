@@ -1,12 +1,16 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  // Targets OpenCode V2 (2.x). V1 keys are normalized by V2 but not the other way around.
   "lsp": true,
   "default_agent": "OpenAgent",
-  "subagent_depth": 2,
-  "plugin": [
+  "experimental": {
+    "subagent_depth": 2
+  },
+  "plugins": [
     "opencode-skills-collection@latest",
     "oh-my-opencode-slim",
-    "./plugins/claude-mem.js"
+    // Local plugin paths must be DIRECTORIES in V2 (index.js inside).
+    "./plugins/claude-mem"
   ],
   // Ordered rules; the LAST match wins. Denies env files and secret stores so
   // their contents never reach the model (see joelhooks/opencode-config#5).
@@ -21,9 +25,23 @@
     { "action": "read", "resource": "~/.ssh/id_*", "effect": "deny" },
     { "action": "read", "resource": "*id_rsa*", "effect": "deny" },
     { "action": "read", "resource": "*.pem", "effect": "deny" },
-    { "action": "edit", "resource": "~/.secrets/*", "effect": "deny" }
+    { "action": "edit", "resource": "~/.secrets/*", "effect": "deny" },
+    // Belt-and-braces: same stores matched without relying on ~ expansion.
+    { "action": "read", "resource": "*.secrets/*", "effect": "deny" },
+    { "action": "read", "resource": "*auth.json", "effect": "deny" },
+    { "action": "read", "resource": "*mcp-auth.json", "effect": "deny" },
+    { "action": "read", "resource": "*opencode.db*", "effect": "deny" },
+    { "action": "read", "resource": "*.netrc", "effect": "deny" },
+    { "action": "read", "resource": "*.npmrc", "effect": "deny" },
+    { "action": "read", "resource": "*.git-credentials", "effect": "deny" },
+    { "action": "read", "resource": "*id_ed25519*", "effect": "deny" },
+    { "action": "read", "resource": "*id_ecdsa*", "effect": "deny" },
+    { "action": "read", "resource": "*.key", "effect": "deny" },
+    { "action": "read", "resource": "*.p12", "effect": "deny" },
+    { "action": "read", "resource": "*.pfx", "effect": "deny" },
+    { "action": "read", "resource": "*credentials*.json", "effect": "deny" }
   ],
-  "agent": {
+  "agents": {
     "build": {
       "description": "The default agent. Executes tools based on configured permissions.",
       "mode": "primary"
@@ -48,137 +66,130 @@
     }
   },
   "mcp": {
-    "context7": {
-      "type": "remote",
-      "url": "https://mcp.context7.com/mcp",
-      "enabled": true
-    },
-    "supabase": {
-      "type": "remote",
-      "url": "https://mcp.supabase.com/mcp",
-      "enabled": true
-    },
-    "github": {
-      "type": "remote",
-      "url": "https://api.githubcopilot.com/mcp/",
-      "enabled": true,
-      "oauth": false,
-      "headers": {
-        "Authorization": "Bearer {file:~/.secrets/gh-mcp-token}"
+    "servers": {
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp"
+      },
+      "supabase": {
+        "type": "remote",
+        "url": "https://mcp.supabase.com/mcp"
+      },
+      "github": {
+        "type": "remote",
+        "url": "https://api.githubcopilot.com/mcp/",
+        "oauth": false,
+        "headers": {
+          "Authorization": "Bearer {file:~/.secrets/gh-mcp-token}"
+        }
+      },
+      "sequential-thinking": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "@modelcontextprotocol/server-sequential-thinking"
+        ],
+        "environment": {
+          "PATH": "{env:OPENCODE_BIN_DIRS}:{env:PATH}"
+        },
+        "timeout": { "startup": 90000 }
+      },
+      "vercel": {
+        "type": "remote",
+        "url": "https://mcp.vercel.com"
+      },
+      "playwright": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "@playwright/mcp@latest"
+        ],
+        "environment": {
+          "PATH": "{env:OPENCODE_BIN_DIRS}:{env:PATH}"
+        },
+        "timeout": { "startup": 90000 }
+      },
+      // Requires VOLTRA_ROOT; enable once it is set in env.sh.
+      "filesystem": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "@modelcontextprotocol/server-filesystem",
+          "{env:VOLTRA_ROOT}"
+        ],
+        "environment": {
+          "PATH": "{env:OPENCODE_BIN_DIRS}:{env:PATH}"
+        },
+        "disabled": true,
+        "timeout": { "startup": 90000 }
+      },
+      "sentry": {
+        "type": "remote",
+        "url": "https://mcp.sentry.dev/mcp"
+      },
+      "codegraph": {
+        "type": "local",
+        "command": [
+          "codegraph",
+          "serve",
+          "--mcp"
+        ],
+        "environment": {
+          "PATH": "{env:OPENCODE_BIN_DIRS}:{env:PATH}"
+        }
+      },
+      "firecrawl": {
+        "type": "remote",
+        "url": "https://mcp.firecrawl.dev/v2/mcp"
+      },
+      "exa": {
+        "type": "remote",
+        "url": "https://mcp.exa.ai/mcp"
+      },
+      "semgrep": {
+        "type": "local",
+        "command": [
+          "uvx",
+          "--python",
+          "3.12",
+          "semgrep-mcp"
+        ],
+        "environment": {
+          "PATH": "{env:OPENCODE_BIN_DIRS}:{env:PATH}"
+        },
+        "disabled": true,
+        "timeout": { "startup": 120000 }
+      },
+      // Requires ARDUINO_SKETCH_ROOT; enable once it is set in env.sh.
+      "arduino": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "arduino-mcp-server"
+        ],
+        "environment": {
+          "PATH": "{env:OPENCODE_BIN_DIRS}:{env:PATH}",
+          "ARDUINO_SKETCH_ROOT": "{env:ARDUINO_SKETCH_ROOT}"
+        },
+        "disabled": true,
+        "timeout": { "startup": 90000 }
+      },
+      "memory": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "@modelcontextprotocol/server-memory"
+        ],
+        "environment": {
+          "PATH": "{env:OPENCODE_BIN_DIRS}:{env:PATH}"
+        },
+        "timeout": { "startup": 90000 }
       }
-    },
-    "sequential-thinking": {
-      "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "@modelcontextprotocol/server-sequential-thinking"
-      ],
-      "environment": {
-        "PATH": "{env:OPENCODE_BIN_DIRS}:{env:PATH}"
-      },
-      "enabled": true,
-      "timeout": 90000
-    },
-    "vercel": {
-      "type": "remote",
-      "url": "https://mcp.vercel.com",
-      "enabled": true
-    },
-    "playwright": {
-      "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "@playwright/mcp@latest"
-      ],
-      "environment": {
-        "PATH": "{env:OPENCODE_BIN_DIRS}:{env:PATH}"
-      },
-      "enabled": true,
-      "timeout": 90000
-    },
-    "filesystem": {
-      "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "@modelcontextprotocol/server-filesystem",
-        "{env:VOLTRA_ROOT}"
-      ],
-      "environment": {
-        "PATH": "{env:OPENCODE_BIN_DIRS}:{env:PATH}"
-      },
-      "enabled": true,
-      "timeout": 90000
-    },
-    "sentry": {
-      "type": "remote",
-      "url": "https://mcp.sentry.dev/mcp",
-      "enabled": true
-    },
-    "codegraph": {
-      "type": "local",
-      "command": [
-        "codegraph",
-        "serve",
-        "--mcp"
-      ],
-      "environment": {
-        "PATH": "{env:OPENCODE_BIN_DIRS}:{env:PATH}"
-      },
-      "enabled": true
-    },
-    "firecrawl": {
-      "type": "remote",
-      "url": "https://mcp.firecrawl.dev/v2/mcp",
-      "enabled": true
-    },
-    "exa": {
-      "type": "remote",
-      "url": "https://mcp.exa.ai/mcp",
-      "enabled": true
-    },
-    "semgrep": {
-      "type": "local",
-      "command": [
-        "uvx",
-        "--python",
-        "3.12",
-        "semgrep-mcp"
-      ],
-      "environment": {
-        "PATH": "{env:OPENCODE_BIN_DIRS}:{env:PATH}"
-      },
-      "enabled": false,
-      "timeout": 120000
-    },
-    "arduino": {
-      "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "arduino-mcp-server"
-      ],
-      "environment": {
-        "PATH": "{env:OPENCODE_BIN_DIRS}:{env:PATH}",
-        "ARDUINO_SKETCH_ROOT": "{env:ARDUINO_SKETCH_ROOT}"
-      },
-      "enabled": true,
-      "timeout": 90000
-    },
-    "memory": {
-      "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "@modelcontextprotocol/server-memory"
-      ],
-      "environment": {
-        "PATH": "{env:OPENCODE_BIN_DIRS}:{env:PATH}"
-      },
-      "enabled": true,
-      "timeout": 90000
     }
   }
 }

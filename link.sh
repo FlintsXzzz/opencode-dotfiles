@@ -47,14 +47,40 @@ if [[ -z "$CONFIG_DEST" ]]; then
   CONFIG_DEST="${XDG_CONFIG_HOME:-$HOME/.config}/opencode"
 fi
 
+### Symlink capability probe: on Windows without Developer Mode/admin, `ln -s`
+### silently creates copies - which turns link mode into a non-idempotent mess.
+probe_dir="$(mktemp -d)"
+probe_ok=no
+if ln -s "$probe_dir" "$probe_dir/probe" 2>/dev/null && [[ -L "$probe_dir/probe" ]]; then
+  probe_ok=yes
+fi
+rm -rf "$probe_dir"
+if [[ "$probe_ok" != yes ]]; then
+  echo "Error: this system cannot create real symlinks." >&2
+  echo "On Windows, enable Developer Mode (Settings > For developers) or run as admin," >&2
+  echo "or start Git Bash with MSYS=winsymlinks:nativestrict. Otherwise use ./install.sh instead." >&2
+  exit 2
+fi
+
 ### Location detection
 BUNDLE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 ### Helpers
 
-# Resolve a path (following symlinks) to an absolute path, if possible.
+# Resolve a path to an absolute path, following any symlink chain.
+# Portable: no `readlink -f` (missing on macOS/BSD).
 resolve() {
-  readlink -f -- "$1" 2>/dev/null || true
+  local p="$1" t hops=0
+  while [ -L "$p" ] && [ "$hops" -lt 40 ]; do
+    t="$(readlink "$p")" || { p=""; break; }
+    case "$t" in
+      /*) p="$t" ;;
+      *)  p="$(dirname "$p")/$t" ;;
+    esac
+    hops=$((hops + 1))
+  done
+  [ -n "$p" ] || return 0
+  ( cd -P "$(dirname "$p")" 2>/dev/null && printf '%s/%s' "$(pwd -P)" "$(basename "$p")" ) || true
 }
 
 # True when $1 is a symlink resolving somewhere inside the bundle.
@@ -87,8 +113,12 @@ TO_BACKUP=()
 
 for src in "$BUNDLE_DIR"/*; do
   name="$(basename "$src")"
+  # Same exclusions as install.sh, plus link.sh itself: never link
+  # machine-local, secret or non-runtime material into the config dir.
   case "$name" in
-    .git|node_modules|link.sh|*.bak*) continue ;;
+    .git|node_modules|link.sh|*.bak*|env.sh|.env|.secrets|install.sh|uninstall.sh|\
+    README.md|GLOBAL-MANIFEST.md|LICENSE|skills-user|skill-libraries|snapshot|.github|.slim)
+      continue ;;
   esac
 
   target="$CONFIG_DEST/$name"
@@ -116,7 +146,10 @@ echo ""
 
 ### Confirm
 if [[ "$YES" != "yes" ]]; then
-  read -r -p "Proceed? [y/N] " answer
+  answer=""
+  if ! read -r -p "Proceed? [y/N] " answer; then
+    answer="" # EOF / non-interactive stdin: treat as "no" instead of dying under set -e
+  fi
   case "$answer" in
     y|Y|yes|YES) : ;;
     *) echo "Aborted."; exit 1 ;;
@@ -160,6 +193,26 @@ for name in ${TO_BACKUP[@]+"${TO_BACKUP[@]}"}; do
   linked=$((linked + 1))
 done
 
+### Env setup: reuse the installer's env logic (env.sh, shell hooks, Windows env)
+DEFAULT_CONFIG_DEST="${XDG_CONFIG_HOME:-$HOME/.config}/opencode"
+if [ "$CONFIG_DEST" = "$DEFAULT_CONFIG_DEST" ]; then
+  bash "$BUNDLE_DIR/install.sh" --env-only --yes
+else
+  echo "Note: custom --config-dir given; env.sh/hook setup skipped (run install.sh --env-only yourself)."
+fi
+
+# Windows + link mode: the linked config is the bundle's, so the installer cannot
+# rewrite its MCP PATH template (':' separator) without dirtying the repo.
+case "$(uname -s 2>/dev/null || echo unknown)" in
+  MINGW*|MSYS*|CYGWIN*)
+    if grep -q '{env:OPENCODE_BIN_DIRS}:{env:PATH}' "$CONFIG_DEST/opencode.jsonc" 2>/dev/null; then
+      echo "Warning: Windows + link mode: linked config uses ':' as the MCP PATH separator."
+      echo "         Local MCP servers may get a malformed PATH. Use ./install.sh for a"
+      echo "         platform-adjusted copy, or set the separator to ';' in the bundle config."
+    fi
+    ;;
+esac
+
 ### Summary
 echo ""
 echo "========================================="
@@ -167,5 +220,7 @@ echo "  Linked:    $linked"
 echo "  Skipped:   $skipped"
 echo "  Backed up: $backed_up"
 echo "========================================="
+echo "Note: link mode does not run npm install or copy user skills;"
+echo "      run ./install.sh once if you need plugin deps or ~/.agents/skills."
 echo "Done. Config dir: $CONFIG_DEST"
 exit 0
