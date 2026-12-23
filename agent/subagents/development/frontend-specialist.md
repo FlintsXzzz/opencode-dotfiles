@@ -2,7 +2,7 @@
 name: OpenFrontendSpecialist
 description: Frontend UI design specialist - subagent for design systems, themes, animations
 mode: subagent
-dependencies: []
+# dependencies: []
 permissions:
   - action: subagent
     resource: "*"

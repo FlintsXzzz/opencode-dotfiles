@@ -2,13 +2,13 @@
 name: OpenAgent
 description: Autonomous orchestrator — decomposes prompts and dispatches specialized subagents automatically. No @ mentions needed.
 mode: primary
-dependencies:
-  - context:core/standards/code-quality
-  - context:core/standards/documentation
-  - context:core/standards/test-coverage
-  - context:core/workflows/code-review
-  - context:core/workflows/task-delegation-basics
-  - context:navigation
+# dependencies:
+#   - context:core/standards/code-quality
+#   - context:core/standards/documentation
+#   - context:core/standards/test-coverage
+#   - context:core/workflows/code-review
+#   - context:core/workflows/task-delegation-basics
+#   - context:navigation
 permissions:
   - action: question
     resource: "*"

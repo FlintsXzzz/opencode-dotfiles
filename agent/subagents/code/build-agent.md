@@ -2,7 +2,7 @@
 name: BuildAgent
 description: Type check and build validation agent
 mode: subagent
-dependencies: []
+# dependencies: []
 permissions:
   - action: shell
     resource: tsc

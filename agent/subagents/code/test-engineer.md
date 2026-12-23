@@ -2,7 +2,7 @@
 name: TestEngineer
 description: Test authoring and TDD agent
 mode: subagent
-dependencies: []
+# dependencies: []
 permissions:
   - action: shell
     resource: npx vitest *

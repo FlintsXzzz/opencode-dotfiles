@@ -2,7 +2,7 @@
 name: CodeReviewer
 description: Code review, security, and quality assurance agent
 mode: subagent
-dependencies: []
+# dependencies: []
 permissions:
   - action: shell
     resource: "*"

@@ -2,7 +2,7 @@
 name: OpenDevopsSpecialist
 description: DevOps specialist subagent - CI/CD, infrastructure as code, deployment automation
 mode: subagent
-dependencies: []
+# dependencies: []
 permissions:
   - action: subagent
     resource: "*"

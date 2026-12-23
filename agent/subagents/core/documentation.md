@@ -2,7 +2,7 @@
 name: DocWriter
 description: Documentation authoring agent
 mode: subagent
-dependencies: []
+# dependencies: []
 permissions:
   - action: shell
     resource: "*"
