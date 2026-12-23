@@ -1,7 +1,7 @@
 # OpenCode dotfiles
 
 Portable global OpenCode setup: an autonomous orchestrator, specialist subagents,
-158 commands, 121 bundled skills backed by a 102-category skill vault, and 14 MCP
+157 commands, 121 bundled skills backed by a 102-category skill vault, and 14 MCP
 servers in the base config. Paths are templated, and secrets are never committed.
 
 ## What is in the bundle
@@ -9,56 +9,76 @@ servers in the base config. Paths are templated, and secrets are never committed
 | Component | Count | Location |
 | --- | --- | --- |
 | Agent prompts | 36 files (23 specialists + 13 OpenAgents tree) | `agents/`, `agent/` |
-| Commands | 158 | `command/` |
+| Commands | 157 | `command/` |
 | Skills | 121 dirs + 102-category vault | `skills/`, `skill-libraries/` |
 | MCP servers | 14 base + optional profile | `opencode.jsonc`, `profiles/` |
 | Plugins | 2 configured; claude-mem + 2 disabled extras shipped | `opencode.jsonc`, `plugins/` |
 | Custom tools | 8 | `tool/` |
 | Context docs | full tree | `context/` |
 
-The shipped config targets **OpenCode V2**. V2 still normalizes legacy V1 keys,
-but V1 does not understand V2 shapes, so pin your OpenCode major before
-deploying.
+The shipped config uses native **OpenCode V2** shapes (`permissions`, `agents`,
+`commands`, `providers`, `mcp.servers`). V1 cannot read V2 shapes, so deploy this
+bundle to V2 only.
 
 ## Requirements
 
-- bash 4+ (the linker is a bash script)
+- Node.js 18+ (the portable linker, `link.mjs`)
 - git (to clone and update)
 - npm (optional, only for plugin and tool dependencies)
+- bash 4+ only if you use the legacy `link.sh`
 
 ### Platforms
 
 | OS | Shell | Notes |
 | --- | --- | --- |
-| Linux | bash / zsh | `link.sh` works as-is |
-| macOS | bash / zsh | `link.sh` works as-is |
-| Windows | Git Bash / MSYS2 / WSL | Creating symlinks needs Developer Mode or an elevated shell; otherwise copy the bundle entries instead |
+| Linux | any | `node link.mjs --yes` (or legacy `link.sh`) |
+| macOS | any | `node link.mjs --yes` (or legacy `link.sh`) |
+| Windows | PowerShell, cmd, Git Bash | `node link.mjs --yes`; directories are junctioned (no admin needed) and files are copied when symlinks are not permitted |
 
 ## Quickstart
 
 ```bash
 git clone https://github.com/FlintsXzzz/opencode-dotfiles
 cd opencode-dotfiles
-./link.sh                # prints the plan; add --yes to skip the prompt
+node link.mjs --dry-run   # show the plan, change nothing
+node link.mjs            # link; asks first (add --yes for non-interactive)
 cp env.sh.template ~/.config/opencode/env.sh
 # edit env.sh: OPENCODE_BIN_DIRS, optional VOLTRA_ROOT / ARDUINO_SKETCH_ROOT
 opencode auth login
 ```
 
-`link.sh` symlinks every top-level bundle entry into
-`${XDG_CONFIG_HOME:-$HOME/.config}/opencode` (GNU-stow style). Existing entries
-are moved aside as `<name>.bak.<timestamp>` first, and re-running is
-idempotent. Use `--config-dir DIR` to target a different config directory, and
-`--help` for usage.
+`link.mjs` symlinks every top-level bundle entry into
+`${XDG_CONFIG_HOME:-$HOME/.config}/opencode` (GNU-stow style; on Windows it uses
+junctions for directories and copies files when symlinks are not permitted).
+Existing entries are moved aside as `<name>.bak.<timestamp>` first, and
+re-running is idempotent. Use `--config-dir DIR` to target a different config
+directory, `--dry-run` to preview, and `--help` for usage. `link.sh` is kept as
+a bash-only legacy installer.
+
+## For agents
+
+The installer is non-interactive and idempotent, so agents can run it safely:
+
+```sh
+node link.mjs --yes
+node link.mjs --dry-run   # inspect the plan without changing anything
+```
+
+- `--yes` never prompts; a run with nothing to do exits 0.
+- Existing config entries are preserved as `<name>.bak.<timestamp>`; nothing is deleted.
+- Machine-specific values belong in `env.sh`, secrets in `~/.secrets/` - never in this repo.
+- Re-run after `git pull` to pick up bundle changes (Windows copies are refreshed when content differs).
 
 ## Layout
 
 ```text
 opencode-dotfiles/
-├── link.sh                    # stow-style linker (the only deployer at HEAD)
+├── link.mjs                   # portable linker (Node 18+, all platforms)
+├── link.sh                    # legacy bash-only linker
 ├── opencode.jsonc             # main config: permissions, agents, MCPs, plugins
 ├── oh-my-opencode-slim.json   # model preset for the slim orchestrator plugin
-├── tui.json                   # TUI plugin list
+├── tui.json                   # V1 TUI plugin list (legacy)
+├── cli.json                   # V2 terminal client settings
 ├── AGENTS.md                  # global agent instructions
 ├── SECURITY.md
 ├── env.sh.template            # machine-local env template (copy to env.sh)
@@ -67,7 +87,7 @@ opencode-dotfiles/
 ├── package.json               # lint script + @opencode-ai/plugin dependency
 ├── agent/                     # OpenAgents-style core + subagent prompts
 ├── agents/                    # flat specialist agents
-├── command/                   # 158 slash commands
+├── command/                   # 157 slash commands
 ├── config/                    # agent metadata
 ├── context/                   # context system (standards, workflows, UI dev)
 ├── plugins/                   # claude-mem.js, 2 disabled plugins, shared lib
@@ -122,7 +142,7 @@ shell profile.
 - The GitHub MCP expects a PAT at `~/.secrets/gh-mcp-token` (or
   `GITHUB_PERSONAL_ACCESS_TOKEN`).
 - `profiles/mcp-snapshot.jsonc` is an optional extra MCP set; `snapshot/` is raw
-  provenance. Neither is active config, even though `link.sh` exposes the
+  provenance. Neither is active config, even though `link.mjs` exposes the
   directories in the config dir.
 - Model role mappings live in `oh-my-opencode-slim.json`; the preset re-selects
   models per role, so adapt the model IDs to your account.
@@ -131,12 +151,12 @@ shell profile.
 
 ```bash
 git pull
-./link.sh --yes   # re-link; already-correct links are skipped
+node link.mjs --yes   # re-link; already-correct links are skipped
 ```
 
 ## Uninstall
 
-`link.sh` has no uninstall mode. Delete the entries in your config directory
+`link.mjs` has no uninstall mode. Delete the entries in your config directory
 that are symlinks into this bundle, then rename any `<name>.bak.<timestamp>`
 backups you want to restore. The bundle itself is never modified.
 
