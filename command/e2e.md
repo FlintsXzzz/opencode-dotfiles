@@ -1,7 +1,7 @@
 ---
 description: Generate and run E2E tests with Playwright
 agent: build
-subtask: true
+subagent: true
 ---
 
 # E2E Command

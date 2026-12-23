@@ -1,7 +1,7 @@
 ---
 description: Fix Go build and vet errors
 agent: build
-subtask: true
+subagent: true
 ---
 
 # Go Build Command

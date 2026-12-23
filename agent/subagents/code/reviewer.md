@@ -2,17 +2,20 @@
 name: CodeReviewer
 description: Code review, security, and quality assurance agent
 mode: subagent
-temperature: 0.1
 dependencies: []
-permission:
-  bash:
-    "*": "deny"
-  edit:
-    "**/*": "deny"
-  write:
-    "**/*": "deny"
-  task:
-    contextscout: "allow"
+permissions:
+  - action: shell
+    resource: "*"
+    effect: deny
+  - action: edit
+    resource: "**/*"
+    effect: deny
+  - action: edit
+    resource: "**/*"
+    effect: deny
+  - action: subagent
+    resource: contextscout
+    effect: allow
 hidden: true
 ---
 

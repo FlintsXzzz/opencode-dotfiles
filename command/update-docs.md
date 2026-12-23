@@ -1,7 +1,7 @@
 ---
 description: Update documentation for recent changes
 agent: build
-subtask: true
+subagent: true
 ---
 
 # Update Docs Command

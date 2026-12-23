@@ -1,7 +1,7 @@
 ---
 description: Rust TDD workflow with unit and property tests
 agent: build
-subtask: true
+subagent: true
 ---
 
 # Rust Test Command

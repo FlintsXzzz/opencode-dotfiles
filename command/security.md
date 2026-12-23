@@ -1,7 +1,7 @@
 ---
 description: Run comprehensive security review
 agent: review
-subtask: true
+subagent: true
 ---
 
 # Security Review Command

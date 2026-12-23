@@ -1,7 +1,7 @@
 ---
 description: Go code review for idiomatic patterns
 agent: review
-subtask: true
+subagent: true
 ---
 
 # Go Review Command
