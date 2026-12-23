@@ -1,6 +1,6 @@
 // MCP profile extracted from the my-opencode-config snapshot (synced 2026-10-21).
 // 15 servers, nested `mcp.servers` shape (current schema; the base opencode.jsonc
-// still uses the flat legacy shape). `/home/hype` paths are templated as {env:HOME}.
+// still uses the flat legacy shape). `{env:HOME}` paths are templated as {env:HOME}.
 // Overlaps with base config (merging overrides): context7, supabase, github, sentry,
 // playwright, firecrawl, exa. Unique here: tinyfish, openwork, skillsmp, deepwiki,
 // git, chrome-devtools, next-devtools, railway. See profiles/README.md.
