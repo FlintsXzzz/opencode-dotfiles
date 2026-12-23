@@ -2,12 +2,12 @@
 name: TaskManager
 description: JSON-driven task breakdown specialist transforming complex features into atomic, verifiable subtasks with dependency tracking and CLI integration
 mode: subagent
-dependencies:
-  - context:core/task-management/navigation
-  - context:core/task-management/standards/task-schema
-  - context:core/task-management/guides/splitting-tasks
-  - context:core/task-management/guides/managing-tasks
-  - context:core/workflows/task-delegation-basics
+# dependencies:
+#   - context:core/task-management/navigation
+#   - context:core/task-management/standards/task-schema
+#   - context:core/task-management/guides/splitting-tasks
+#   - context:core/task-management/guides/managing-tasks
+#   - context:core/workflows/task-delegation-basics
 permissions:
   - action: shell
     resource: "*"

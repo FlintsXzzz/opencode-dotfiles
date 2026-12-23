@@ -2,7 +2,7 @@
 name: OpenCoder
 description: Orchestration agent for complex coding, architecture, and multi-file refactoring
 mode: primary
-dependencies: []
+# dependencies: []
 permissions:
   - action: question
     resource: "*"
