@@ -20,10 +20,10 @@ This is a **pointer skill**. The 5 specialized Database Processing skills are st
 
 1. Identify the skill name above matching your task.
 2. Use `read` to load its `SKILL.md` from the vault:
-   `C:/Users/Nur/.config/opencode/skill-libraries/database-processing/<skill-name>/SKILL.md`
+   `~/.config/opencode/skill-libraries/database-processing/<skill-name>/SKILL.md`
 3. Follow those instructions to complete the request.
 
-**Vault path:** `C:/Users/Nur/.config/opencode/skill-libraries/database-processing`
+**Vault path:** `~/.config/opencode/skill-libraries/database-processing`
 
 > Do not guess best practices — always read from the vault first.
 

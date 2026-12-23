@@ -22,10 +22,10 @@ This is a **pointer skill**. The 7 specialized Memory skills are stored in a hid
 
 1. Identify the skill name above matching your task.
 2. Use `read` to load its `SKILL.md` from the vault:
-   `C:/Users/Nur/.config/opencode/skill-libraries/memory/<skill-name>/SKILL.md`
+   `~/.config/opencode/skill-libraries/memory/<skill-name>/SKILL.md`
 3. Follow those instructions to complete the request.
 
-**Vault path:** `C:/Users/Nur/.config/opencode/skill-libraries/memory`
+**Vault path:** `~/.config/opencode/skill-libraries/memory`
 
 > Do not guess best practices — always read from the vault first.
 

@@ -53,10 +53,10 @@ This is a **pointer skill**. The 32 specialized Seo skills are stored in a hidde
 
 1. Identify the skill name above matching your task.
 2. Use `read` to load its `SKILL.md` from the vault:
-   `C:/Users/Nur/.config/opencode/skill-libraries/seo/<skill-name>/SKILL.md`
+   `~/.config/opencode/skill-libraries/seo/<skill-name>/SKILL.md`
 3. Follow those instructions to complete the request.
 
-**Vault path:** `C:/Users/Nur/.config/opencode/skill-libraries/seo`
+**Vault path:** `~/.config/opencode/skill-libraries/seo`
 
 > Do not guess best practices — always read from the vault first.
 
