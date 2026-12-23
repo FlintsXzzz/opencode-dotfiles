@@ -3,8 +3,8 @@ set -euo pipefail
 
 # opencode-dotfiles linker
 # Symlinks the portable dotfiles bundle into ~/.config/opencode (GNU-stow-style)
-# Unlike install.sh, nothing is copied: each top-level bundle entry becomes a
-# symlink in the config dir, so edits in the bundle are live immediately.
+# Nothing is copied: each top-level bundle entry becomes a symlink in the
+# config dir, so edits in the bundle are live immediately.
 
 # Usage: link.sh [--yes] [--config-dir DIR]
 

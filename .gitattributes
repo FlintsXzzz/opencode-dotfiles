@@ -1,0 +1,3 @@
+# Keep shell scripts LF even on Windows checkouts (core.autocrlf=true),
+# otherwise bash scripts fail on Linux/macOS with stray carriage returns.
+*.sh text eol=lf
