@@ -2,7 +2,6 @@
 name: ContextOrganizer
 description: Organizes and generates context files (domain, processes, standards, templates) for optimal knowledge management
 mode: subagent
-temperature: 0.1
 dependencies:
   - context:core/context-system/operations/harvest
   - context:core/context-system/operations/extract
@@ -10,14 +9,22 @@ dependencies:
   - context:core/context-system/operations/update
   - context:core/context-system/operations/error
   - context:core/context-system/guides/creation
-permission:
-  task:
-    contextscout: "allow"
-    "*": "deny"
-  edit:
-    "**/*.env*": "deny"
-    "**/*.key": "deny"
-    "**/*.secret": "deny"
+permissions:
+  - action: subagent
+    resource: contextscout
+    effect: allow
+  - action: subagent
+    resource: "*"
+    effect: deny
+  - action: edit
+    resource: "**/*.env*"
+    effect: deny
+  - action: edit
+    resource: "**/*.key"
+    effect: deny
+  - action: edit
+    resource: "**/*.secret"
+    effect: deny
 hidden: true
 ---
 

@@ -1,7 +1,7 @@
 ---
 description: Run AgentShield against agent, hook, MCP, permission, and secret surfaces.
 agent: review
-subtask: true
+subagent: true
 ---
 
 # Security Scan Command

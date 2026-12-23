@@ -1,7 +1,7 @@
 ---
 description: Rust code review for ownership, safety, and idiomatic patterns
 agent: review
-subtask: true
+subagent: true
 ---
 
 # Rust Review Command

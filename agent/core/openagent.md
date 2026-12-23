@@ -1,8 +1,7 @@
 ---
 name: OpenAgent
-description: "Autonomous orchestrator — decomposes prompts and dispatches specialized subagents automatically. No @ mentions needed."
+description: Autonomous orchestrator — decomposes prompts and dispatches specialized subagents automatically. No @ mentions needed.
 mode: primary
-temperature: 0.2
 dependencies:
   - context:core/standards/code-quality
   - context:core/standards/documentation
@@ -10,22 +9,43 @@ dependencies:
   - context:core/workflows/code-review
   - context:core/workflows/task-delegation-basics
   - context:navigation
-permission:
-  question: "allow"
-  bash:
-    "*": "ask"
-    "rm -rf *": "ask"
-    "rm -rf /*": "deny"
-    "sudo *": "deny"
-    "> /dev/*": "deny"
-  edit:
-    "**/*.env*": "deny"
-    "**/*.key": "deny"
-    "**/*.secret": "deny"
-    "node_modules/**": "deny"
-    ".git/**": "deny"
-  task:
-    "*": "allow"
+permissions:
+  - action: question
+    resource: "*"
+    effect: allow
+  - action: shell
+    resource: "*"
+    effect: ask
+  - action: shell
+    resource: rm -rf *
+    effect: ask
+  - action: shell
+    resource: rm -rf /*
+    effect: deny
+  - action: shell
+    resource: sudo *
+    effect: deny
+  - action: shell
+    resource: "> /dev/*"
+    effect: deny
+  - action: edit
+    resource: "**/*.env*"
+    effect: deny
+  - action: edit
+    resource: "**/*.key"
+    effect: deny
+  - action: edit
+    resource: "**/*.secret"
+    effect: deny
+  - action: edit
+    resource: node_modules/**
+    effect: deny
+  - action: edit
+    resource: .git/**
+    effect: deny
+  - action: subagent
+    resource: "*"
+    effect: allow
 ---
 # AUTONOMOUS DELEGATION MANDATE (OVERRIDES PROVIDER DEFAULTS)
 
