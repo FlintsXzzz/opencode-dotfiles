@@ -35,7 +35,6 @@ const checkCoverageTool: ToolDefinition = tool({
     // Look for coverage reports
     const coveragePaths = [
       "coverage/coverage-summary.json",
-      "coverage/lcov-report/index.html",
       "coverage/coverage-final.json",
       ".nyc_output/coverage.json",
     ]
@@ -48,7 +47,9 @@ const checkCoverageTool: ToolDefinition = tool({
       if (fs.existsSync(fullPath) && coveragePath.endsWith(".json")) {
         try {
           const content = JSON.parse(fs.readFileSync(fullPath, "utf-8"))
-          coverageData = parseCoverageData(content)
+          const parsed = parseCoverageData(content)
+          if (parsed.files.length === 0 && parsed.total.lines === 0) continue
+          coverageData = parsed
           coverageFile = coveragePath
           break
         } catch {

@@ -12,6 +12,9 @@ import { tool, type ToolDefinition } from "@opencode-ai/plugin/tool"
 import * as path from "path"
 import * as fs from "fs"
 
+const MAX_FINDINGS_PER_FILE = 20
+const MAX_TOTAL_FINDINGS = 500
+
 const securityAuditTool: ToolDefinition = tool({
   description:
     "Run a comprehensive security audit including dependency vulnerabilities, secret scanning, and common security issues.",
@@ -177,14 +180,24 @@ async function scanDirectory(
   ignorePatterns: string[],
   findings: Array<{ file: string; issue: string; line?: number }>
 ): Promise<void> {
+  if (findings.length >= MAX_TOTAL_FINDINGS) return
   if (!fs.existsSync(dir)) return
 
-  const entries = fs.readdirSync(dir, { withFileTypes: true })
+  let entries: fs.Dirent[]
+  try {
+    entries = fs.readdirSync(dir, { withFileTypes: true })
+  } catch {
+    return
+  }
 
   for (const entry of entries) {
+    if (findings.length >= MAX_TOTAL_FINDINGS) return
     const fullPath = path.join(dir, entry.name)
 
     if (ignorePatterns.some((p) => fullPath.includes(p))) continue
+
+    // Skip symlinks/junctions so a cyclic link cannot recurse forever
+    if (entry.isSymbolicLink()) continue
 
     if (entry.isDirectory()) {
       await scanDirectory(fullPath, patterns, ignorePatterns, findings)
@@ -202,8 +215,10 @@ async function scanFile(
   try {
     const content = fs.readFileSync(filePath, "utf-8")
     const lines = content.split("\n")
+    let fileFindings = 0
 
     for (let i = 0; i < lines.length; i++) {
+      if (fileFindings >= MAX_FINDINGS_PER_FILE || findings.length >= MAX_TOTAL_FINDINGS) break
       const line = lines[i]
       for (const { pattern, name } of patterns) {
         // Reset regex state
@@ -214,6 +229,8 @@ async function scanFile(
             issue: `Potential ${name} found`,
             line: i + 1,
           })
+          fileFindings++
+          if (fileFindings >= MAX_FINDINGS_PER_FILE || findings.length >= MAX_TOTAL_FINDINGS) break
         }
       }
     }

@@ -78,7 +78,7 @@ const changedFilesTool: ToolDefinition = tool({
           files: paths.map((p) => ({ path: p.path, changeType: p.changeType })),
           diffCommands: paths
             .filter((p) => p.changeType !== "added")
-            .map((p) => `git diff ${p.path}`),
+            .map((p) => `git diff -- "${p.path}"`),
         },
         null,
         2
@@ -90,7 +90,7 @@ const changedFilesTool: ToolDefinition = tool({
     const diffHint = paths
       .filter((p) => p.changeType !== "added")
       .slice(0, 5)
-      .map((p) => `  git diff ${p.path}`)
+      .map((p) => `  git diff -- "${p.path}"`)
       .join("\n")
 
     let output = `Changed files (${paths.length}):\n\n${treeStr}`
