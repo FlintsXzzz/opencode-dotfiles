@@ -47,16 +47,19 @@ const gitSummaryTool: ToolDefinition = tool({
     const includeDiff = args.includeDiff ?? true
     const baseBranch = args.baseBranch ?? "main"
 
+    const branchResult = runArgs(["branch", "--show-current"], cwd)
+    const statusResult = runArgs(["status", "--short"], cwd)
+
     const result: Record<string, string> = {
-      branch: runArgs(["branch", "--show-current"], cwd) || "unknown",
-      status: runArgs(["status", "--short"], cwd) || "clean",
-      log: runArgs(["log", "--oneline", `-${depth}`], cwd) || "no commits found",
+      branch: branchResult.out || "unknown",
+      status: statusResult.ok ? statusResult.out || "clean" : "unavailable",
+      log: runArgs(["log", "--oneline", `-${depth}`], cwd).out || "no commits found",
     }
 
     if (includeDiff) {
-      result.stagedDiff = runArgs(["diff", "--cached", "--stat"], cwd) || ""
+      result.stagedDiff = runArgs(["diff", "--cached", "--stat"], cwd).out || ""
       result.branchDiff = isSafeRef(baseBranch)
-        ? runArgs(["diff", `${baseBranch}...HEAD`, "--stat"], cwd) ||
+        ? runArgs(["diff", `${baseBranch}...HEAD`, "--stat"], cwd).out ||
           `unable to diff against ${baseBranch}`
         : `unable to diff against ${baseBranch} (invalid ref)`
     }
@@ -67,10 +70,15 @@ const gitSummaryTool: ToolDefinition = tool({
 
 export default gitSummaryTool
 
-function runArgs(args: string[], cwd: string): string {
+function runArgs(args: string[], cwd: string): { ok: boolean; out: string } {
   try {
-    return execFileSync("git", args, { cwd, encoding: "utf-8", stdio: ["ignore", "pipe", "pipe"] }).trim()
+    const out = execFileSync("git", args, {
+      cwd,
+      encoding: "utf-8",
+      stdio: ["ignore", "pipe", "pipe"],
+    }).trim()
+    return { ok: true, out }
   } catch {
-    return ""
+    return { ok: false, out: "" }
   }
 }

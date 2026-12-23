@@ -107,15 +107,15 @@ function detectLinter(cwd: string): Linter {
 
 function buildLintCommand(linter: Linter, target: string, fix: boolean): string {
   // Normalize target path for cross-platform compatibility
-  const normalizedTarget = path.normalize(target)
+  const normalizedTarget = path.normalize(target).replace(/\\/g, "/")
   
   // Build command based on linter and platform
   const commands: Record<Linter, string> = {
-    biome: `npx @biomejs/biome lint${fix ? " --write" : ""} ${normalizedTarget}`,
-    eslint: `npx eslint${fix ? " --fix" : ""} ${normalizedTarget}`,
-    ruff: `ruff check${fix ? " --fix" : ""} ${normalizedTarget}`,
-    pylint: `pylint ${normalizedTarget}`,
-    "golangci-lint": `golangci-lint run ${normalizedTarget}`,
+    biome: `npx @biomejs/biome lint${fix ? " --write" : ""} "${normalizedTarget}"`,
+    eslint: `npx eslint${fix ? " --fix" : ""} "${normalizedTarget}"`,
+    ruff: `ruff check${fix ? " --fix" : ""} "${normalizedTarget}"`,
+    pylint: `pylint "${normalizedTarget}"`,
+    "golangci-lint": `golangci-lint run "${normalizedTarget}"`,
   }
 
   return commands[linter]

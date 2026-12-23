@@ -56,7 +56,7 @@ const runTestsTool: ToolDefinition = tool({
       testArgs.push("--coverage")
     }
 
-    if (watch) {
+    if (watch && process.stdout.isTTY) {
       testArgs.push("--watch")
     }
 
@@ -65,8 +65,8 @@ const runTestsTool: ToolDefinition = tool({
     }
 
     if (pattern) {
-      if (testFramework === "jest" || testFramework === "vitest") {
-        testArgs.push("--testPathPattern", pattern)
+      if (testFramework === "jest") {
+        testArgs.push("--testPathPatterns", pattern)
       } else {
         testArgs.push(pattern)
       }

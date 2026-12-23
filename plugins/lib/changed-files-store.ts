@@ -6,7 +6,11 @@ const changes = new Map<string, ChangeType>()
 let worktreeRoot = ""
 
 export function initStore(worktree: string): void {
-  worktreeRoot = worktree || process.cwd()
+  const nextRoot = worktree || process.cwd()
+  if (nextRoot !== worktreeRoot) {
+    changes.clear()
+  }
+  worktreeRoot = nextRoot
 }
 
 function toRelative(p: string): string {
@@ -14,7 +18,8 @@ function toRelative(p: string): string {
   const normalized = path.normalize(p)
   if (path.isAbsolute(normalized) && worktreeRoot) {
     const rel = path.relative(worktreeRoot, normalized)
-    return rel.startsWith("..") ? normalized : rel
+    const firstSegment = rel.split(path.sep)[0]
+    return path.isAbsolute(rel) || firstSegment === ".." ? normalized : rel
   }
   return normalized
 }
@@ -22,6 +27,11 @@ function toRelative(p: string): string {
 export function recordChange(filePath: string, type: ChangeType): void {
   const rel = toRelative(filePath)
   if (!rel) return
+  const existing = changes.get(rel)
+  if (existing) {
+    if (existing === "deleted") return
+    if (existing === "added" && type === "modified") return
+  }
   changes.set(rel, type)
 }
 
@@ -56,7 +66,8 @@ function addToTree(children: TreeNode[], segs: string[], fullPath: string, chang
   }
 
   if (!child) {
-    const dirPath = segs.slice(0, -rest.length).join(path.sep)
+    const fullSegs = fullPath.split(path.sep).filter(Boolean)
+    const dirPath = fullSegs.slice(0, fullSegs.length - rest.length).join(path.sep)
     child = { name: head, path: dirPath, children: [] }
     children.push(child)
   }

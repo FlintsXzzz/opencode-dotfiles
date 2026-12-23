@@ -34,7 +34,7 @@ const formatCodeTool: ToolDefinition = tool({
   async execute(args, context): Promise<string> {
     try {
       const cwd = context.worktree || context.directory
-      const ext = args.filePath.split(".").pop()?.toLowerCase() || ""
+      const ext = path.extname(args.filePath).slice(1).toLowerCase()
       const detected = args.formatter || detectFormatter(cwd, ext)
 
       if (!detected) {
@@ -111,12 +111,12 @@ function buildFormatterCommand(formatter: Formatter, filePath: string, cwd?: str
 
   // Build command based on formatter and platform
   const commands: Record<Formatter, string> = {
-    biome: `npx @biomejs/biome format --write ${normalizedPath}`,
-    prettier: `npx prettier --write ${normalizedPath}`,
-    black: `black ${normalizedPath}`,
-    gofmt: `gofmt -w ${normalizedPath}`,
-    rustfmt: `rustfmt ${normalizedPath}`,
-    "swift-format": `swift-format format --in-place ${normalizedPath}`,
+    biome: `npx @biomejs/biome format --write "${normalizedPath}"`,
+    prettier: `npx prettier --write "${normalizedPath}"`,
+    black: `black "${normalizedPath}"`,
+    gofmt: `gofmt -w "${normalizedPath}"`,
+    rustfmt: `rustfmt "${normalizedPath}"`,
+    "swift-format": `swift-format format --in-place "${normalizedPath}"`,
   }
 
   return commands[formatter]
