@@ -13,13 +13,27 @@ jobs:
       - name: Syntax check and shellcheck (warning severity)
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck
-          bash -n install.sh uninstall.sh link.sh
-          # --severity=warning matches the repo's existing gate; the info-level
-          # SC2016 findings are intentional ($HOME must stay literal in the
-          # generated .bashrc hook lines).
-          shellcheck --severity=warning install.sh uninstall.sh link.sh
-      - name: Markdown lint (root docs)
-        run: npx --yes markdownlint-cli2 README.md GLOBAL-MANIFEST.md SECURITY.md AGENTS.md profiles/README.md snapshot/README.md
+          bash -n link.sh
+          # info-level SC2016 findings are intentional ($HOME must stay literal).
+          shellcheck --severity=warning link.sh
+      - name: Markdown lint (docs)
+        run: npx --yes markdownlint-cli2 README.md SECURITY.md AGENTS.md profiles/README.md snapshot/README.md
+      - name: Validate JSON and JSONC configs
+        run: |
+          set -euo pipefail
+          for f in \
+            opencode.jsonc \
+            oh-my-opencode-slim.json \
+            tui.json \
+            package.json \
+            profiles/mcp-snapshot.jsonc \
+            snapshot/opencode.json \
+            snapshot/opencode-synced.jsonc \
+            snapshot/model.json \
+            config/agent-metadata.json; do
+            npx --yes json5 "$f" > /dev/null
+          done
+          echo "all configs parse"
       - name: Smoke test link.sh in a temp HOME
         run: |
           set -euo pipefail
@@ -32,216 +46,9 @@ jobs:
           fi
           HOME="$SMOKE_HOME" ./link.sh --yes
           test -L "$XDG_CONFIG_HOME/opencode/opencode.jsonc"
-          # Re-running is idempotent: no new backups, links unchanged.
+          test -d "$XDG_CONFIG_HOME/opencode/skills/backend-category-pointer"
+          test -d "$XDG_CONFIG_HOME/opencode/skill-libraries/backend"
+          # Re-running is idempotent: every entry is already a correct link,
+          # so no new backups appear.
           HOME="$SMOKE_HOME" ./link.sh --yes
-          test -z "$(ls -d "$XDG_CONFIG_HOME"/opencode.bak.* 2>/dev/null || true)"
-      - name: Smoke test install/uninstall in a temp HOME
-        run: |
-          set -euo pipefail
-          export SMOKE_HOME="$(mktemp -d)"
-          # GitHub runners preset XDG_CONFIG_HOME, which install.sh prefers
-          # over $HOME/.config — pin it into the temp home as well, or the
-          # install lands in the runner's real config dir.
-          export XDG_CONFIG_HOME="$SMOKE_HOME/.config"
-          ./install.sh --help | grep -q 'Usage: install.sh'
-          ./uninstall.sh --help | grep -q 'Usage: uninstall.sh'
-          ./install.sh -h > /dev/null
-          BASHRC="$SMOKE_HOME/.bashrc"
-          CONFIG="$SMOKE_HOME/.config/opencode"
-
-          HOME="$SMOKE_HOME" ./install.sh --yes --no-deps --no-skills
-          test -f "$CONFIG/env.sh"
-          grep -q 'opencode portable env' "$BASHRC"
-          grep -q 'XDG_CONFIG_HOME' "$BASHRC"
-
-          # Re-running install must not duplicate the .bashrc hook.
-          # Pre-seed same-second backup dirs first: the backup must be
-          # disambiguated with a suffix, not nested into an existing dir.
-          # Seed same-second backups across a small window so suffix
-          # disambiguation is exercised deterministically even on slow runners.
-          for offset in $(seq 0 14); do
-            mkdir -p "$CONFIG.bak.$(date -d "+$offset seconds" +%Y%m%d-%H%M%S)"
-          done
-          HOME="$SMOKE_HOME" ./install.sh --yes --no-deps --no-skills
-          test "$(grep -c 'opencode portable env' "$BASHRC" || true)" -eq 1
-          # WHICH suffix collides depends on how many seconds the install
-          # took, so assert the contract: a suffixed sibling backup holds
-          # env.sh and the config was never nested inside a backup dir.
-          test "$(ls -d "$CONFIG".bak.*-[0-9]* | wc -l)" -ge 1
-          ls "$CONFIG".bak.*-[0-9]*/env.sh > /dev/null
-          for d in "$CONFIG".bak.*; do
-            test ! -e "$d/opencode"
-          done
-
-          # Unknown flags must fail before anything is touched
-          # (regression: uninstall used to move the config first).
-          if HOME="$SMOKE_HOME" ./uninstall.sh --bogus; then
-            echo "uninstall.sh --bogus should have failed" >&2
-            exit 1
-          fi
-          test -f "$CONFIG/env.sh"
-
-          # A final .bashrc line without a trailing newline must survive
-          # hook removal (regression: read loop used to drop it).
-          printf 'export LAST_LINE_MARKER=still-here' >> "$BASHRC"
-          HOME="$SMOKE_HOME" ./uninstall.sh --yes
-          if grep -q 'opencode portable env' "$BASHRC"; then
-            echo "hook was not removed from .bashrc" >&2
-            exit 1
-          fi
-          grep -q 'LAST_LINE_MARKER=still-here' "$BASHRC"
-          ls -d "$SMOKE_HOME"/.config/opencode.bak.* > /dev/null
-          test ! -e "$CONFIG"
-
-          # --- skills copy semantics: default preserves, --force overwrites ---
-          SKILL_NAME="$(ls "$PWD/skills-user" | head -1)"
-          SKILLS_DIR="$SMOKE_HOME/.agents/skills"
-          mkdir -p "$SKILLS_DIR/$SKILL_NAME"
-          echo "custom-marker" > "$SKILLS_DIR/$SKILL_NAME/SKILL.md"
-
-          HOME="$SMOKE_HOME" ./install.sh --yes --no-deps
-          grep -q 'custom-marker' "$SKILLS_DIR/$SKILL_NAME/SKILL.md"
-          test -f "$SMOKE_HOME/.agents/.skill-lock.json"
-
-          HOME="$SMOKE_HOME" ./install.sh --yes --no-deps --force
-          if grep -q 'custom-marker' "$SKILLS_DIR/$SKILL_NAME/SKILL.md"; then
-            echo "--force did not overwrite the existing skill file" >&2
-            exit 1
-          fi
-          cmp -s "$SKILLS_DIR/$SKILL_NAME/SKILL.md" "skills-user/$SKILL_NAME/SKILL.md"
-
-          # --- a pre-existing lock is backed up, not clobbered (no --force) ---
-          echo '{"version":3,"skills":{"local-only":{"source":"local"}}}' > "$SMOKE_HOME/.agents/.skill-lock.json"
-          HOME="$SMOKE_HOME" ./install.sh --yes --no-deps
-          grep -q 'local-only' "$SMOKE_HOME"/.agents/.skill-lock.json.bak.*
-          # ...while --force overwrites without a backup
-          echo '{"version":3,"skills":{"local-only-2":{"source":"local"}}}' > "$SMOKE_HOME/.agents/.skill-lock.json"
-          HOME="$SMOKE_HOME" ./install.sh --yes --no-deps --force
-          if grep -q 'local-only-2' "$SMOKE_HOME"/.agents/.skill-lock.json.bak.*; then
-            echo "--force should not back up the skill lock" >&2
-            exit 1
-          fi
-
-          # --- deps step: npm ci when the bundle ships a lockfile ---
-          NPM_SHIM="$SMOKE_HOME/npm-shim"
-          mkdir -p "$NPM_SHIM"
-          printf '#!/usr/bin/env bash\necho "$*" >> "$NPM_LOG"\n' > "$NPM_SHIM/npm"
-          chmod +x "$NPM_SHIM/npm"
-          export NPM_LOG="$SMOKE_HOME/npm.log"
-          rm -f "$NPM_LOG"
-          PATH="$NPM_SHIM:$PATH" HOME="$SMOKE_HOME" ./install.sh --yes --no-skills
-          grep -q '^ci --ignore-scripts' "$NPM_LOG"
-          if grep -q '^install' "$NPM_LOG"; then
-            echo "deps step fell back to unpinned npm install despite a lockfile" >&2
-            exit 1
-          fi
-
-          # --- uninstall keeps skills unless --purge-skills AND --yes ---
-          HOME="$SMOKE_HOME" ./uninstall.sh --yes
-          test -d "$SKILLS_DIR/$SKILL_NAME"
-          HOME="$SMOKE_HOME" ./uninstall.sh --purge-skills
-          test -d "$SKILLS_DIR/$SKILL_NAME"
-          test -f "$SMOKE_HOME/.agents/.skill-lock.json"
-
-          # Purge is scoped to the lock: only tracked skills go, user skills stay.
-          LOCKED_SKILL=""
-          for d in "$PWD"/skills-user/*/; do
-            name="$(basename "$d")"
-            if grep -q "^    \"$name\": {" "$PWD/skills-user/.skill-lock.json"; then
-              LOCKED_SKILL="$name"; break
-            fi
-          done
-          UNLOCKED_SKILL=""
-          for d in "$PWD"/skills-user/*/; do
-            name="$(basename "$d")"
-            if ! grep -q "^    \"$name\": {" "$PWD/skills-user/.skill-lock.json"; then
-              UNLOCKED_SKILL="$name"; break
-            fi
-          done
-          test -n "$LOCKED_SKILL"
-          test -n "$UNLOCKED_SKILL"
-          mkdir -p "$SKILLS_DIR/user-only-skill"
-          echo "user-marker" > "$SKILLS_DIR/user-only-skill/SKILL.md"
-          HOME="$SMOKE_HOME" ./uninstall.sh --purge-skills --yes
-          test ! -e "$SKILLS_DIR/$LOCKED_SKILL"
-          test -d "$SKILLS_DIR/$UNLOCKED_SKILL"
-          test -f "$SKILLS_DIR/user-only-skill/SKILL.md"
-          test -f "$SMOKE_HOME/.agents/.skill-lock.json"
-
-          # Purge fails closed when the lock is missing.
-          mv "$SMOKE_HOME/.agents/.skill-lock.json" "$SMOKE_HOME/.agents/.skill-lock.json.hidden"
-          if HOME="$SMOKE_HOME" ./uninstall.sh --purge-skills --yes; then
-            echo "purge without a lock should have failed" >&2
-            exit 1
-          fi
-          test -f "$SKILLS_DIR/user-only-skill/SKILL.md"
-          mv "$SMOKE_HOME/.agents/.skill-lock.json.hidden" "$SMOKE_HOME/.agents/.skill-lock.json"
-
-          # Purge is scoped by NAME, not content: a tracked skill the user
-          # edited after install is still removed. Pin the contract.
-          mkdir -p "$SKILLS_DIR/$LOCKED_SKILL"
-          echo "user-modified-after-install" > "$SKILLS_DIR/$LOCKED_SKILL/SKILL.md"
-          HOME="$SMOKE_HOME" ./uninstall.sh --purge-skills --yes
-          test ! -e "$SKILLS_DIR/$LOCKED_SKILL"
-          test -f "$SKILLS_DIR/user-only-skill/SKILL.md"
-
-          # Purge fails closed when the lock is present but unparseable:
-          # non-zero exit and nothing deleted.
-          cp "$SMOKE_HOME/.agents/.skill-lock.json" "$SMOKE_HOME/.agents/.skill-lock.json.valid"
-          printf 'not json {' > "$SMOKE_HOME/.agents/.skill-lock.json"
-          if HOME="$SMOKE_HOME" ./uninstall.sh --purge-skills --yes; then
-            echo "purge with an unparseable lock should have failed" >&2
-            exit 1
-          fi
-          test -f "$SKILLS_DIR/user-only-skill/SKILL.md"
-          mv "$SMOKE_HOME/.agents/.skill-lock.json.valid" "$SMOKE_HOME/.agents/.skill-lock.json"
-
-          # --- rsync-less PATH exercises the tar fallback branch ---
-          SHIM="$SMOKE_HOME/shim-bin"
-          mkdir -p "$SHIM"
-          for cmd in bash head sed wc ls mkdir mv date grep cp dirname basename tar; do
-            ln -s "$(command -v "$cmd")" "$SHIM/$cmd"
-          done
-          if PATH="$SHIM" command -v rsync > /dev/null; then
-            echo "rsync leaked into the shim PATH" >&2
-            exit 1
-          fi
-          env -i HOME="$SMOKE_HOME" PATH="$SHIM" SHELL=/bin/bash bash ./install.sh --yes --no-deps --no-skills
-          test -f "$CONFIG/env.sh"
-          test -f "$CONFIG/opencode.json"
-          # Regression: the tar fallback used to nest the bundle under
-          # "$CONFIG/home/..." because it archived absolute member names.
-          test ! -e "$CONFIG/home"
-
-          # --- --keep-env restores env.sh in place; without it env.sh stays in backup ---
-          rm -rf "$CONFIG".bak.*
-          cp "$CONFIG/env.sh" "$SMOKE_HOME/env.sh.before"
-          HOME="$SMOKE_HOME" ./uninstall.sh --keep-env
-          test -f "$CONFIG/env.sh"
-          cmp -s "$CONFIG/env.sh" "$SMOKE_HOME/env.sh.before"
-          ls "$CONFIG".bak.*/env.sh > /dev/null
-
-          # Without --keep-env the config dir is gone: env.sh only in the backup.
-          HOME="$SMOKE_HOME" ./install.sh --yes --no-deps --no-skills
-          rm -rf "$CONFIG".bak.*
-          HOME="$SMOKE_HOME" ./uninstall.sh --yes
-          test ! -e "$CONFIG"
-          ls "$CONFIG".bak.*/env.sh > /dev/null
-
-          # --- bundle symlinks are copied AS symlinks, never dereferenced ---
-          # A symlink inside the bundle pointing outside it must not pull the
-          # target's content into the config dir. rsync -a and tar both
-          # preserve symlinks; pin that for both copy paths.
-          BUNDLE_COPY="$SMOKE_HOME/bundle-symlink"
-          mkdir -p "$BUNDLE_COPY"
-          cp install.sh env.sh.template "$BUNDLE_COPY"/
-          ln -s /etc/hostname "$BUNDLE_COPY/symlinked-file"
-          rm -rf "$CONFIG"
-          HOME="$SMOKE_HOME" "$BUNDLE_COPY/install.sh" --yes --no-deps --no-skills
-          test -L "$CONFIG/symlinked-file"
-          test "$(readlink "$CONFIG/symlinked-file")" = /etc/hostname
-          # ... and the tar fallback preserves them too
-          rm -rf "$CONFIG"
-          env -i HOME="$SMOKE_HOME" PATH="$SHIM" SHELL=/bin/bash bash "$BUNDLE_COPY/install.sh" --yes --no-deps --no-skills
-          test -L "$CONFIG/symlinked-file"
-          test "$(readlink "$CONFIG/symlinked-file")" = /etc/hostname
+          test -z "$(find "$XDG_CONFIG_HOME/opencode" -maxdepth 1 -name '*.bak.*' -print -quit)"

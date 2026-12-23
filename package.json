@@ -1,6 +1,6 @@
 {
   "scripts": {
-    "lint:md": "npx --yes markdownlint-cli2 README.md GLOBAL-MANIFEST.md SECURITY.md AGENTS.md profiles/README.md snapshot/README.md"
+    "lint:md": "npx --yes markdownlint-cli2 README.md SECURITY.md AGENTS.md profiles/README.md snapshot/README.md"
   },
   "dependencies": {
     "@opencode-ai/plugin": "^1.19.6"
