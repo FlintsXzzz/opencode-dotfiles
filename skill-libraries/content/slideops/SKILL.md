@@ -84,8 +84,9 @@ directory automatically; the paths below are for running it yourself after
 `install.sh`):
 
 ```bash
-python3 ~/.agents/skills/slideops/scripts/cite.py app/main.py:40-58 --repo . --snippet   # prints data-src + data-sha256
-python3 ~/.agents/skills/slideops/scripts/cite.py --stamp deck.html --repo .             # stamps the build commit
+# Run from this skill's directory (or use an equivalent absolute path).
+python3 scripts/cite.py app/main.py:40-58 --repo . --snippet   # prints data-src + data-sha256
+python3 scripts/cite.py --stamp deck.html --repo .             # stamps the build commit
 ```
 
 `--repo` always points at the repository the deck is about, never at the SlideOps
@@ -99,7 +100,8 @@ is considered done.
 From inside the repository being presented, same path convention as Step 2:
 
 ```bash
-python3 ~/.agents/skills/slideops/scripts/check.py docs/slides/ --repo .
+# Run from this skill's directory (or use an equivalent absolute path).
+python3 scripts/check.py docs/slides/ --repo .
 ```
 
 Real output, from the demo deck that ships with the skill:

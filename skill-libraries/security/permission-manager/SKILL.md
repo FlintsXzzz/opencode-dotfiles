@@ -14,7 +14,7 @@ date_added: "2026-06-05"
 ## What I do
 - Review and summarize currently always-allowed commands
 - Suggest safe read-only commands for auto-approval
-- Add or remove commands from the allow list in opencode.json
+- Add or remove commands from the allow list in opencode.jsonc (or opencode.json)
 - Configure skill-level permissions (allow/deny/ask) with wildcard patterns
 - Audit permission configs for security and usability
 
@@ -23,7 +23,7 @@ Use this when optimizing opencode's permission settings, reviewing allowed comma
 
 ## Workflow Steps
 
-1. **Read current config**: Load `~/.config/opencode/opencode.json` or project-level `opencode.json`
+1. **Read current config**: Load `~/.config/opencode/opencode.jsonc` (or `opencode.json`) or project-level equivalent
 2. **Summarize permissions**: Identify currently allowed commands and skill permissions
 3. **Suggest additions**: Propose safe read-only commands for auto-allow (see recommended list below)
 4. **Apply changes**: Edit the config to add/remove permission entries
