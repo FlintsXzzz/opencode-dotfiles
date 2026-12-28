@@ -279,6 +279,7 @@ const main = async () => {
     })
     request.on('end', async () => {
       const sanitize = (value) => {
+        if (value instanceof Error) return { message: value.message }
         if (value && typeof value === 'object') {
           if (Array.isArray(value)) return value.map(sanitize)
           const out = {}
@@ -291,8 +292,9 @@ const main = async () => {
         return value
       }
       const reply = (status, payload) => {
+        const safePayload = sanitize(payload)
         response.writeHead(status, { 'content-type': 'application/json' })
-        response.end(JSON.stringify(sanitize(payload)))
+        response.end(JSON.stringify(safePayload))
       }
       let parsed
       try {
