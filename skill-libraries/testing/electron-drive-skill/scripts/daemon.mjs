@@ -292,7 +292,14 @@ const main = async () => {
         return value
       }
       const reply = (status, payload) => {
-        const safePayload = sanitize(payload)
+        const safePayload =
+          payload && typeof payload === 'object' && !Array.isArray(payload)
+            ? {
+                ok: payload.ok === true,
+                ...(typeof payload.error === 'string' ? { error: payload.error } : {}),
+                ...('result' in payload ? { result: sanitize(payload.result) } : {})
+              }
+            : { ok: false, error: 'Bad response.' }
         response.writeHead(status, { 'content-type': 'application/json' })
         response.end(JSON.stringify(safePayload))
       }
