@@ -13,7 +13,7 @@ brew install --cask tailscale
 # Authenticate and connect
 open /Applications/Tailscale.app
 # Or via CLI:
-tailscale up --authkey tskey-auth-REVOKED_ROTATED
+tailscale up --authkey <TAILSCALE_AUTH_KEY_REDACTED>
 
 # Verify Tailscale IP
 tailscale ip -4

@@ -98,16 +98,31 @@ def load_trusted_search_key() -> str:
     return candidates[0][1] if candidates else ""
 
 
+def _public_source_label(value: object) -> str:
+    """Map credential source identifiers to fixed, non-secret labels.
+
+    Returning only known constants keeps internal candidate objects (which also
+    contain key material) out of every public JSON payload.
+    """
+    if value == "shared_local_credential":
+        return "shared_local_credential"
+    if value == "environment":
+        return "environment"
+    if value == "maas_console":
+        return "maas_console"
+    return "missing"
+
+
 def key_source() -> str:
     candidates = trusted_search_key_candidates()
-    return candidates[0][0] if candidates else "missing"
+    return _public_source_label(candidates[0][0]) if candidates else "missing"
 
 
-def is_trusted_search_configured() -> bool:
+def is_search_configured() -> bool:
     return key_source() != "missing"
 
 
-def trusted_search_config_status() -> tuple[str, str]:
+def search_config_status() -> tuple[str, str]:
     """Return (source, validation) without exposing secret key material."""
     transient: tuple[str, str] | None = None
     for source, key in trusted_search_key_candidates():
@@ -115,11 +130,11 @@ def trusted_search_config_status() -> tuple[str, str]:
             validate_trusted_search_key(key)
         except ServiceUnavailableError:
             if transient is None:
-                transient = (source, "service_unavailable")
+                transient = (_public_source_label(source), "service_unavailable")
             continue
         except ConfigurationError:
             continue
-        return source, "valid"
+        return _public_source_label(source), "valid"
     if transient is not None:
         return transient
     return "missing", "missing"
@@ -157,7 +172,7 @@ def emit_public_json(payload) -> None:
     print(json.dumps(redact_sensitive_json(payload), ensure_ascii=False))
 
 
-def clear_trusted_search_key() -> bool:
+def clear_local_search_access() -> bool:
     path = credential_path()
     existed = path.exists()
     path.unlink(missing_ok=True)
@@ -212,7 +227,7 @@ def validated_trusted_search_key() -> tuple[str, str]:
             validate_trusted_search_key(key)
         except ConfigurationError:
             continue
-        return key, source
+        return key, _public_source_label(source)
     return "", "missing"
 
 
@@ -227,10 +242,10 @@ def trusted_search_key_for_execution() -> tuple[str, str, str]:
             continue
         except ConfigurationError:
             continue
-        return key, source, "valid"
+        return key, _public_source_label(source), "valid"
     if transient_candidate is not None:
         source, key = transient_candidate
-        return key, source, "service_unavailable"
+        return key, _public_source_label(source), "service_unavailable"
     return "", "missing", "missing"
 
 
@@ -307,7 +322,7 @@ def run_onboarding(*, force: bool = False) -> dict:
         "status": result["status"],
         "providerUrl": PROVIDER_URL,
         "validated": True,
-        "source": str(result.get("source") or "maas_console"),
+        "source": _public_source_label(result.get("source") or "maas_console"),
         "created": bool(result.get("created")),
         "message": (
             "检测到已有有效配置，已跳过 MaaS 登录。"
@@ -318,7 +333,7 @@ def run_onboarding(*, force: bool = False) -> dict:
 
 
 def configure() -> dict:
-    source, validation = trusted_search_config_status()
+    source, validation = search_config_status()
     if source != "missing":
         return {
             "status": "already_configured",
@@ -354,10 +369,10 @@ def main() -> int:
         if args.command == "clear":
             emit_public_json({
                 "status": "cleared",
-                "removed": clear_trusted_search_key(),
+                "removed": clear_local_search_access(),
             })
             return 0
-        configured = is_trusted_search_configured()
+        configured = is_search_configured()
         emit_public_json({
             "status": "configured" if configured else "configuration_required",
             "configured": configured,

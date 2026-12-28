@@ -278,9 +278,21 @@ const main = async () => {
       body += chunk
     })
     request.on('end', async () => {
+      const sanitize = (value) => {
+        if (value && typeof value === 'object') {
+          if (Array.isArray(value)) return value.map(sanitize)
+          const out = {}
+          for (const [k, v] of Object.entries(value)) {
+            if (k === 'stack' || k === 'stderr' || k === 'stdout') continue
+            out[k] = sanitize(v)
+          }
+          return out
+        }
+        return value
+      }
       const reply = (status, payload) => {
         response.writeHead(status, { 'content-type': 'application/json' })
-        response.end(JSON.stringify(payload))
+        response.end(JSON.stringify(sanitize(payload)))
       }
       let parsed
       try {
