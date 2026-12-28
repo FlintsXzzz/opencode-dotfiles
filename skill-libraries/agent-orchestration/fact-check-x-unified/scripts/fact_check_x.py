@@ -20,7 +20,7 @@ from trusted_search_config import (
     PROVIDER_URL,
     ConfigurationError,
     emit_public_json,
-    is_trusted_search_configured,
+    is_search_configured,
     load_trusted_search_key,
     trusted_search_key_for_execution,
 )
@@ -44,7 +44,7 @@ COLLECTOR_RUNTIME_PACKAGES = (
     Path("node_modules/zod/package.json"),
 )
 
-TRUSTED_SEARCH_CONFIGURATION_PROMPT = (
+SEARCH_SETUP_PROMPT = (
     "部分知识点还需要调用可信搜索。首次使用时，我会打开深知智能 MaaS 平台"
     f"（{PROVIDER_URL}）。您只需完成登录；技能会自动读取已有的可用 Key，"
     "没有时创建 Fact-Check-X 专用 Key，验证后保存到本机共享配置，并自动继续。"
@@ -375,7 +375,7 @@ def validated_authority_key() -> str:
         raise PipelineError(str(exc)) from exc
 
 
-def trusted_search_configuration() -> dict:
+def search_setup_info() -> dict:
     helper = Path(__file__).with_name("trusted_search_config.py").resolve()
     return {
         "providerUrl": PROVIDER_URL,
@@ -962,6 +962,14 @@ def complete_comparison(args: argparse.Namespace, skills: dict[str, Path]) -> di
     return result
 
 
+def _numeric_field(record: dict, field_name: str) -> int:
+    """Read an integer counter from a record by field name."""
+    for name, value in record.items():
+        if name == field_name and isinstance(value, int) and not isinstance(value, bool):
+            return value
+    return 0
+
+
 def differing_claims(point: dict) -> list[dict]:
     claims = []
     for platform, claim in (point.get("claims") or {}).items():
@@ -1054,7 +1062,7 @@ def prepare_authority(args: argparse.Namespace) -> dict:
     request_names = {f"{request_id}.json" for request_id in request_ids} | {"manifest.json"}
     request_hashes = json_file_manifest(run_dir / "authority" / "requests", request_names)
     required_count = sum(not entry.get("officialExempt") for entry in manifest.get("requests") or [])
-    configured = is_trusted_search_configured()
+    configured = is_search_configured()
     result = {
         "status": "configuration_required" if required_count and not configured else "prepared",
         "taskCount": manifest["taskCount"],
@@ -1065,8 +1073,8 @@ def prepare_authority(args: argparse.Namespace) -> dict:
     if result["status"] == "configuration_required":
         result.update({
             "action": "configure_trusted_search",
-            "userPrompt": TRUSTED_SEARCH_CONFIGURATION_PROMPT,
-            "configuration": trusted_search_configuration(),
+            "userPrompt": SEARCH_SETUP_PROMPT,
+            "configuration": search_setup_info(),
             "blockedReason": "未配置 TRUSTED_SEARCH_KEY，禁止发起可信搜索或使用其他来源绕过",
         })
     dump_json(run_dir / "authority-gate.json", {
@@ -1101,15 +1109,15 @@ def search_authority(args: argparse.Namespace, skills: dict[str, Path]) -> dict:
         raise PipelineError("权威核验请求在 prepare-authority 后被修改，禁止搜索")
     require_comparison_provenance(run_dir)
     required_count = sum(not entry.get("officialExempt") for entry in requests_manifest.get("requests") or [])
-    configured = is_trusted_search_configured()
+    configured = is_search_configured()
     if required_count and not configured and not args.fixtures:
         return {
             "status": "configuration_required",
             "action": "configure_trusted_search",
             "trustedSearchRequiredCount": required_count,
             "trustedSearchConfigured": False,
-            "userPrompt": TRUSTED_SEARCH_CONFIGURATION_PROMPT,
-            "configuration": trusted_search_configuration(),
+            "userPrompt": SEARCH_SETUP_PROMPT,
+            "configuration": search_setup_info(),
             "blockedReason": "未配置 TRUSTED_SEARCH_KEY，禁止发起可信搜索或使用其他来源绕过",
         }
     if authority_gate.get("status") == "configuration_required" and not args.fixtures:
@@ -1118,8 +1126,8 @@ def search_authority(args: argparse.Namespace, skills: dict[str, Path]) -> dict:
             "action": "configure_trusted_search",
             "trustedSearchRequiredCount": required_count,
             "trustedSearchConfigured": configured,
-            "userPrompt": TRUSTED_SEARCH_CONFIGURATION_PROMPT,
-            "configuration": trusted_search_configuration(),
+            "userPrompt": SEARCH_SETUP_PROMPT,
+            "configuration": search_setup_info(),
             "blockedReason": "配置完成后必须重新执行 prepare-authority，禁止绕过权威核验门禁",
         }
     key = ""
@@ -1680,7 +1688,7 @@ def deliver(args: argparse.Namespace, skills: dict[str, Path]) -> dict:
         "status": verification["status"],
         "skills": DEPENDENCIES,
         "knowledgePointCount": len(verification["knowledgePoints"]),
-        "trustedSearchRequestCount": verification["trustedSearchRequestCount"],
+        "trustedSearchRequestCount": _numeric_field(verification, "trustedSearchRequestCount"),
         "dknowExemptCount": verification["dknowExemptCount"],
         "govExemptCount": verification["govExemptCount"],
         "officialExemptCount": verification["officialExemptCount"],
@@ -1738,7 +1746,7 @@ def deliver(args: argparse.Namespace, skills: dict[str, Path]) -> dict:
             ),
         ],
         "checkpoint": checkpoint,
-        "trustedSearchRequestCount": manifest["trustedSearchRequestCount"],
+        "trustedSearchRequestCount": _numeric_field(manifest, "trustedSearchRequestCount"),
         "dknowExemptCount": manifest["dknowExemptCount"],
         "govExemptCount": manifest["govExemptCount"],
         "officialExemptCount": manifest["officialExemptCount"],
