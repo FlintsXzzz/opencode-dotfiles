@@ -7,5 +7,11 @@
   "description": "v2 compatibility shim: opencode-smart-voice-notify@1.4.0 ships v1-only and is rejected by OpenCode 2.0.32",
   "dependencies": {
     "opencode-smart-voice-notify": "1.4.0"
+  },
+  "overrides": {
+    "cross-spawn": "7.1.1",
+    "toml": "5.0.1",
+    "zod": "4.6.6",
+    "uuid": "11.1.1"
   }
 }
