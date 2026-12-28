@@ -1,8 +1,8 @@
-name: Temp dep bump2
+name: Temp dep bump3
 on:
   push:
     branches: [fix/dependabot-lockfiles]
-    paths: ['.github/workflows/temp-dep-bump2.yml']
+    paths: ['.github/workflows/temp-dep-bump3.yml']
 permissions:
   contents: write
 jobs:
@@ -19,9 +19,9 @@ jobs:
         run: |
           set -e
           for d in plugins/smart-voice-notify.disabled plugins/opencode-chrome-devtools.disabled skill-libraries/backend/whatsapp-cloud-api/assets/boilerplate/nodejs; do
-            if [ -f "/package.json" ]; then
-              echo "===  ==="
-              cd ""
+            if [ -f "$d/package.json" ]; then
+              echo "=== $d ==="
+              cd "$d"
               rm -f package-lock.json
               npm install --package-lock-only --ignore-scripts --legacy-peer-deps --no-audit --no-fund || true
               cd - >/dev/null
