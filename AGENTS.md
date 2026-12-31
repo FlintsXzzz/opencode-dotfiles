@@ -18,18 +18,14 @@ Use claude-mem search tools for manual memory queries.
 </claude-mem-context>
 
 <!-- SESSION-REFLECTION-START -->
-## Cross-session reflection (2026-12-24)
+## Cross-session reflection (latest 2026-12-31; prior 2026-12-24)
 
-All 47 local OpenCode sessions (2026-12-19 → 2026-12-24) were mined read-only from `~/.local/share/opencode/opencode.db` (tables `session_v2`, `session_message`, `session_part`).
+Full audit + failed-session rerun playbook is the **`session-forensics` skill** (`~/.config/opencode/skills/session-forensics/`, with reference scripts; source copy in this repo's `skills/session-forensics/`); memory entities `opencode-session-forensics`, `failure-mode-lessons`, `session-audit-rerun-2026-12-31`.
 
-- 249 user turns, 3,357 tool calls, 290 tool errors (8.6%); 31/47 sessions had ≥1 error.
-- Task mix: setup/optimization/implementation dominate; research and network troubleshooting recur.
-- Main error buckets: PowerShell lacks GNU `sed`/`grep`/`head`; heredocs (`python - <<'PY'`) are invalid in PowerShell; `websearch`/`webfetch` empty-output outages; stale `edit` `oldString`; a few real test failures and path typos.
-- Long sessions scale with context (raven-scope: ~11.4M input tokens, 58 user turns, 1,206 tool calls); delegate deep exploration and checkpoint to memory.
-- Reusable rules: never use heredocs in the shell tool (write script files); preflight for GNU tools or use PowerShell equivalents/Git Bash; retry web tools with backoff; separate tooling errors from real test failures; use the verification-before-completion skill before claiming completion.
+- **Session truth:** read-only DB `~/.local/share/opencode/opencode.db` (`session_v2/session_message/session_part/job/automation/session_inbox`). Status = `idle_outcome` + last message/tool state. NEVER use `time_updated` for staleness — bulk touches refresh it without messages (use last message time / `time_idle`). `automation.failures=0` can coexist with every child `ses_aut_*` run failed — always join child outcomes.
+- **Re-running failures:** extract original prompts from first user message or synthetic automation text; dedupe identical scheduled runs into sequential queue tasks; give parallel lanes disjoint write scopes and let the parent alone edit shared `queue.md`/`_log.md`; when a lane dies on 429, salvage its evidence from DB `session_part.state.content` / synthetic messages before re-researching; verify every deliverable, parse scripts, and re-scrape counts.
+- **Environment repairs proven 2026-12-31:** (1) spawn error `Model "<id>" has no variants` = bad model/variant pin in `oh-my-opencode-slim.json` (fix pin or pass explicit `model`; canary-test; live config can drift from this repo because entries are not symlinked until `link.sh` runs). (2) webfetch `Cannot find package 'lru-cache' imported from @asamuzakjp/css-color` = partial plugin install — rename/reinstall `lru-cache` in `~/.cache/opencode/npm/oh-my-opencode-slim@*/<hash>/node_modules`, verify `dist/esm/node/index.min.js`, then restart OpenCode (agent JSON hot-reloads, plugin node_modules do not). (3) websearch HTTP 402 → `parallel` MCP `web_search` via `execute`, direct `fetch`, exa/firecrawl. (4) FreeUsageLimit 429 (~60–75 min retry) → switch model pool/family; write deliverables incrementally.
+- **Standing 2026-12-24 rules still apply:** no PowerShell heredocs (write `.py` files); run `preflight.py` for GNU tools; separate tooling errors from real test failures; re-read before stale `edit`; delegate deep exploration and checkpoint long sessions; run verification-before-completion with exact commands/exit codes.
 
-Preflight before shell work: run `python C:\Users\Nur\.config\opencode\preflight.py` (or the repo's `preflight.py`) — it flags missing GNU tools and repeats the heredoc/no-heredoc rules. The memory `mistake-register` records specific anti-patterns and their residual risk; it is a guardrail, not a guarantee, so re-verify results before claiming completion.
-
-Memory entities: `session-reflection-playbook`, `failure-mode-lessons`, `cross-session-analysis`, `raven-scope-session`, `mistake-register`.
-Report: `%TEMP%\opencode\session-analysis-2026-12-24.md`
+Reports: `%TEMP%\opencode\session-audit-2026-12-31\` (`FINAL-REPORT.md`, `RERUN-REPORT.md`, `RETRO-2026-12-31.md`); prior `session-analysis-2026-12-24.md`.
 <!-- SESSION-REFLECTION-END -->

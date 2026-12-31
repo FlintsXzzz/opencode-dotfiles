@@ -53,7 +53,8 @@
       },
       "supabase": {
         "type": "remote",
-        "url": "https://mcp.supabase.com/mcp"
+        "url": "https://mcp.supabase.com/mcp",
+        "disabled": true
       },
       "github": {
         "type": "remote",
@@ -86,6 +87,7 @@
       },
       "playwright": {
         "type": "local",
+        "disabled": true,
         "command": [
           "npx",
           "-y",
