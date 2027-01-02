@@ -1,3 +1,5 @@
+> Capy note: sections below marked OpenCode / opencode-rag / CodeGraph / claude-mem / session-reflection are instructions for other CLIs; in Capy use the standard shell tools (`bash`, `read`, `rg`) instead.
+
 <!-- CODEGRAPH_START -->
 ## CodeGraph
 
@@ -29,3 +31,28 @@ Full audit + failed-session rerun playbook is the **`session-forensics` skill** 
 
 Reports: `%TEMP%\opencode\session-audit-2026-12-31\` (`FINAL-REPORT.md`, `RERUN-REPORT.md`, `RETRO-2026-12-31.md`); prior `session-analysis-2026-12-24.md`.
 <!-- SESSION-REFLECTION-END -->
+
+## Verifying
+
+Run from the repo root:
+
+```bash
+npx --yes markdownlint-cli2 README.md SECURITY.md AGENTS.md profiles/README.md snapshot/README.md
+```
+
+Link smoke test (same as the project Setup's `link-smoke` command, links into a throwaway HOME):
+
+```bash
+bash -n link.sh && SMOKE_HOME="$(mktemp -d)" && XDG_CONFIG_HOME="$SMOKE_HOME/.config" HOME="$SMOKE_HOME" ./link.sh --yes && test -L "$SMOKE_HOME/.config/opencode/opencode.jsonc" && echo link.sh smoke OK
+```
+
+`node link.mjs --dry-run` shows the linker plan without touching `~/.config/opencode`.
+
+## Reviews
+
+- Markdown lint must pass for the five tracked docs (`README.md`, `SECURITY.md`, `AGENTS.md`, `profiles/README.md`, `snapshot/README.md`); the lenient rules are only those in `.markdownlint.yaml`.
+- Installers stay portable and idempotent: `link.mjs` must run on Linux, macOS, and Windows (junctions, copy fallback), never delete existing config entries (they are backed up as `<name>.bak.<timestamp>`), and refuse to link the bundle into itself.
+- Never commit secrets or machine-specific values: secrets belong in `~/.secrets/` or environment variables, `env.sh` and `.env` stay gitignored, and `permissions` in `opencode.jsonc` must keep denying env files and secret stores.
+- Config must stay in OpenCode V2 shapes (`permissions`, `agents`, `commands`, `providers`, `mcp.servers`); V1 cannot read them.
+- `snapshot/` and `profiles/` are reference provenance, not active config, and `*.disabled` plugins are inert — don't treat them as live configuration.
+- Keep `skills/*-category-pointer/` skills as thin routers that point at `skill-libraries/`; don't inline full skill bodies there.
