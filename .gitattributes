@@ -1,3 +1,5 @@
-# Keep shell scripts LF even on Windows checkouts (core.autocrlf=true),
-# otherwise bash scripts fail on Linux/macOS with stray carriage returns.
+# Keep scripts LF even on Windows checkouts (core.autocrlf=true),
+# otherwise bash/Node CLI scripts can fail on Linux/macOS with stray carriage returns.
 *.sh text eol=lf
+*.mjs text eol=lf
+env.sh.template text eol=lf

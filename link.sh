@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# opencode-dotfiles linker
-# Symlinks the portable dotfiles bundle into ~/.config/opencode (GNU-stow-style)
-# Nothing is copied: each top-level bundle entry becomes a symlink in the
-# config dir, so edits in the bundle are live immediately.
+# opencode-dotfiles linker (legacy bash installer)
+# Symlinks the portable dotfiles bundle into ~/.config/opencode (GNU-stow-style).
+# Prefer `node link.mjs` for universal multi-target support, dry-run, copy mode,
+# and uninstall.
 
 # Usage: link.sh [--yes] [--config-dir DIR]
 
@@ -16,6 +16,9 @@ Options:
   --yes             Skip the confirmation prompt
   --config-dir DIR  Target config directory (default: ${XDG_CONFIG_HOME:-$HOME/.config}/opencode)
   -h, --help        Show this help and exit
+
+Note: For universal targets (opencode, agents, claude, codex, all), --dry-run,
+--mode copy, --json, and --uninstall, use `node link.mjs --help`.
 EOF
 }
 
@@ -48,21 +51,97 @@ if [[ -z "$CONFIG_DEST" ]]; then
 fi
 
 ### Location detection
-BUNDLE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+BUNDLE_DIR="$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 
 ### Helpers
 
-# Resolve a path (following symlinks) to an absolute path, if possible.
+# Portable path resolver (Linux GNU readlink, macOS/BSD python3, POSIX fallback).
 resolve() {
-  readlink -f -- "$1" 2>/dev/null || true
+  local p="$1" out=""
+  if out="$(readlink -f -- "$p" 2>/dev/null)" && [[ -n "$out" ]]; then
+    printf '%s\n' "$out"
+    return
+  fi
+  if command -v python3 >/dev/null 2>&1; then
+    python3 -c 'import os, sys; print(os.path.realpath(sys.argv[1]))' "$p" 2>/dev/null || true
+    return
+  fi
+  if [[ -d "$p" ]]; then
+    (cd -P -- "$p" 2>/dev/null && pwd -P) || true
+  elif [[ -e "$p" ]]; then
+    local dir base
+    dir="$(dirname -- "$p")"
+    base="$(basename -- "$p")"
+    dir="$(cd -P -- "$dir" 2>/dev/null && pwd -P)" || return 0
+    printf '%s/%s\n' "$dir" "$base"
+  fi
 }
 
-# True when $1 is a symlink resolving somewhere inside the bundle.
+# Normalize a possibly non-existent path by resolving its nearest existing ancestor.
+normalize_target_path() {
+  local p="$1"
+  if [[ "$p" != /* ]]; then
+    p="$PWD/$p"
+  fi
+  local existing="$p" suffix=""
+  while [[ ! -e "$existing" && "$existing" != "/" ]]; do
+    suffix="/$(basename -- "$existing")$suffix"
+    existing="$(dirname -- "$existing")"
+  done
+  local resolved_ancestor
+  resolved_ancestor="$(resolve "$existing")"
+  if [[ -z "$resolved_ancestor" ]]; then
+    resolved_ancestor="$existing"
+  fi
+  resolved_ancestor="${resolved_ancestor%/}"
+  if [[ -z "$resolved_ancestor" ]]; then
+    printf '/%s\n' "${suffix#/}"
+  else
+    printf '%s%s\n' "$resolved_ancestor" "$suffix"
+  fi
+}
+
+RESOLVED_DEST="$(normalize_target_path "$CONFIG_DEST")"
+RESOLVED_DEST="${RESOLVED_DEST%/}"
+[[ -z "$RESOLVED_DEST" ]] && RESOLVED_DEST="/"
+
+# Guard against self-linking or nested bundle/target directories.
+if [[ "$RESOLVED_DEST" == "$BUNDLE_DIR" ]]; then
+  echo "Error: target directory ($CONFIG_DEST) is the bundle itself; refusing to link." >&2
+  exit 2
+fi
+case "$RESOLVED_DEST" in
+  "$BUNDLE_DIR"/*)
+    echo "Error: target directory ($CONFIG_DEST) is inside the bundle ($BUNDLE_DIR); refusing to link." >&2
+    exit 2
+    ;;
+esac
+if [[ "$RESOLVED_DEST" == "/" ]]; then
+  echo "Error: bundle ($BUNDLE_DIR) is inside target directory ($CONFIG_DEST); refusing to link." >&2
+  exit 2
+fi
+case "$BUNDLE_DIR" in
+  "$RESOLVED_DEST"/*)
+    echo "Error: bundle ($BUNDLE_DIR) is inside target directory ($CONFIG_DEST); refusing to link." >&2
+    exit 2
+    ;;
+esac
+
+# True when $1 is a symlink resolving somewhere inside the bundle (even if broken).
 points_into_bundle() {
-  local target="$1" resolved
+  local target="$1" resolved raw dir
   [[ -L "$target" ]] || return 1
   resolved="$(resolve "$target")"
-  [[ -n "$resolved" ]] || return 1
+  if [[ -z "$resolved" ]]; then
+    raw="$(readlink "$target" 2>/dev/null || true)"
+    [[ -n "$raw" ]] || return 1
+    if [[ "$raw" == /* ]]; then
+      resolved="$raw"
+    else
+      dir="$(dirname -- "$target")"
+      resolved="$(normalize_target_path "$dir/$raw")"
+    fi
+  fi
   case "$resolved" in
     "$BUNDLE_DIR"/*) return 0 ;;
     *) return 1 ;;
@@ -71,10 +150,11 @@ points_into_bundle() {
 
 # True when $1 is a symlink pointing exactly at bundle entry $2.
 is_correct_link() {
-  local target="$1" src="$2" resolved
+  local target="$1" src="$2" resolved resolved_src
   [[ -L "$target" ]] || return 1
   resolved="$(resolve "$target")"
-  [[ -n "$resolved" && "$resolved" = "$(resolve "$src")" ]]
+  resolved_src="$(resolve "$src")"
+  [[ -n "$resolved" && -n "$resolved_src" && "$resolved" = "$resolved_src" ]]
 }
 
 ### Collect top-level bundle entries (hidden ones included)
@@ -88,7 +168,7 @@ TO_BACKUP=()
 for src in "$BUNDLE_DIR"/*; do
   name="$(basename "$src")"
   case "$name" in
-    .git|node_modules|link.sh|*.bak*) continue ;;
+    .git|.github|.opencode|.slim|snapshot|profiles|preflight.py|README.md|SECURITY.md|BOOTSTRAP.md|package.json|package-lock.json|.gitignore|.gitattributes|.markdownlint.yaml|.pre-commit-config.yaml|link.mjs|link.sh|bootstrap.mjs|dotfiles.manifest.json|lib|tests|.env.example|env.example|env.sh.template|tui.json|node_modules|*.bak*) continue ;;
   esac
 
   target="$CONFIG_DEST/$name"

@@ -20,15 +20,18 @@ jobs:
           # info-level SC2016 findings are intentional ($HOME must stay literal).
           shellcheck --severity=warning link.sh
       - name: Markdown lint (docs)
-        run: npx --yes markdownlint-cli2 README.md SECURITY.md AGENTS.md profiles/README.md snapshot/README.md
+        run: npx --yes markdownlint-cli2 README.md SECURITY.md AGENTS.md BOOTSTRAP.md profiles/README.md snapshot/README.md
       - name: Validate JSON and JSONC configs
         run: |
           set -euo pipefail
           for f in \
+            dotfiles.manifest.json \
             opencode.jsonc \
             oh-my-opencode-slim.json \
+            cli.json \
             tui.json \
             package.json \
+            .opencode/opencode-rag.json \
             profiles/mcp-snapshot.jsonc \
             snapshot/opencode.json \
             snapshot/opencode-synced.jsonc \
@@ -55,3 +58,28 @@ jobs:
           # so no new backups appear.
           HOME="$SMOKE_HOME" ./link.sh --yes
           test -z "$(find "$XDG_CONFIG_HOME/opencode" -maxdepth 1 -name '*.bak.*' -print -quit)"
+
+  node-tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node-version: [20, 22]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Syntax check Node CLIs and installer engine
+        run: node --check lib/installer.mjs link.mjs bootstrap.mjs
+      - name: Run installer and integrity test suites
+        run: npm test
+      - name: Dry-run JSON smoke check
+        shell: bash
+        run: |
+          set -euo pipefail
+          TMP_CFG="$(mktemp -d)"
+          rm -rf "$TMP_CFG"
+          node link.mjs --dry-run --json --config-dir "$TMP_CFG" | node -e 'const d = JSON.parse(require("fs").readFileSync(0, "utf8")); if (!d.ok || !d.dryRun) process.exit(1);'
+          test ! -e "$TMP_CFG"

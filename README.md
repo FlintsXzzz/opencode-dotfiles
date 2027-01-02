@@ -1,16 +1,23 @@
 # OpenCode dotfiles
 
-Portable global OpenCode setup: an autonomous orchestrator, specialist subagents,
-157 commands, 121 bundled skills backed by a 102-category skill vault, and 14 MCP
-servers in the base config. Paths are templated, and secrets are never committed.
+Universal, manifest-driven dotfiles for **OpenCode**, **Claude Code**, **Codex**,
+and any client reading `~/.agents/skills`: an autonomous orchestrator, specialist
+subagents, 158 command files (157 top-level + 1 nested), 123 bundled skills
+(9 portable cross-agent skills, 3 OpenCode-native skills, and 111 category
+pointers backed by a 102-category skill vault), and 14 MCP servers in the base
+config. Paths are templated, and secrets are never committed.
+
+See [BOOTSTRAP.md](BOOTSTRAP.md) for URL bootstrap, local-path installs, and
+copy-pasteable agent prompts.
 
 ## What is in the bundle
 
 | Component | Count | Location |
 | --- | --- | --- |
+| Manifest | 1 allowlist (`version: 1`) | `dotfiles.manifest.json` |
 | Agent prompts | 36 files (23 specialists + 13 OpenAgents tree) | `agents/`, `agent/` |
-| Commands | 157 | `command/` |
-| Skills | 121 dirs + 102-category vault | `skills/`, `skill-libraries/` |
+| Commands | 158 files (157 top-level + 1 nested) | `command/` |
+| Skills | 123 dirs (9 portable + 3 OpenCode-native + 111 vault pointers) + 102-category vault | `skills/`, `skill-libraries/` |
 | MCP servers | 14 base + optional profile | `opencode.jsonc`, `profiles/` |
 | Plugins | 2 configured; claude-mem + 2 disabled extras shipped | `opencode.jsonc`, `plugins/` |
 | Custom tools | 8 | `tool/` |
@@ -22,9 +29,9 @@ bundle to V2 only.
 
 ## Requirements
 
-- Node.js 18+ (the portable linker, `link.mjs`)
+- Node.js 18+ (zero-dependency portable installer `link.mjs` and bootstrapper `bootstrap.mjs`)
 - git (to clone and update)
-- npm (optional, only for plugin and tool dependencies)
+- npm (optional, only for plugin/tool dependencies or running `npm run lint:md`)
 - bash 4+ only if you use the legacy `link.sh`
 
 ### Platforms
@@ -33,68 +40,105 @@ bundle to V2 only.
 | --- | --- | --- |
 | Linux | any | `node link.mjs --yes` (or legacy `link.sh`) |
 | macOS | any | `node link.mjs --yes` (or legacy `link.sh`) |
-| Windows | PowerShell, cmd, Git Bash | `node link.mjs --yes`; directories are junctioned (no admin needed) and files are copied when symlinks are not permitted |
+| Windows | PowerShell, cmd, Git Bash | `node link.mjs --yes`; directories use junctions (no admin needed) and files fall back to hash-tracked copies when symlinks are not permitted |
 
 ## Quickstart
 
 ```bash
 git clone https://github.com/FlintsXzzz/opencode-dotfiles
 cd opencode-dotfiles
-node link.mjs --dry-run   # show the plan, change nothing
-node link.mjs            # link; asks first (add --yes for non-interactive)
+node link.mjs --dry-run                 # show the plan, change nothing
+node link.mjs --target all --dry-run    # preview portable ~/.agents/skills + OpenCode
+node link.mjs --yes                     # install default opencode target
 cp env.sh.template ~/.config/opencode/env.sh
 # edit env.sh: OPENCODE_BIN_DIRS, optional VOLTRA_ROOT / ARDUINO_SKETCH_ROOT
 opencode auth login
 ```
 
-`link.mjs` symlinks every top-level bundle entry into
-`${XDG_CONFIG_HOME:-$HOME/.config}/opencode` (GNU-stow style; on Windows it uses
-junctions for directories and copies files when symlinks are not permitted).
-Existing entries are moved aside as `<name>.bak.<timestamp>` first, and
-re-running is idempotent. Use `--config-dir DIR` to target a different config
-directory, `--dry-run` to preview, and `--help` for usage. `link.sh` is kept as
-a bash-only legacy installer.
+Or bootstrap directly from the repository URL (see [BOOTSTRAP.md](BOOTSTRAP.md)):
+
+```bash
+node bootstrap.mjs --from https://github.com/FlintsXzzz/opencode-dotfiles --target all --dry-run
+node bootstrap.mjs --from https://github.com/FlintsXzzz/opencode-dotfiles --target all --yes
+```
+
+## Targets & CLI options
+
+`link.mjs` reads `dotfiles.manifest.json` as its strict allowlist so repo-internal
+metadata (`.github`, `.opencode`, `.slim`, `snapshot`, `profiles`, `tests`,
+`README.md`, etc.) is never linked into your config directories.
+
+| Target | Default directory | Installed entries |
+| --- | --- | --- |
+| `opencode` (default) | `${XDG_CONFIG_HOME:-$HOME/.config}/opencode` | OpenCode native config/dirs + 3 OpenCode skills + 9 portable skills + 111 category pointers + `skill-libraries` |
+| `agents` | `$HOME/.agents/skills` | 9 portable skills only (add `--with-vault` for 111 pointers + `skill-libraries`) |
+| `claude` | `$HOME/.claude/skills` | 9 portable skills only (add `--with-vault` for 111 pointers + `skill-libraries`) |
+| `codex` | `$HOME/.agents/skills` | Alias of `agents` (prevents duplicate installs) |
+| `all` | `$HOME/.agents/skills` + `${XDG_CONFIG_HOME:-$HOME/.config}/opencode` | 9 portable skills once in `~/.agents/skills`; OpenCode native entries + 3 OpenCode skills + vault in `~/.config/opencode` (no duplicate portable skills) |
+
+Key flags supported by both `link.mjs` and `bootstrap.mjs`:
+
+- `--target <opencode|agents|claude|codex|all>` — choose install target (`--config-dir` overrides a single target, and fails fast if combined with `--target all`).
+- `--with-vault` — opt in to the 111 category pointers and `skill-libraries` vault on `agents`, `claude`, or `codex`.
+- `--mode <auto|link|copy>` — `auto` links (junctions on Windows, hash-tracked file copy fallback if symlinks are disallowed), `link` forces symlinks/junctions, `copy` copies all entries with SHA-256 tracking in `.dotfiles-managed.json`.
+- `--dry-run` — preview the exact plan with zero disk writes.
+- `--json` — emit pure JSON to stdout for scripts and agents.
+- `--uninstall` — remove only entries tracked in `.dotfiles-managed.json`.
+- `--yes` — non-interactive confirmation (non-TTY runs without `--yes` fail safely with exit code 1 and zero disk changes).
+
+### Relink, update-copy, and backup semantics
+
+- **Exact bundle link (`skip`)**: already linked to the exact bundle entry — untouched.
+- **Bundle symlink (`relink`)**: an existing symlink pointing elsewhere inside this bundle (including broken symlinks into the bundle) is replaced in place without creating a `.bak.*` backup.
+- **Managed copy (`update-copy`)**: in `--mode copy` or Windows file-copy fallback, if the local file/dir hash still matches `.dotfiles-managed.json` and the bundle changed, it updates cleanly without `.bak.*` spam.
+- **User files, modified copies, or external symlinks (`backup`)**: moved aside to `<name>.bak.<timestamp>` before linking/copying. External symlinks are checked with `lstat` and are never skipped even if their target has identical bytes.
 
 ## For agents
 
-The installer is non-interactive and idempotent, so agents can run it safely:
+See [BOOTSTRAP.md](BOOTSTRAP.md) for copy-pasteable prompts per agent.
 
 ```sh
-node link.mjs --yes
-node link.mjs --dry-run   # inspect the plan without changing anything
+node link.mjs --dry-run --json --target all
+node link.mjs --yes --target all
 ```
 
-- `--yes` never prompts; a run with nothing to do exits 0.
-- Existing config entries are preserved as `<name>.bak.<timestamp>`; nothing is deleted.
-- Machine-specific values belong in `env.sh`, secrets in `~/.secrets/` - never in this repo.
-- Re-run after `git pull` to pick up bundle changes (Windows copies are refreshed when content differs).
+- `--dry-run --json` inspects the exact plan with zero disk writes.
+- `--yes` is required in non-interactive shells; a run with nothing to do exits 0.
+- Unmanaged user entries and user-edited copies are backed up to `<name>.bak.<timestamp>` before replacement; nothing unmanaged is deleted.
+- Sensitive paths (`.env`, `*.env.*` except `*.example`, `*env.sh`, `auth.json`, `*.pem`, `id_rsa*`, `.secrets`, `.aws`, `.ssh`) are hard-blocked by the installer.
+- Re-run after `git pull` (or run `bootstrap.mjs`) to pick up bundle updates cleanly.
 
 ## Layout
 
 ```text
 opencode-dotfiles/
-├── link.mjs                   # portable linker (Node 18+, all platforms)
-├── link.sh                    # legacy bash-only linker
+├── dotfiles.manifest.json     # single-source-of-truth allowlist manifest
+├── lib/installer.mjs          # zero-dep core installer engine
+├── link.mjs                   # portable CLI linker (Node 18+, all platforms)
+├── bootstrap.mjs              # URL / local-path bootstrap CLI
+├── link.sh                    # legacy bash-only linker (OpenCode target)
+├── tests/                     # node:test installer & repo integrity suites
+├── BOOTSTRAP.md               # URL, local-path, and agent-prompt guide
 ├── opencode.jsonc             # main config: permissions, agents, MCPs, plugins
 ├── oh-my-opencode-slim.json   # model preset for the slim orchestrator plugin
-├── tui.json                   # V1 TUI plugin list (legacy)
+├── tui.json                   # V1 TUI plugin list (legacy, excluded from install)
 ├── cli.json                   # V2 terminal client settings
 ├── AGENTS.md                  # global agent instructions
 ├── SECURITY.md
 ├── env.sh.template            # machine-local env template (copy to env.sh)
 ├── env.example                # optional plugin/provider keys
 ├── .env.example               # optional env vars for MCP servers
-├── package.json               # lint script + @opencode-ai/plugin dependency
+├── package.json               # test/lint scripts + bin entries + @opencode-ai/plugin
 ├── agent/                     # OpenAgents-style core + subagent prompts
 ├── agents/                    # flat specialist agents
-├── command/                   # 157 slash commands
+├── command/                   # 158 slash command files (157 top-level + 1 nested)
 ├── config/                    # agent metadata
 ├── context/                   # context system (standards, workflows, UI dev)
 ├── plugins/                   # claude-mem.js, 2 disabled plugins, shared lib
-├── profiles/                  # optional MCP profile (+ README)
-├── skills/                    # 121 bundled skills (category pointers + real skills)
+├── profiles/                  # optional MCP profile (+ README, excluded from install)
+├── skills/                    # 123 bundled skills (9 portable, 3 OpenCode, 111 pointers)
 ├── skill-libraries/           # the vault the pointers read (102 categories)
-├── snapshot/                  # raw config snapshot for provenance (+ README)
+├── snapshot/                  # raw config snapshot for provenance (+ README, excluded)
 ├── tool/                      # 8 custom tools
 ├── .opencode/                 # project-local config used when working in this repo
 └── .slim/deepwork/            # deepwork progress file from a prior session
@@ -110,7 +154,9 @@ disjoint or put the override in the file you want to win.
 Directory-based resources are discovered from the same config root:
 `agents/`, `commands/`, `skills/`, `plugins/` and `tool/`. Skills are also read
 from the compatibility locations `~/.claude/skills` and `~/.agents/skills`
-(lower precedence than `~/.config/opencode/skills`).
+(lower precedence than `~/.config/opencode/skills`). Using `--target all` places
+the 9 portable skills once in `~/.agents/skills` and omits them from
+`~/.config/opencode/skills` to prevent duplicate loading.
 
 The `skills/*-category-pointer/` skills are thin routers: each names a category
 and tells the model to read individual skill files from
@@ -142,8 +188,7 @@ shell profile.
 - The GitHub MCP expects a PAT at `~/.secrets/gh-mcp-token` (or
   `GITHUB_PERSONAL_ACCESS_TOKEN`).
 - `profiles/mcp-snapshot.jsonc` is an optional extra MCP set; `snapshot/` is raw
-  provenance. Neither is active config, even though `link.mjs` exposes the
-  directories in the config dir.
+  provenance. Both are excluded from installation by `dotfiles.manifest.json`.
 - Model role mappings live in `oh-my-opencode-slim.json`; the preset re-selects
   models per role, so adapt the model IDs to your account.
 
@@ -151,14 +196,27 @@ shell profile.
 
 ```bash
 git pull
-node link.mjs --yes   # re-link; already-correct links are skipped
+node link.mjs --yes   # re-link or refresh managed copies; exact links are skipped
+```
+
+Or use `bootstrap.mjs` to fast-forward pull and apply in one command:
+
+```bash
+node bootstrap.mjs --from https://github.com/FlintsXzzz/opencode-dotfiles --target all --yes
 ```
 
 ## Uninstall
 
-`link.mjs` has no uninstall mode. Delete the entries in your config directory
-that are symlinks into this bundle, then rename any `<name>.bak.<timestamp>`
-backups you want to restore. The bundle itself is never modified.
+```bash
+node link.mjs --uninstall --target opencode --dry-run
+node link.mjs --uninstall --target opencode --yes
+```
+
+`--uninstall` removes only entries recorded in `.dotfiles-managed.json` whose
+links still point into this bundle or whose copies still match their recorded
+SHA-256 hash. Unmanaged user files and user-edited copies are preserved and
+reported as `kept`. Rename any `<name>.bak.<timestamp>` backups you want to
+restore. The bundle itself is never modified.
 
 ## Related projects
 

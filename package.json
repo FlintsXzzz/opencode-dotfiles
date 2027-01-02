@@ -1,6 +1,11 @@
 {
+  "bin": {
+    "opencode-dotfiles-link": "./link.mjs",
+    "opencode-dotfiles-bootstrap": "./bootstrap.mjs"
+  },
   "scripts": {
-    "lint:md": "npx --yes markdownlint-cli2 README.md SECURITY.md AGENTS.md profiles/README.md snapshot/README.md"
+    "test": "node --test tests/*.test.mjs",
+    "lint:md": "npx --yes markdownlint-cli2 README.md SECURITY.md AGENTS.md BOOTSTRAP.md profiles/README.md snapshot/README.md"
   },
   "dependencies": {
     "@opencode-ai/plugin": "^1.19.6"
